@@ -58,6 +58,7 @@
     @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
     @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
+    @keyframes rainbow { 0% { color: #ff0000; } 16% { color: #ff8800; } 33% { color: #ffff00; } 50% { color: #00ff00; } 66% { color: #00ffff; } 83% { color: #0000ff; } 100% { color: #ff00ff; } }
 
     /* LANDING PAGE */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
@@ -134,7 +135,13 @@
     .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .profile-text { display: flex; flex-direction: column; }
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-    .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
+
+    /* Role Badges */
+    .role-badge { font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0.5px; }
+    .role-owner { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .role-admin { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #fff; }
+    .role-vip { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    .role-user { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
 
     .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; position: relative; }
     .view-container { display: none; flex-grow: 1; height: 100%; overflow-y: auto; }
@@ -182,7 +189,7 @@
 
     .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--sidebar-bg); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
-    .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; cursor: pointer; }
+    .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; transition: 0.2s; }
     .member-item:hover { background: var(--btn-bg); }
     .member-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .member-name { font-size: 14px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
@@ -199,7 +206,6 @@
     .settings-panel { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
     .panel-header { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
     
-    /* Toggle Switch */
     .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color); }
     .setting-row:last-child { border-bottom: none; }
     .setting-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
@@ -212,7 +218,6 @@
     input:checked + .slider { background-color: var(--accent-color); border-color: var(--accent-color); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Token Box */
     .token-box { display: flex; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
     .token-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: none; }
     .btn-copy { background: var(--panel-inner); border: none; border-left: 1px solid var(--border-color); color: var(--text-muted); padding: 0 16px; cursor: pointer; transition: 0.2s; }
@@ -221,11 +226,11 @@
     .btn-action { width: 100%; padding: 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); }
     .btn-action:hover { background: var(--btn-hover); color: var(--text-main); }
     
-    /* Color Picker */
-    .color-picker { display: flex; gap: 12px; margin-top: 16px; }
+    .color-picker { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
     .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
     .color-dot:hover { transform: scale(1.1); }
     .color-dot.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    .rainbow-dot { background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
 
     @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } }
   </style>
@@ -324,11 +329,10 @@
           <div class="profile-text">
             <div class="sidebar-name">
               <span id="sidebar-name">User</span>
-              <span id="role-tag" class="owner-badge hidden">OWNER</span>
+              <span id="role-tag" class="role-badge hidden"></span>
             </div>
           </div>
         </div>
-        <!-- FIXED LOGOUT: Direct link to API -->
         <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
@@ -367,16 +371,29 @@
                 <button class="btn-action" onclick="generateToken(this)"><i class="fa-solid fa-rotate"></i> Generate New Token</button>
               </div>
 
-              <!-- Directory -->
+              <!-- Chat Appearance (NEW) -->
               <div class="settings-panel">
-                <div class="panel-header"><i class="fa-solid fa-folder"></i> Directory</div>
-                <div class="setting-info" style="margin-bottom: 12px;">
-                  <h4>Current Path</h4>
-                  <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">none — set one below</p>
+                <div class="panel-header"><i class="fa-solid fa-palette"></i> Chat Appearance</div>
+                
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>Text Style</h4>
+                    <p>Make your messages bold.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="style-bold" onchange="updateChatStyle()">
+                    <span class="slider"></span>
+                  </label>
                 </div>
-                <div class="token-box">
-                  <input type="text" placeholder="new-path (3-32 chars)" style="font-family:'Inter',sans-serif;" />
-                  <button class="btn-copy" style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-check"></i> Save Path</button>
+
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 16px;">Username Color</p>
+                <div class="color-picker" id="color-picker">
+                  <div class="color-dot rainbow-dot" onclick="setChatColor('rainbow', this)" title="Rainbow"></div>
+                  <div class="color-dot active" style="background: #fff;" onclick="setChatColor('#fff', this)" title="White"></div>
+                  <div class="color-dot" style="background: #ef4444;" onclick="setChatColor('#ef4444', this)" title="Red"></div>
+                  <div class="color-dot" style="background: #3b82f6;" onclick="setChatColor('#3b82f6', this)" title="Blue"></div>
+                  <div class="color-dot" style="background: #10b981;" onclick="setChatColor('#10b981', this)" title="Green"></div>
+                  <div class="color-dot" style="background: #a855f7;" onclick="setChatColor('#a855f7', this)" title="Purple"></div>
                 </div>
               </div>
 
@@ -410,22 +427,11 @@
                     <span class="slider"></span>
                   </label>
                 </div>
-
-                <div class="setting-row">
-                  <div class="setting-info">
-                    <h4>All</h4>
-                    <p>Ping both @everyone and @here.</p>
-                  </div>
-                  <label class="switch">
-                    <input type="checkbox" id="ping-all" onchange="togglePing('all', this.checked)">
-                    <span class="slider"></span>
-                  </label>
-                </div>
               </div>
 
               <!-- Background / Theme -->
               <div class="settings-panel">
-                <div class="panel-header"><i class="fa-solid fa-palette"></i> Background Color</div>
+                <div class="panel-header"><i class="fa-solid fa-star"></i> Background Settings</div>
                 <div class="setting-row">
                   <div class="setting-info">
                     <h4>Background Stars</h4>
@@ -488,6 +494,10 @@
     let trailRgb = '156, 163, 175';
     let starsEnabled = true;
 
+    // Chat customization variables
+    let myChatColor = '#fff';
+    let myChatBold = false;
+
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
       if (themeSelector) themeSelector.value = theme;
@@ -509,13 +519,18 @@
       starsEnabled = checked;
     }
 
-    function togglePing(type, checked) {
-      if (type === 'all' && checked) {
-        document.getElementById('ping-everyone').checked = true;
-        document.getElementById('ping-here').checked = true;
-      } else if (type !== 'all' && !checked) {
-        document.getElementById('ping-all').checked = false;
-      }
+    function togglePing(type, checked) {}
+
+    function setChatColor(color, el) {
+      myChatColor = color;
+      document.querySelectorAll('#color-picker .color-dot').forEach(dot => dot.classList.remove('active'));
+      el.classList.add('active');
+      renderChat();
+    }
+
+    function updateChatStyle() {
+      myChatBold = document.getElementById('style-bold').checked;
+      renderChat();
     }
 
     // ==========================================
@@ -531,11 +546,9 @@
     let registeredMembers = [];
     let chatPollInterval = null;
     let lastMessageCount = 0;
+    let userRoles = {}; // Caches roles for users
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
-    
-    // Logout is handled by the <a href="/api/logout"> link in HTML
-    
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -642,12 +655,17 @@
           document.getElementById('sidebar-name').textContent = currentUser.username;
           document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
 
-          if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
+          // Set Owner Tag
+          const roleTag = document.getElementById('role-tag');
+          roleTag.className = 'role-badge role-owner';
+          roleTag.textContent = 'OWNER';
+          roleTag.classList.remove('hidden');
 
           if(!registeredMembers.find(m => m.id === currentUser.id)) {
-            registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
+            registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl });
           }
 
+          await fetchRolesForMembers();
           renderMembers();
           loadTokenForSettings();
           
@@ -663,6 +681,19 @@
       }
     }
 
+    async function fetchRolesForMembers() {
+      for (let m of registeredMembers) {
+        if (m.id === OWNER_ID) { userRoles[m.id] = 'owner'; continue; }
+        try {
+          const res = await fetch(`/api/role?userId=${m.id}`);
+          if (res.ok) {
+            const data = await res.json();
+            userRoles[m.id] = data.role;
+          }
+        } catch(e) {}
+      }
+    }
+
     function switchView(viewId) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       const navItem = document.getElementById(`nav-${viewId}`);
@@ -674,7 +705,7 @@
     }
 
     // ==========================================
-    // 5. REAL-TIME CHAT & BOT (API BACKED)
+    // 5. REAL-TIME CHAT & BOT
     // ==========================================
     async function fetchChatMessages() {
       try {
@@ -694,18 +725,50 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
+    function getRoleBadge(role) {
+      if (role === 'owner') return `<span class="role-badge role-owner">OWNER</span>`;
+      if (role === 'admin') return `<span class="role-badge role-admin">Admin</span>`;
+      if (role === 'vip') return `<span class="role-badge role-vip">VIP</span>`;
+      if (role === 'user') return `<span class="role-badge role-user">User</span>`;
+      return '';
+    }
+
     function renderMembers() {
       const container = document.getElementById('member-list-container');
       container.innerHTML = '';
       registeredMembers.forEach(m => {
+        const role = userRoles[m.id] || 'user';
+        const badge = getRoleBadge(role);
+        
+        // Only the Owner can click to change roles
+        const clickAction = isOwner ? `onclick="openRoleMenu('${m.id}')" style="cursor:pointer;"` : '';
+
         container.innerHTML += `
-          <div class="member-item">
+          <div class="member-item" ${clickAction}>
             <img src="${m.avatarUrl}" class="member-avatar" />
-            <div class="member-name">${escapeHTML(m.username)} ${m.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</div>
+            <div class="member-name">${escapeHTML(m.username)} ${badge}</div>
           </div>
         `;
       });
       document.getElementById('online-count').textContent = registeredMembers.length;
+    }
+
+    async function openRoleMenu(targetId) {
+      if (!isOwner) return;
+      if (targetId === OWNER_ID) return alert("You cannot change the Owner's role.");
+
+      const newRole = prompt("Assign role (admin, vip, user):");
+      if (!newRole || !['admin', 'vip', 'user'].includes(newRole.toLowerCase())) return;
+
+      try {
+        await fetch('/api/role', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ targetId, role: newRole.toLowerCase() })
+        });
+        userRoles[targetId] = newRole.toLowerCase();
+        renderMembers();
+      } catch(e) { alert("Failed to update role."); }
     }
 
     function formatText(text) {
@@ -726,6 +789,18 @@
         const timeSince = msg.timestamp - lastTime;
         const isGrouped = (lastUser === msg.userId && timeSince < 60000);
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const role = userRoles[msg.userId] || (msg.isOwner ? 'owner' : 'user');
+        const badge = getRoleBadge(role);
+
+        // Apply custom colors to own messages
+        let authorStyle = '';
+        if (msg.userId === currentUser.id) {
+          if (myChatColor === 'rainbow') {
+            authorStyle = 'animation: rainbow 3s infinite; font-weight: 800;';
+          } else {
+            authorStyle = `color: ${myChatColor}; ${myChatBold ? 'font-weight:800;' : ''}`;
+          }
+        }
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
         if (!isGrouped) html += `<img src="${msg.avatarUrl}" class="message-avatar" />`;
@@ -733,18 +808,19 @@
         html += `
           <div class="message-content">
             <div class="message-header">
-              <span class="message-author">${escapeHTML(msg.username)} ${msg.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</span>
+              <span class="message-author" style="${authorStyle}">${escapeHTML(msg.username)} ${badge}</span>
               <span class="message-time">${timeStr}</span>
             </div>
             <div class="message-text">${formatText(msg.text)}</div>
           </div>
         `;
 
-        if (isOwner && !msg.isOwner) {
+        // Show mod tools if Owner OR if it's your own message
+        if (isOwner || msg.userId === currentUser.id) {
           html += `
             <div class="mod-tools">
-              <button class="mod-btn danger" onclick="apiBan('${msg.userId}', '${escapeHTML(msg.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>
-              <button class="mod-btn" onclick="deleteMessage(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
+              <button class="mod-btn danger" onclick="deleteMessage('${msg.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
+              ${isOwner && !msg.isOwner ? `<button class="mod-btn danger" onclick="apiBan('${msg.userId}', '${escapeHTML(msg.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>` : ''}
             </div>
           `;
         }
@@ -806,6 +882,18 @@
       chatInput.disabled = false;
       chatInput.placeholder = originalPlaceholder;
       chatInput.focus();
+    }
+
+    async function deleteMessage(msgId) {
+      if (!confirm("Delete this message?")) return;
+      try {
+        await fetch('/api/chat/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messageId: msgId })
+        });
+        await fetchChatMessages();
+      } catch(e) { alert("Failed to delete message."); }
     }
 
     async function apiBan(targetId, targetName) {
