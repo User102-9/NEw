@@ -21,9 +21,9 @@
       --text-muted: #94a3b8;
       --text-dark: #475569;
       --border-color: rgba(255, 255, 255, 0.08);
-      --panel-bg: rgba(15, 15, 18, 0.4);
-      --panel-inner: rgba(20, 20, 25, 0.6);
-      --panel-header: rgba(255, 255, 255, 0.02);
+      --panel-bg: rgba(15, 15, 18, 0.6);
+      --panel-inner: #0a0a0c;
+      --panel-header: rgba(255, 255, 255, 0.03);
       --accent-color: #6366f1;
       --accent-hover: #4f46e5;
       --accent-glow: rgba(99, 102, 241, 0.3);
@@ -32,6 +32,7 @@
       --btn-hover: rgba(255, 255, 255, 0.1);
       --star-rgb: 255, 255, 255;
       --trail-rgb: 99, 102, 241;
+      --chat-bubble: #2b2d31;
     }
 
     [data-theme="light"] {
@@ -52,26 +53,7 @@
       --btn-hover: rgba(0, 0, 0, 0.08);
       --star-rgb: 59, 130, 246;
       --trail-rgb: 59, 130, 246;
-    }
-
-    [data-theme="midnight"] {
-      --bg-color: #0f172a;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f172a 70%);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dark: #475569;
-      --border-color: rgba(255, 255, 255, 0.1);
-      --panel-bg: rgba(30, 41, 59, 0.4);
-      --panel-inner: rgba(15, 23, 42, 0.6);
-      --panel-header: rgba(255, 255, 255, 0.03);
-      --accent-color: #8b5cf6;
-      --accent-hover: #7c3aed;
-      --accent-glow: rgba(139, 92, 246, 0.3);
-      --accent-green: #34d399;
-      --btn-bg: rgba(255, 255, 255, 0.05);
-      --btn-hover: rgba(255, 255, 255, 0.1);
-      --star-rgb: 148, 163, 184;
-      --trail-rgb: 139, 92, 246;
+      --chat-bubble: #e2e8f0;
     }
 
     /* BASE */
@@ -82,22 +64,21 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      overflow: hidden; /* Prevent scrolling on the whole body */
+      overflow: hidden;
       transition: background 0.5s ease, color 0.5s ease;
     }
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
 
     /* Animations */
-    @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-in { animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: slideUpFade 0.3s ease forwards; }
     @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
     @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
-    @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
 
     /* ==========================================================================
-       LANDING PAGE STYLES
+       LANDING PAGE
        ========================================================================== */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
     .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
@@ -106,10 +87,6 @@
     .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
     .logo i { color: var(--accent-color); font-size: 18px; }
     .nav-right { display: flex; align-items: center; gap: 16px; }
-    .theme-wrapper { position: relative; }
-    .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; }
-    .theme-select:hover { background: var(--btn-hover); }
-    .theme-wrapper::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 12px; }
     .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; }
     .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 24px; text-transform: uppercase; }
     .badge .dot { width: 6px; height: 6px; background-color: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); animation: pulseGlow 2s infinite; }
@@ -133,234 +110,95 @@
     .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
 
     /* ==========================================================================
-       NEW DASHBOARD UI
+       DASHBOARD UI (DISCORD STYLE)
        ========================================================================== */
-    .dashboard-layout {
-      display: flex;
-      height: 100vh;
-      width: 100vw;
-      position: relative;
-      z-index: 1;
-    }
+    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; }
 
-    /* --- LEFT SIDEBAR --- */
-    .sidebar {
-      width: 220px;
-      background: var(--panel-bg);
-      border-right: 1px solid var(--border-color);
-      backdrop-filter: blur(20px);
-      display: flex;
-      flex-direction: column;
-      padding: 20px 12px;
-    }
-
-    .sidebar-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 0 10px 20px 10px;
-    }
+    /* Sidebar */
+    .sidebar { width: 240px; background: var(--panel-bg); border-right: 1px solid var(--border-color); backdrop-filter: blur(20px); display: flex; flex-direction: column; padding: 20px 12px; }
+    .sidebar-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; padding: 0 10px 20px 10px; }
     .sidebar-logo i { color: var(--accent-color); font-size: 16px; }
-
-    .nav-section {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--text-dark);
-      margin: 15px 0 8px 10px;
-    }
-
-    .sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex-grow: 1;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
+    .nav-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dark); margin: 15px 0 8px 10px; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
     .nav-item i { font-size: 14px; width: 18px; text-align: center; }
     .nav-item:hover { background: var(--btn-bg); color: var(--text-main); }
-    .nav-item.active {
-      background: rgba(255, 255, 255, 0.08); /* Subtle highlight like reference */
-      color: var(--text-main);
-    }
-
-    /* Sidebar Footer Profile */
-    .sidebar-footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .profile-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      background: var(--panel-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
+    .nav-item.active { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
+    .sidebar-footer { border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .profile-card { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 8px; }
     .sidebar-avatar { width: 28px; height: 28px; border-radius: 50%; }
     .profile-text { display: flex; flex-direction: column; overflow: hidden; }
-    .sidebar-name { font-size: 12px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 4px; }
+    .sidebar-name { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
     .owner-badge { font-size: 8px; font-weight: 800; background: #d97706; color: #fff; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
+    .member-badge { font-size: 8px; font-weight: 800; background: var(--accent-color); color: #fff; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
     .sidebar-id { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
 
-    /* --- MAIN CONTENT AREA --- */
-    .dashboard-main {
-      flex-grow: 1;
-      padding: 24px 32px;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .top-header { margin-bottom: 24px; }
-    .top-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; background: none; -webkit-text-fill-color: var(--text-main); }
-
-    /* Stat Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .stat-card {
-      background: var(--panel-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .stat-title { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
-    .stat-value { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
-    .stat-footer { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-dark); }
-    .stat-badge { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-
-    /* Chart Area Placeholder */
-    .chart-container {
-      background: var(--panel-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 20px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 24px;
-    }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .chart-title { font-size: 16px; font-weight: 600; }
-    .chart-tabs { display: flex; gap: 8px; background: var(--panel-header); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); }
-    .chart-tab { padding: 6px 12px; font-size: 11px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 4px; }
-    .chart-tab.active { background: var(--text-main); color: var(--bg-color); }
+    /* Main Content Area */
+    .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
     
-    .chart-visual {
-      flex-grow: 1;
-      border-bottom: 1px solid var(--border-color);
-      border-left: 1px solid var(--border-color);
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 0 10px;
-    }
-    /* Faux Chart Line */
-    .chart-line {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
-    }
-    .chart-labels { display: flex; justify-content: space-between; padding-top: 10px; font-size: 10px; color: var(--text-dark); }
+    /* Coming Soon Views */
+    .view-panel { display: none; flex-grow: 1; padding: 40px; overflow-y: auto; }
+    .view-panel.active { display: flex; flex-direction: column; }
+    .coming-soon { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+    .coming-soon i { font-size: 48px; color: var(--text-dark); margin-bottom: 20px; }
+    .coming-soon h2 { font-size: 24px; color: var(--text-main); margin-bottom: 10px; }
+    .coming-soon p { color: var(--text-muted); }
 
-    /* --- RIGHT CHAT PANEL --- */
-    .chat-panel {
-      width: 300px;
-      background: var(--panel-bg);
-      border-left: 1px solid var(--border-color);
-      backdrop-filter: blur(20px);
-      display: flex;
-      flex-direction: column;
-    }
+    /* Chat View Layout */
+    #view-chat { padding: 0; display: none; flex-direction: row; }
+    #view-chat.active { display: flex; }
 
-    .chat-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .chat-header i { color: var(--text-muted); font-size: 18px; }
-    .chat-header-text h3 { font-size: 14px; font-weight: 600; }
-    .chat-header-text p { font-size: 11px; color: var(--accent-green); }
+    /* Chat Feed */
+    .chat-container { flex-grow: 1; display: flex; flex-direction: column; position: relative; border-right: 1px solid var(--border-color); }
+    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: var(--panel-header); display: flex; align-items: center; gap: 12px; }
+    .chat-header i { color: var(--text-muted); font-size: 20px; }
+    .chat-header h3 { font-size: 15px; font-weight: 700; }
+    
+    .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .message { display: flex; gap: 12px; position: relative; padding: 4px 8px; border-radius: 8px; transition: background 0.2s; }
+    .message:hover { background: rgba(255,255,255,0.02); }
+    .message-avatar { width: 36px; height: 36px; border-radius: 50%; margin-top: 2px; }
+    .message-content { display: flex; flex-direction: column; max-width: 80%; }
+    .message-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+    .message-author { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .message-time { font-size: 11px; color: var(--text-dark); }
+    .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.4; word-wrap: break-word; }
+    
+    /* Owner Moderation Tools in Chat */
+    .mod-tools { position: absolute; right: 20px; top: 5px; display: none; gap: 8px; background: var(--panel-inner); border: 1px solid var(--border-color); padding: 4px; border-radius: 6px; }
+    .message:hover .mod-tools { display: flex; }
+    .mod-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 4px 8px; border-radius: 4px; }
+    .mod-btn:hover { background: var(--btn-hover); color: var(--text-main); }
+    .mod-btn.ban:hover { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
 
-    .chat-messages {
-      flex-grow: 1;
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .chat-msg { display: flex; gap: 10px; }
-    .chat-msg-avatar { width: 24px; height: 24px; border-radius: 50%; }
-    .chat-msg-content { display: flex; flex-direction: column; }
-    .chat-msg-author { font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
-    .chat-msg-time { font-size: 10px; color: var(--text-dark); }
-    .chat-msg-text { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    /* Chat Input */
+    .chat-input-area { padding: 20px; background: var(--panel-header); }
+    .chat-input-box { display: flex; align-items: center; gap: 12px; background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 16px; }
+    .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); font-size: 14px; outline: none; }
+    .chat-input-box button { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
+    .chat-input-box button:hover { color: var(--accent-color); }
 
-    .chat-input-wrapper {
-      padding: 16px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      gap: 8px;
-    }
-    .chat-input {
-      flex-grow: 1;
-      background: var(--panel-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-size: 13px;
-      outline: none;
-    }
-    .btn-send {
-      background: var(--panel-inner);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 38px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    /* Member List */
+    .member-list { width: 240px; background: var(--panel-bg); padding: 20px 12px; overflow-y: auto; }
+    .member-group { margin-bottom: 20px; }
+    .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; padding-left: 8px; }
+    .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; cursor: pointer; transition: background 0.2s; }
+    .member-item:hover { background: var(--btn-hover); }
+    .member-avatar { width: 28px; height: 28px; border-radius: 50%; }
+    .member-info { display: flex; flex-direction: column; }
+    .member-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .member-status { font-size: 10px; color: var(--text-muted); }
+    
+    /* System Bot Message */
+    .system-msg { text-align: center; font-size: 12px; color: var(--accent-green); background: rgba(16, 185, 129, 0.1); padding: 4px 12px; border-radius: 20px; align-self: center; margin: 10px 0; }
+    .system-msg.warn { color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+    .system-msg.danger { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
 
-    /* Responsive */
-    @media (max-width: 1200px) { .chat-panel { display: none; } }
-    @media (max-width: 768px) {
-      .dashboard-layout { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 10px; }
-      .sidebar-nav { flex-direction: row; }
-      .nav-item span, .sidebar-name, .sidebar-id { display: none; }
-      .stats-grid { grid-template-columns: 1fr; }
-    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dark); }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -374,13 +212,6 @@
     <nav>
       <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
       <div class="nav-right">
-        <div class="theme-wrapper">
-          <select id="theme-selector" class="theme-select">
-            <option value="obsidian">Obsidian Theme</option>
-            <option value="light">Daylight Theme</option>
-            <option value="midnight">Midnight Theme</option>
-          </select>
-        </div>
         <a href="https://discord.gg/t3m6MNyFEa" target="_blank" class="btn-community"><i class="fa-brands fa-discord"></i> Community</a>
       </div>
     </nav>
@@ -393,10 +224,6 @@
         <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
         <div class="divider">OR</div>
         <button class="btn-token" onclick="alert('Token login coming soon!')"><i class="fa-solid fa-key"></i> Login with Token</button>
-        <div class="features">
-          <span><i class="fa-solid fa-shield-halved"></i> Secure auth</span>
-          <span><i class="fa-solid fa-bolt"></i> Realtime updates</span>
-        </div>
       </div>
       <div class="right-panel">
         <div class="mock-window">
@@ -405,7 +232,6 @@
             <div class="url-bar">fallout.us</div>
           </div>
           <div class="dashboard-inner">
-            <div class="glow-orb" style="position: absolute; width: 200px; height: 200px; background: var(--accent-glow); filter: blur(50px); border-radius: 50%; animation: floatOrb 8s infinite;"></div>
             <div class="mock-logo">FallOut</div>
           </div>
         </div>
@@ -414,23 +240,20 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- NEW DASHBOARD UI                           -->
+  <!-- DASHBOARD UI                               -->
   <!-- ========================================== -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
-    <!-- 1. Left Sidebar -->
+    <!-- Sidebar -->
     <aside class="sidebar animate-in">
       <div class="sidebar-logo"><i class="fa-solid fa-angles-right"></i> <span>FallOut</span></div>
 
       <div class="nav-section">MAIN</div>
       <nav class="sidebar-nav">
-        <a href="#" class="nav-item active"><i class="fa-solid fa-table-columns"></i> <span>Dash</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-cookie"></i> <span>Cookie</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-database"></i> <span>Storage</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-globe"></i> <span>Sites</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-filter"></i> <span>Filters</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-share-nodes"></i> <span>Referral</span></a>
+        <a onclick="switchView('methods')" id="nav-methods" class="nav-item"><i class="fa-solid fa-code"></i> <span>Methods</span></a>
+        <a onclick="switchView('chat')" id="nav-chat" class="nav-item active"><i class="fa-solid fa-comments"></i> <span>Chat</span></a>
+        <a onclick="switchView('tools')" id="nav-tools" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> <span>Tools</span></a>
+        <a onclick="switchView('settings')" id="nav-settings" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
       </nav>
 
       <div class="sidebar-footer">
@@ -439,106 +262,92 @@
           <div class="profile-text">
             <div class="sidebar-name">
               <span id="sidebar-name">User</span>
-              <span id="owner-badge" class="owner-badge hidden">Owner</span>
+              <span id="sidebar-role-tag" class="member-badge">Member</span>
             </div>
-            <div id="sidebar-id" class="sidebar-id">USER</div>
+            <div id="sidebar-id" class="sidebar-id">ID</div>
           </div>
         </div>
-        <a href="#" class="nav-item"><i class="fa-solid fa-circle-question"></i> <span>Support</span></a>
-        <a href="#" class="nav-item" onclick="logoutDiscord()"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Log out</span></a>
+        <a onclick="logoutDiscord()" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Log out</span></a>
       </div>
     </aside>
 
-    <!-- 2. Main Dashboard Content -->
+    <!-- Main Content -->
     <main class="dashboard-main animate-in">
-      <div class="top-header">
-        <h1>Dashboard</h1>
-      </div>
-
-      <!-- Stats Grid -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-title">TOTAL ACCOUNTS</div>
-          <div class="stat-value">0</div>
-          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">TOTAL VISITS</div>
-          <div class="stat-value">0</div>
-          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">TOTAL SECURED</div>
-          <div class="stat-value">0</div>
-          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
+      
+      <!-- Methods View -->
+      <div id="view-methods" class="view-panel">
+        <div class="coming-soon">
+          <i class="fa-solid fa-code"></i>
+          <h2>Methods</h2>
+          <p>Our methods are currently being updated. Coming soon!</p>
         </div>
       </div>
 
-      <!-- Chart Area -->
-      <div class="chart-container">
-        <div class="chart-header">
-          <div class="chart-title">Overview</div>
-          <div class="chart-tabs">
-            <div class="chart-tab active">HITS</div>
-            <div class="chart-tab">ROBUX</div>
-            <div class="chart-tab">RAP</div>
-            <div class="chart-tab">24H</div>
-            <div class="chart-tab">7D</div>
+      <!-- Tools View -->
+      <div id="view-tools" class="view-panel">
+        <div class="coming-soon">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <h2>Tools</h2>
+          <p>We are building the best tools for you. Coming soon!</p>
+        </div>
+      </div>
+
+      <!-- Settings View -->
+      <div id="view-settings" class="view-panel">
+        <div class="coming-soon">
+          <i class="fa-solid fa-gear"></i>
+          <h2>Settings</h2>
+          <p>Customization options will be available here soon.</p>
+        </div>
+      </div>
+
+      <!-- CHAT VIEW -->
+      <div id="view-chat" class="view-panel active">
+        
+        <!-- Chat Feed -->
+        <div class="chat-container">
+          <div class="chat-header">
+            <i class="fa-solid fa-hashtag"></i>
+            <h3>general-chat</h3>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <!-- Messages get injected here -->
+          </div>
+
+          <div class="chat-input-area">
+            <div class="chat-input-box">
+              <button><i class="fa-solid fa-plus"></i></button>
+              <input type="text" id="chat-input" placeholder="Message the community..." onkeypress="handleChatEnter(event)" />
+              <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
           </div>
         </div>
-        <div class="chart-visual">
-          <div class="chart-line"></div>
+
+        <!-- Member List -->
+        <div class="member-list">
+          <div class="member-group">
+            <div class="member-group-title">Owner</div>
+            <div id="owner-list"></div>
+          </div>
+          <div class="member-group">
+            <div class="member-group-title">Members — <span id="member-count">0</span></div>
+            <div id="member-list-container"></div>
+          </div>
         </div>
-        <div class="chart-labels">
-          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-        </div>
+
       </div>
     </main>
-
-    <!-- 3. Right Chat Panel -->
-    <aside class="chat-panel animate-in">
-      <div class="chat-header">
-        <i class="fa-brands fa-discord"></i>
-        <div class="chat-header-text">
-          <h3>Community</h3>
-          <p>1 Online · 20 History</p>
-        </div>
-      </div>
-      
-      <div class="chat-messages">
-        <div class="chat-msg">
-          <img src="https://cdn.discordapp.com/embed/avatars/0.png" class="chat-msg-avatar" />
-          <div class="chat-msg-content">
-            <div class="chat-msg-author">cantrack (you)</div>
-            <div class="chat-msg-text">Welcome to the FallOut dashboard!</div>
-          </div>
-        </div>
-        <div class="chat-msg">
-          <img src="https://cdn.discordapp.com/embed/avatars/1.png" class="chat-msg-avatar" />
-          <div class="chat-msg-content">
-            <div class="chat-msg-author">rif8 <span class="chat-msg-time">05:30 PM</span></div>
-            <div class="chat-msg-text">sup</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="chat-input-wrapper">
-        <input type="text" class="chat-input" placeholder="Message the community..." />
-        <button class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
-      </div>
-    </aside>
-
   </div>
-
 
   <!-- ========================================== -->
   <!-- JAVASCRIPT                                 -->
   <!-- ========================================== -->
   <script>
-    // Discord Auth
+    // --- DISCORD AUTH ---
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
-    const OWNER_ID = '1547664191228346439';
+    const OWNER_ID = '1547664191228346439'; // Your ID
 
     function generateRandomString(length) {
       let text = '';
@@ -591,51 +400,272 @@
     }
     checkAuthCallback();
 
+    // --- STATE & DATA ---
+    let currentUser = null;
+    let isOwner = false;
+    let mutedUsers = [];
+    let recentMessages = []; // For anti-spam
+
+    // Mock Members List
+    const fakeMembers = [
+      { id: '1', username: 'rif8', avatar: 'https://cdn.discordapp.com/embed/avatars/1.png' },
+      { id: '2', username: 'cheriii', avatar: 'https://cdn.discordapp.com/embed/avatars/2.png' },
+      { id: '3', username: 'kaiden4k', avatar: 'https://cdn.discordapp.com/embed/avatars/3.png' },
+      { id: '4', username: 'ipukeglitter', avatar: 'https://cdn.discordapp.com/embed/avatars/4.png' }
+    ];
+
+    // Mock Initial Messages
+    let chatMessages = [
+      { user: fakeMembers[0], text: 'Welcome to the FallOut chat!', time: '05:30 PM', type: 'msg' },
+      { user: fakeMembers[2], text: 'Has anyone tried the new methods yet?', time: '05:32 PM', type: 'msg' },
+    ];
+
     function checkLoginState() {
       const savedUser = localStorage.getItem('discord_user');
       if (savedUser) {
-        const user = JSON.parse(savedUser);
+        currentUser = JSON.parse(savedUser);
+        isOwner = currentUser.id === OWNER_ID;
+
         document.getElementById('landing-page').classList.add('hidden');
         document.getElementById('dashboard-page').classList.remove('hidden');
         
-        document.getElementById('sidebar-name').textContent = user.username;
-        document.getElementById('sidebar-id').textContent = '@' + user.id;
+        // Setup Sidebar Profile
+        document.getElementById('sidebar-name').textContent = currentUser.username;
+        document.getElementById('sidebar-id').textContent = '@' + currentUser.id;
         
-        let avatarUrl = `https://cdn.discordapp.com/embed/avatars/${parseInt(user.id) % 5}.png`;
-        if (user.avatar) avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`;
-        document.getElementById('sidebar-avatar').src = avatarUrl;
+        const roleTag = document.getElementById('sidebar-role-tag');
+        if (isOwner) {
+          roleTag.textContent = 'Owner';
+          roleTag.className = 'owner-badge';
+        } else {
+          roleTag.textContent = 'Member';
+          roleTag.className = 'member-badge';
+        }
 
-        if (user.id === OWNER_ID) document.getElementById('owner-badge').classList.remove('hidden');
+        let avatarUrl = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
+        if (currentUser.avatar) avatarUrl = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
+        document.getElementById('sidebar-avatar').src = avatarUrl;
+        currentUser.avatarUrl = avatarUrl; // Store for chat
+
+        renderMembers();
+        renderChat();
+        switchView('chat'); // Default to chat
       }
     }
     checkLoginState();
 
-    // Theme Logic
-    const themeSelector = document.getElementById('theme-selector');
-    let starRgb = '255, 255, 255';
-    let trailRgb = '99, 102, 241';
+    // --- UI NAVIGATION ---
+    function switchView(viewId) {
+      // Update sidebar active state
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(`nav-${viewId}`).classList.add('active');
 
-    function updateThemeColors() {
-      const styles = getComputedStyle(document.documentElement);
-      starRgb = styles.getPropertyValue('--star-rgb').trim();
-      trailRgb = styles.getPropertyValue('--trail-rgb').trim();
+      // Hide all views
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+      
+      // Show selected view
+      document.getElementById(`view-${viewId}`).classList.add('active');
+
+      // Scroll chat to bottom if opening chat
+      if (viewId === 'chat') {
+        setTimeout(scrollToBottom, 50);
+      }
     }
 
-    if (themeSelector) {
-      themeSelector.addEventListener('change', (e) => {
-        document.body.setAttribute('data-theme', e.target.value);
-        updateThemeColors();
+    // --- RENDER MEMBERS ---
+    function renderMembers() {
+      const ownerList = document.getElementById('owner-list');
+      const memberList = document.getElementById('member-list-container');
+      ownerList.innerHTML = '';
+      memberList.innerHTML = '';
+
+      // Always show current user at top of respective list
+      if (isOwner) {
+        ownerList.innerHTML += createMemberHTML(currentUser, true);
+      } else {
+        memberList.innerHTML += createMemberHTML(currentUser, false);
+      }
+
+      // Add fake members
+      fakeMembers.forEach(m => {
+        memberList.innerHTML += createMemberHTML(m, false);
       });
-    }
-    updateThemeColors();
-  </script>
 
-  <!-- Canvas Animation -->
-  <script>
+      document.getElementById('member-count').textContent = fakeMembers.length + (isOwner ? 0 : 1);
+    }
+
+    function createMemberHTML(user, isOwnerRole) {
+      const tag = isOwnerRole ? `<span class="owner-badge" style="margin-left:6px;">Owner</span>` : '';
+      return `
+        <div class="member-item">
+          <img src="${user.avatarUrl || user.avatar}" class="member-avatar" />
+          <div class="member-info">
+            <div class="member-name">${user.username} ${tag}</div>
+            <div class="member-status">Online</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- RENDER CHAT ---
+    function renderChat() {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+
+      chatMessages.forEach((msg, index) => {
+        if (msg.type === 'system') {
+          container.innerHTML += `<div class="system-msg ${msg.warnType || ''}">${msg.text}</div>`;
+          return;
+        }
+
+        // Moderation buttons (Only visible to Owner, not on their own messages)
+        let modButtons = '';
+        if (isOwner && msg.user.id !== currentUser.id) {
+          modButtons = `
+            <div class="mod-tools">
+              <button class="mod-btn" onclick="muteUser('${msg.user.id}', '${msg.user.username}')"><i class="fa-solid fa-microphone-slash"></i> Mute 10m</button>
+              <button class="mod-btn ban" onclick="banUser('${msg.user.id}', '${msg.user.username}')"><i class="fa-solid fa-gavel"></i> IP Ban</button>
+            </div>
+          `;
+        }
+
+        const isOwnerMsg = msg.user.id === OWNER_ID;
+        const badge = isOwnerMsg ? `<span class="owner-badge" style="margin-left:4px;">Owner</span>` : '';
+
+        container.innerHTML += `
+          <div class="message">
+            <img src="${msg.user.avatarUrl || msg.user.avatar}" class="message-avatar" />
+            <div class="message-content">
+              <div class="message-header">
+                <span class="message-author">${msg.user.username} ${badge}</span>
+                <span class="message-time">${msg.time}</span>
+              </div>
+              <div class="message-text">${msg.text}</div>
+            </div>
+            ${modButtons}
+          </div>
+        `;
+      });
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      const container = document.getElementById('chat-messages');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // --- SEND MESSAGE & ANTI-SPAM BOT ---
+    function handleChatEnter(e) {
+      if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      // 1. Check if Muted
+      if (mutedUsers.includes(currentUser.id)) {
+        addSystemMessage("You are currently muted and cannot send messages.", 'danger');
+        input.value = '';
+        return;
+      }
+
+      // 2. Check Anti-Link (Block anyone but Owner from sending links)
+      const hasLink = /(https?:\/\/[^\s]+)/g.test(text);
+      if (hasLink && !isOwner) {
+        addSystemMessage("Links are not allowed in chat. Your message was blocked.", 'warn');
+        input.value = '';
+        return;
+      }
+
+      // 3. Anti-Spam Bot (Rate Limiting)
+      const now = Date.now();
+      recentMessages = recentMessages.filter(time => now - time < 10000); // Keep messages from last 10 seconds
+      recentMessages.push(now);
+
+      if (recentMessages.length > 5 && !isOwner) {
+        // They sent more than 5 messages in 10 seconds
+        muteUser(currentUser.id, currentUser.username, true);
+        input.value = '';
+        return;
+      }
+
+      // Add Message
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      chatMessages.push({
+        user: currentUser,
+        text: text,
+        time: timeStr,
+        type: 'msg'
+      });
+
+      input.value = '';
+      renderChat();
+    }
+
+    function addSystemMessage(text, warnType = '') {
+      chatMessages.push({ type: 'system', text: text, warnType: warnType });
+      renderChat();
+    }
+
+    // --- OWNER MODERATION TOOLS ---
+    function muteUser(userId, username, isAuto = false) {
+      if (!isOwner && !isAuto) return;
+      
+      if (!mutedUsers.includes(userId)) {
+        mutedUsers.push(userId);
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        
+        const msg = isAuto 
+          ? `🤖 [AutoMod] ${username} has been muted for 10 minutes for spamming.`
+          : `🤖 [Moderation] ${username} was muted by the Owner for 10 minutes.`;
+          
+        chatMessages.push({ type: 'system', text: msg, warnType: 'danger' });
+        renderChat();
+
+        // Unmute after 10 minutes (600,000 ms)
+        setTimeout(() => {
+          mutedUsers = mutedUsers.filter(id => id !== userId);
+          addSystemMessage(`🤖 [AutoMod] ${username} has been unmuted.`);
+        }, 600000);
+      }
+    }
+
+    function banUser(userId, username) {
+      if (!isOwner) return;
+      
+      if (confirm(`Are you sure you want to IP BAN ${username}? This will ban their IP address permanently.`)) {
+        chatMessages.push({ 
+          type: 'system', 
+          text: `🚫 [Moderation] ${username} has been IP BANNED by the Owner. (Bypassing VPNs blocked)`, 
+          warnType: 'danger' 
+        });
+        renderChat();
+        
+        // In a real app, you would send this IP to your backend database.
+        // For this frontend demo, we simulate removing them.
+        if (userId === currentUser.id) {
+          // If owner banned themselves (for testing)
+          localStorage.setItem('ip_banned', 'true');
+          setTimeout(() => window.location.reload(), 2000);
+        }
+      }
+    }
+
+    // Check for mock IP ban on load
+    if (localStorage.getItem('ip_banned')) {
+      alert("ACCESS DENIED: Your IP has been banned from FallOut.");
+      localStorage.clear();
+      window.location.href = "about:blank";
+    }
+
+    // --- CANVAS ANIMATION ---
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], trail = [];
     const STAR_COUNT = 120, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
+    let starRgb = '255, 255, 255', trailRgb = '99, 102, 241';
 
     function resize() {
       width = window.innerWidth; height = window.innerHeight;
