@@ -21,10 +21,9 @@
       --text-muted: #94a3b8;
       --text-dark: #475569;
       --border-color: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.15);
-      --panel-bg: rgba(15, 15, 18, 0.6);
-      --panel-inner: #0a0a0c;
-      --panel-header: rgba(255, 255, 255, 0.03);
+      --panel-bg: rgba(15, 15, 18, 0.4);
+      --panel-inner: rgba(20, 20, 25, 0.6);
+      --panel-header: rgba(255, 255, 255, 0.02);
       --accent-color: #6366f1;
       --accent-hover: #4f46e5;
       --accent-glow: rgba(99, 102, 241, 0.3);
@@ -42,7 +41,6 @@
       --text-muted: #64748b;
       --text-dark: #94a3b8;
       --border-color: rgba(0, 0, 0, 0.08);
-      --border-hover: rgba(0, 0, 0, 0.15);
       --panel-bg: rgba(255, 255, 255, 0.7);
       --panel-inner: #ffffff;
       --panel-header: rgba(0, 0, 0, 0.02);
@@ -63,9 +61,8 @@
       --text-muted: #94a3b8;
       --text-dark: #475569;
       --border-color: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(255, 255, 255, 0.2);
-      --panel-bg: rgba(30, 41, 59, 0.6);
-      --panel-inner: #0f172a;
+      --panel-bg: rgba(30, 41, 59, 0.4);
+      --panel-inner: rgba(15, 23, 42, 0.6);
       --panel-header: rgba(255, 255, 255, 0.03);
       --accent-color: #8b5cf6;
       --accent-hover: #7c3aed;
@@ -77,48 +74,6 @@
       --trail-rgb: 139, 92, 246;
     }
 
-    [data-theme="neon"] {
-      --bg-color: #090014;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #31003b 0%, #090014 70%);
-      --text-main: #fdf4ff;
-      --text-muted: #d8b4fe;
-      --text-dark: #7e22ce;
-      --border-color: rgba(216, 180, 254, 0.15);
-      --border-hover: rgba(216, 180, 254, 0.3);
-      --panel-bg: rgba(20, 0, 30, 0.7);
-      --panel-inner: #090014;
-      --panel-header: rgba(255, 255, 255, 0.03);
-      --accent-color: #ec4899;
-      --accent-hover: #db2777;
-      --accent-glow: rgba(236, 72, 153, 0.4);
-      --accent-green: #06b6d4;
-      --btn-bg: rgba(236, 72, 153, 0.1);
-      --btn-hover: rgba(236, 72, 153, 0.2);
-      --star-rgb: 236, 72, 153;
-      --trail-rgb: 236, 72, 153;
-    }
-
-    [data-theme="emerald"] {
-      --bg-color: #022c22;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #064e3b 0%, #022c22 70%);
-      --text-main: #ecfdf5;
-      --text-muted: #6ee7b7;
-      --text-dark: #047857;
-      --border-color: rgba(110, 231, 183, 0.15);
-      --border-hover: rgba(110, 231, 183, 0.3);
-      --panel-bg: rgba(2, 44, 34, 0.7);
-      --panel-inner: #022c22;
-      --panel-header: rgba(255, 255, 255, 0.03);
-      --accent-color: #10b981;
-      --accent-hover: #059669;
-      --accent-glow: rgba(16, 185, 129, 0.3);
-      --accent-green: #34d399;
-      --btn-bg: rgba(16, 185, 129, 0.1);
-      --btn-hover: rgba(16, 185, 129, 0.2);
-      --star-rgb: 52, 211, 153;
-      --trail-rgb: 52, 211, 153;
-    }
-
     /* BASE */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -127,70 +82,58 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow: hidden; /* Prevent scrolling on the whole body */
       transition: background 0.5s ease, color 0.5s ease;
     }
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
 
-    /* ANIMATIONS */
+    /* Animations */
     @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes floatWindow { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
     @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
     @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
     @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
-    @keyframes reflectPulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.05; } }
 
-    /* LAYOUTS */
+    /* ==========================================================================
+       LANDING PAGE STYLES
+       ========================================================================== */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
     .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
     .left-panel { max-width: 480px; }
-    
-    /* LANDING PAGE NAV */
     nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 60px 0; }
     .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
     .logo i { color: var(--accent-color); font-size: 18px; }
     .nav-right { display: flex; align-items: center; gap: 16px; }
-
-    /* THEME SELECTOR & BUTTONS */
     .theme-wrapper { position: relative; }
-    .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; transition: all 0.3s ease; font-family: 'Inter', sans-serif; }
-    .theme-select:hover { background: var(--btn-hover); border-color: var(--border-hover); }
+    .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; }
+    .theme-select:hover { background: var(--btn-hover); }
     .theme-wrapper::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 12px; }
-    .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-    .btn-community:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-
-    /* LANDING PAGE CONTENT */
+    .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; }
     .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 24px; text-transform: uppercase; }
     .badge .dot { width: 6px; height: 6px; background-color: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); animation: pulseGlow 2s infinite; }
     h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 16px; letter-spacing: -2px; background: linear-gradient(180deg, var(--text-main) 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-bottom: 40px; }
-    .btn-discord { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 20px var(--accent-glow); }
-    .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
-    .btn-token { width: 100%; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: all 0.3s ease; }
-    .btn-token:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+    .btn-discord { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); }
     .divider { display: flex; align-items: center; text-align: center; color: var(--text-dark); font-size: 12px; font-weight: 700; margin-bottom: 20px; }
     .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
     .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
+    .btn-token { width: 100%; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
     .features { display: flex; gap: 24px; margin-top: 40px; }
     .features span { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-dark); }
-
-    /* MOCK WINDOW */
-    .mock-window { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.2); animation: floatWindow 6s ease-in-out infinite; }
+    .mock-window { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; backdrop-filter: blur(20px); }
     .window-header { display: flex; justify-content: center; align-items: center; position: relative; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
     .mac-dots { position: absolute; left: 0; display: flex; gap: 8px; }
     .mac-dots span { width: 12px; height: 12px; border-radius: 50%; }
     .mac-dots .red { background-color: #ff5f56; } .mac-dots .yellow { background-color: #ffbd2e; } .mac-dots .green { background-color: #27c93f; }
     .url-bar { background: var(--panel-header); padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-color); }
     .dashboard-inner { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 80px 20px; text-align: center; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
-    .glow-orb { position: absolute; width: 250px; height: 250px; background: var(--accent-glow); filter: blur(60px); border-radius: 50%; z-index: 0; animation: floatOrb 8s ease-in-out infinite; pointer-events: none; }
-    .scanline { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, transparent 0%, var(--accent-glow) 50%, transparent 100%); height: 20px; width: 100%; opacity: 0.3; z-index: 1; animation: scanline 4s linear infinite; pointer-events: none; }
-    .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; display: inline-block; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
+    .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
 
     /* ==========================================================================
-       DASHBOARD LAYOUT (Post-Login)
+       NEW DASHBOARD UI
        ========================================================================== */
     .dashboard-layout {
       display: flex;
@@ -200,156 +143,223 @@
       z-index: 1;
     }
 
-    /* Sidebar */
+    /* --- LEFT SIDEBAR --- */
     .sidebar {
-      width: 260px;
+      width: 220px;
       background: var(--panel-bg);
       border-right: 1px solid var(--border-color);
       backdrop-filter: blur(20px);
       display: flex;
       flex-direction: column;
-      padding: 24px 16px;
+      padding: 20px 12px;
     }
 
     .sidebar-logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      padding: 0 12px 30px 12px;
+      padding: 0 10px 20px 10px;
     }
-    .sidebar-logo i { color: var(--accent-color); }
+    .sidebar-logo i { color: var(--accent-color); font-size: 16px; }
+
+    .nav-section {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dark);
+      margin: 15px 0 8px 10px;
+    }
 
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
       flex-grow: 1;
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       transition: all 0.2s ease;
     }
-    .nav-item i { font-size: 16px; width: 20px; text-align: center; }
-    .nav-item:hover {
-      background: var(--btn-bg);
+    .nav-item i { font-size: 14px; width: 18px; text-align: center; }
+    .nav-item:hover { background: var(--btn-bg); color: var(--text-main); }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.08); /* Subtle highlight like reference */
       color: var(--text-main);
     }
-    .nav-item.active {
-      background: var(--accent-glow);
-      color: var(--accent-color);
-      border: 1px solid var(--accent-color);
-    }
 
-    /* Sidebar Footer (Profile) */
+    /* Sidebar Footer Profile */
     .sidebar-footer {
       border-top: 1px solid var(--border-color);
-      padding-top: 16px;
+      padding-top: 12px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .profile-info {
+    .profile-card {
       display: flex;
       align-items: center;
       gap: 10px;
-      overflow: hidden;
-    }
-    .sidebar-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--border-color);
-    }
-    .profile-text {
-      display: flex;
-      flex-direction: column;
-    }
-    .sidebar-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 120px;
-    }
-    .sidebar-id {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .owner-badge {
-      font-size: 9px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
-    }
-
-    .btn-logout {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 8px;
+      padding: 8px 10px;
+      background: var(--panel-inner);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      transition: all 0.2s ease;
+      margin-bottom: 8px;
     }
-    .btn-logout:hover {
-      color: #ef4444;
-      background: rgba(239, 68, 68, 0.1);
-    }
+    .sidebar-avatar { width: 28px; height: 28px; border-radius: 50%; }
+    .profile-text { display: flex; flex-direction: column; overflow: hidden; }
+    .sidebar-name { font-size: 12px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 4px; }
+    .owner-badge { font-size: 8px; font-weight: 800; background: #d97706; color: #fff; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
+    .sidebar-id { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
 
-    /* Dashboard Main Content Area */
-    .dashboard-content {
+    /* --- MAIN CONTENT AREA --- */
+    .dashboard-main {
       flex-grow: 1;
-      padding: 40px;
+      padding: 24px 32px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    
-    .dash-welcome h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-    .dash-welcome p {
-      font-size: 16px;
-      color: var(--text-muted);
+      overflow-y: auto;
     }
 
-    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 60px; } }
+    .top-header { margin-bottom: 24px; }
+    .top-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; background: none; -webkit-text-fill-color: var(--text-main); }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--panel-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-title { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+    .stat-footer { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-dark); }
+    .stat-badge { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
+    /* Chart Area Placeholder */
+    .chart-container {
+      background: var(--panel-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .chart-title { font-size: 16px; font-weight: 600; }
+    .chart-tabs { display: flex; gap: 8px; background: var(--panel-header); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); }
+    .chart-tab { padding: 6px 12px; font-size: 11px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 4px; }
+    .chart-tab.active { background: var(--text-main); color: var(--bg-color); }
+    
+    .chart-visual {
+      flex-grow: 1;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 10px;
+    }
+    /* Faux Chart Line */
+    .chart-line {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    }
+    .chart-labels { display: flex; justify-content: space-between; padding-top: 10px; font-size: 10px; color: var(--text-dark); }
+
+    /* --- RIGHT CHAT PANEL --- */
+    .chat-panel {
+      width: 300px;
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border-color);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-header i { color: var(--text-muted); font-size: 18px; }
+    .chat-header-text h3 { font-size: 14px; font-weight: 600; }
+    .chat-header-text p { font-size: 11px; color: var(--accent-green); }
+
+    .chat-messages {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-msg { display: flex; gap: 10px; }
+    .chat-msg-avatar { width: 24px; height: 24px; border-radius: 50%; }
+    .chat-msg-content { display: flex; flex-direction: column; }
+    .chat-msg-author { font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+    .chat-msg-time { font-size: 10px; color: var(--text-dark); }
+    .chat-msg-text { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .chat-input-wrapper {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input {
+      flex-grow: 1;
+      background: var(--panel-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+    .btn-send {
+      background: var(--panel-inner);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) { .chat-panel { display: none; } }
     @media (max-width: 768px) {
-      .sidebar { width: 80px; padding: 24px 8px; }
-      .sidebar-logo span, .nav-item span, .profile-text { display: none; }
-      .nav-item { justify-content: center; padding: 12px; }
-      .sidebar-footer { flex-direction: column; gap: 10px; }
-      .sidebar-logo { justify-content: center; padding: 0 0 20px 0; }
+      .dashboard-layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 10px; }
+      .sidebar-nav { flex-direction: row; }
+      .nav-item span, .sidebar-name, .sidebar-id { display: none; }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -358,132 +368,165 @@
   <canvas id="bg-canvas"></canvas>
 
   <!-- ========================================== -->
-  <!-- LANDING PAGE VIEW                          -->
+  <!-- LANDING PAGE                               -->
   <!-- ========================================== -->
   <div id="landing-page" class="container">
     <nav>
-      <div class="logo">
-        <i class="fa-solid fa-angles-right"></i>
-        FallOut
-      </div>
-      
+      <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
       <div class="nav-right">
         <div class="theme-wrapper">
           <select id="theme-selector" class="theme-select">
             <option value="obsidian">Obsidian Theme</option>
             <option value="light">Daylight Theme</option>
             <option value="midnight">Midnight Theme</option>
-            <option value="neon">Neon Cyberpunk</option>
-            <option value="emerald">Emerald Forest</option>
           </select>
         </div>
-        <a href="https://discord.gg/t3m6MNyFEa" target="_blank" rel="noopener noreferrer" class="btn-community">
-          <i class="fa-brands fa-discord"></i> Community
-        </a>
+        <a href="https://discord.gg/t3m6MNyFEa" target="_blank" class="btn-community"><i class="fa-brands fa-discord"></i> Community</a>
       </div>
     </nav>
 
     <div class="main-grid">
-      
       <div class="left-panel">
-        <div class="badge">
-          <span class="dot"></span> Servers Online
-        </div>
-        
+        <div class="badge"><span class="dot"></span> Servers Online</div>
         <h1>Access FallOut<br>Dashboard.</h1>
         <p class="subtitle">The #1 beaming site</p>
-
-        <!-- Default Login View -->
-        <div id="login-options" class="animate-in">
-          <button class="btn-discord" onclick="loginWithDiscord()">
-            <i class="fa-brands fa-discord"></i> Login with Discord
-          </button>
-
-          <div class="divider">OR</div>
-
-          <button class="btn-token" onclick="alert('Token login coming soon!')">
-            <i class="fa-solid fa-key"></i> Login with Token
-          </button>
-        </div>
-
+        <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
+        <div class="divider">OR</div>
+        <button class="btn-token" onclick="alert('Token login coming soon!')"><i class="fa-solid fa-key"></i> Login with Token</button>
         <div class="features">
           <span><i class="fa-solid fa-shield-halved"></i> Secure auth</span>
           <span><i class="fa-solid fa-bolt"></i> Realtime updates</span>
-          <span><i class="fa-solid fa-chart-line"></i> 35 logs captured</span>
         </div>
       </div>
-
       <div class="right-panel">
         <div class="mock-window">
           <div class="window-header">
-            <div class="mac-dots">
-              <span class="red"></span><span class="yellow"></span><span class="green"></span>
-            </div>
+            <div class="mac-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
             <div class="url-bar">fallout.us</div>
           </div>
           <div class="dashboard-inner">
-            <div class="glow-orb"></div>
-            <div class="scanline"></div>
+            <div class="glow-orb" style="position: absolute; width: 200px; height: 200px; background: var(--accent-glow); filter: blur(50px); border-radius: 50%; animation: floatOrb 8s infinite;"></div>
             <div class="mock-logo">FallOut</div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- DASHBOARD VIEW (Hidden until login)        -->
+  <!-- NEW DASHBOARD UI                           -->
   <!-- ========================================== -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
-    <!-- Sidebar Menu -->
+    <!-- 1. Left Sidebar -->
     <aside class="sidebar animate-in">
-      <div class="sidebar-logo">
-        <i class="fa-solid fa-angles-right"></i>
-        <span>FallOut</span>
-      </div>
+      <div class="sidebar-logo"><i class="fa-solid fa-angles-right"></i> <span>FallOut</span></div>
 
+      <div class="nav-section">MAIN</div>
       <nav class="sidebar-nav">
-        <a href="#" class="nav-item active">
-          <i class="fa-solid fa-code"></i> <span>Methods</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-screwdriver-wrench"></i> <span>Tools</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-comments"></i> <span>Chat</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-gear"></i> <span>Settings</span>
-        </a>
+        <a href="#" class="nav-item active"><i class="fa-solid fa-table-columns"></i> <span>Dash</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-cookie"></i> <span>Cookie</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-database"></i> <span>Storage</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-globe"></i> <span>Sites</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-filter"></i> <span>Filters</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-share-nodes"></i> <span>Referral</span></a>
       </nav>
 
-      <!-- Sidebar Profile & Logout -->
       <div class="sidebar-footer">
-        <div class="profile-info">
+        <div class="profile-card">
           <img id="sidebar-avatar" class="sidebar-avatar" src="" alt="Avatar" />
           <div class="profile-text">
             <div class="sidebar-name">
               <span id="sidebar-name">User</span>
               <span id="owner-badge" class="owner-badge hidden">Owner</span>
             </div>
-            <div id="sidebar-id" class="sidebar-id">@0000</div>
+            <div id="sidebar-id" class="sidebar-id">USER</div>
           </div>
         </div>
-        <button class="btn-logout" onclick="logoutDiscord()">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i>
-        </button>
+        <a href="#" class="nav-item"><i class="fa-solid fa-circle-question"></i> <span>Support</span></a>
+        <a href="#" class="nav-item" onclick="logoutDiscord()"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Log out</span></a>
       </div>
     </aside>
 
-    <!-- Main Dashboard Content -->
-    <main class="dashboard-content animate-in">
-      <div class="dash-welcome">
-        <h1>Welcome, <span id="dash-username">User</span>.</h1>
-        <p>Select a tool from the sidebar to get started.</p>
+    <!-- 2. Main Dashboard Content -->
+    <main class="dashboard-main animate-in">
+      <div class="top-header">
+        <h1>Dashboard</h1>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-title">TOTAL ACCOUNTS</div>
+          <div class="stat-value">0</div>
+          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">TOTAL VISITS</div>
+          <div class="stat-value">0</div>
+          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">TOTAL SECURED</div>
+          <div class="stat-value">0</div>
+          <div class="stat-footer"><span class="stat-badge">+0% Today</span> 0 today · 0 yesterday</div>
+        </div>
+      </div>
+
+      <!-- Chart Area -->
+      <div class="chart-container">
+        <div class="chart-header">
+          <div class="chart-title">Overview</div>
+          <div class="chart-tabs">
+            <div class="chart-tab active">HITS</div>
+            <div class="chart-tab">ROBUX</div>
+            <div class="chart-tab">RAP</div>
+            <div class="chart-tab">24H</div>
+            <div class="chart-tab">7D</div>
+          </div>
+        </div>
+        <div class="chart-visual">
+          <div class="chart-line"></div>
+        </div>
+        <div class="chart-labels">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
       </div>
     </main>
+
+    <!-- 3. Right Chat Panel -->
+    <aside class="chat-panel animate-in">
+      <div class="chat-header">
+        <i class="fa-brands fa-discord"></i>
+        <div class="chat-header-text">
+          <h3>Community</h3>
+          <p>1 Online · 20 History</p>
+        </div>
+      </div>
+      
+      <div class="chat-messages">
+        <div class="chat-msg">
+          <img src="https://cdn.discordapp.com/embed/avatars/0.png" class="chat-msg-avatar" />
+          <div class="chat-msg-content">
+            <div class="chat-msg-author">cantrack (you)</div>
+            <div class="chat-msg-text">Welcome to the FallOut dashboard!</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <img src="https://cdn.discordapp.com/embed/avatars/1.png" class="chat-msg-avatar" />
+          <div class="chat-msg-content">
+            <div class="chat-msg-author">rif8 <span class="chat-msg-time">05:30 PM</span></div>
+            <div class="chat-msg-text">sup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-wrapper">
+        <input type="text" class="chat-input" placeholder="Message the community..." />
+        <button class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </aside>
 
   </div>
 
@@ -492,12 +535,10 @@
   <!-- JAVASCRIPT                                 -->
   <!-- ========================================== -->
   <script>
-    // ==========================================
-    // 1. DISCORD AUTHENTICATION (PKCE)
-    // ==========================================
+    // Discord Auth
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
-    const OWNER_ID = '1547664191228346439'; // Your Discord ID
+    const OWNER_ID = '1547664191228346439';
 
     function generateRandomString(length) {
       let text = '';
@@ -510,19 +551,14 @@
       const encoder = new TextEncoder();
       const data = encoder.encode(codeVerifier);
       const digest = await window.crypto.subtle.digest('SHA-256', data);
-      return btoa(String.fromCharCode(...new Uint8Array(digest)))
-        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
     async function loginWithDiscord() {
       const codeVerifier = generateRandomString(64);
       localStorage.setItem('code_verifier', codeVerifier);
-      
       const codeChallenge = await generateCodeChallenge(codeVerifier);
-      
-      const authUrl = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${codeChallenge}&code_challenge_method=S256`;
-      
-      window.location.href = authUrl;
+      window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${codeChallenge}&code_challenge_method=S256`;
     }
 
     function logoutDiscord() {
@@ -532,89 +568,50 @@
     }
 
     async function checkAuthCallback() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const code = urlParams.get('code');
-      
+      const code = new URLSearchParams(window.location.search).get('code');
       if (code) {
         window.history.replaceState({}, document.title, "/");
-        
         const codeVerifier = localStorage.getItem('code_verifier');
         if (!codeVerifier) return;
-
         try {
-          const tokenResponse = await fetch('https://discord.com/api/oauth2/token', {
+          const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-              client_id: CLIENT_ID,
-              grant_type: 'authorization_code',
-              code: code,
-              redirect_uri: REDIRECT_URI,
-              code_verifier: codeVerifier
-            })
+            body: new URLSearchParams({ client_id: CLIENT_ID, grant_type: 'authorization_code', code, redirect_uri: REDIRECT_URI, code_verifier: codeVerifier })
           });
-
-          const tokenData = await tokenResponse.json();
-          
+          const tokenData = await tokenRes.json();
           if (tokenData.access_token) {
             localStorage.setItem('discord_token', tokenData.access_token);
-            
-            const userResponse = await fetch('https://discord.com/api/users/@me', {
-              headers: { Authorization: `Bearer ${tokenData.access_token}` }
-            });
-            const userData = await userResponse.json();
-            
-            localStorage.setItem('discord_user', JSON.stringify(userData));
+            const userRes = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${tokenData.access_token}` } });
+            localStorage.setItem('discord_user', JSON.stringify(await userRes.json()));
             window.location.reload();
           }
-        } catch (error) {
-          console.error("Auth error:", error);
-        }
+        } catch (e) { console.error(e); }
       }
     }
-
     checkAuthCallback();
 
-    // ==========================================
-    // 2. CHECK LOGIN STATE & LOAD DASHBOARD
-    // ==========================================
     function checkLoginState() {
       const savedUser = localStorage.getItem('discord_user');
-      
       if (savedUser) {
         const user = JSON.parse(savedUser);
-        
-        // 1. Hide Landing Page, Show Dashboard
         document.getElementById('landing-page').classList.add('hidden');
         document.getElementById('dashboard-page').classList.remove('hidden');
         
-        // 2. Set Usernames
         document.getElementById('sidebar-name').textContent = user.username;
         document.getElementById('sidebar-id').textContent = '@' + user.id;
-        document.getElementById('dash-username').textContent = user.username;
         
-        // 3. Set Avatars
         let avatarUrl = `https://cdn.discordapp.com/embed/avatars/${parseInt(user.id) % 5}.png`;
-        if (user.avatar) {
-          avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`;
-        }
+        if (user.avatar) avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`;
         document.getElementById('sidebar-avatar').src = avatarUrl;
 
-        // 4. OWNER CHECK
-        if (user.id === OWNER_ID) {
-          document.getElementById('owner-badge').classList.remove('hidden');
-        }
+        if (user.id === OWNER_ID) document.getElementById('owner-badge').classList.remove('hidden');
       }
     }
-    
     checkLoginState();
 
-    // ==========================================
-    // 3. THEME LOGIC
-    // ==========================================
+    // Theme Logic
     const themeSelector = document.getElementById('theme-selector');
-    const bodyElement = document.body;
-    
     let starRgb = '255, 255, 255';
     let trailRgb = '99, 102, 241';
 
@@ -624,89 +621,53 @@
       trailRgb = styles.getPropertyValue('--trail-rgb').trim();
     }
 
-    themeSelector.addEventListener('change', (e) => {
-      bodyElement.setAttribute('data-theme', e.target.value);
-      updateThemeColors();
-    });
-
+    if (themeSelector) {
+      themeSelector.addEventListener('change', (e) => {
+        document.body.setAttribute('data-theme', e.target.value);
+        updateThemeColors();
+      });
+    }
     updateThemeColors();
   </script>
 
-  <!-- CANVAS ANIMATION -->
+  <!-- Canvas Animation -->
   <script>
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
-
-    let width, height;
-    let stars = [];
-    let trail = [];
-    
-    const STAR_COUNT = 120;
-    const TRAIL_MAX_AGE = 40; 
-    const TRAIL_DENSITY = 4; 
+    let width, height, stars = [], trail = [];
+    const STAR_COUNT = 120, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
 
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
-      initStars();
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = width; canvas.height = height;
+      stars = [];
+      for (let i = 0; i < STAR_COUNT; i++) stars.push(new Star());
     }
-
     window.addEventListener('resize', resize);
 
     class Star {
-      constructor() {
-        this.reset();
-        this.y = Math.random() * height; 
-      }
+      constructor() { this.reset(); this.y = Math.random() * height; }
       reset() {
-        this.x = Math.random() * width;
-        this.y = height + 10;
+        this.x = Math.random() * width; this.y = height + 10;
         this.size = Math.random() * 1.5 + 0.5;
-        this.speedY = Math.random() * 0.5 + 0.1; 
-        this.speedX = (Math.random() - 0.5) * 0.3;
-        this.opacity = Math.random() * 0.6 + 0.2;
-        this.twinkle = Math.random() * 0.02 + 0.005;
-        this.twinkleDir = 1;
+        this.speedY = Math.random() * 0.5 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.6 + 0.2; this.twinkle = Math.random() * 0.02 + 0.005; this.twinkleDir = 1;
       }
       update() {
-        this.y -= this.speedY;
-        this.x += this.speedX;
+        this.y -= this.speedY; this.x += this.speedX;
         this.opacity += this.twinkle * this.twinkleDir;
-        if (this.opacity > 0.8 || this.opacity < 0.1) { this.twinkleDir *= -1; }
-        if (this.y < -10 || this.x < -10 || this.x > width + 10) {
-          this.reset();
-          this.y = height + 10;
-          this.x = Math.random() * width;
-        }
+        if (this.opacity > 0.8 || this.opacity < 0.1) this.twinkleDir *= -1;
+        if (this.y < -10 || this.x < -10 || this.x > width + 10) { this.reset(); this.y = height + 10; this.x = Math.random() * width; }
       }
       draw() {
         ctx.fillStyle = `rgba(${starRgb}, ${this.opacity})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    function initStars() {
-      stars = [];
-      for (let i = 0; i < STAR_COUNT; i++) { stars.push(new Star()); }
-    }
-
-    let mouseX = -100;
-    let mouseY = -100;
-
     window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
       for (let i = 0; i < TRAIL_DENSITY; i++) {
-        trail.push({
-          x: mouseX + (Math.random() - 0.5) * 20,
-          y: mouseY + (Math.random() - 0.5) * 20,
-          age: 0,
-          size: Math.random() * 3 + 1
-        });
+        trail.push({ x: e.clientX + (Math.random() - 0.5) * 20, y: e.clientY + (Math.random() - 0.5) * 20, age: 0, size: Math.random() * 3 + 1 });
       }
     });
 
@@ -714,21 +675,16 @@
       ctx.clearRect(0, 0, width, height);
       stars.forEach(star => { star.update(); star.draw(); });
       for (let i = 0; i < trail.length; i++) {
-        let p = trail[i];
-        p.age += 1;
+        let p = trail[i]; p.age += 1;
         let opacity = Math.max(0, 1 - (p.age / TRAIL_MAX_AGE));
         ctx.fillStyle = `rgba(${trailRgb}, ${opacity * 0.8})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
         if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
       }
-      if (trail.length > 250) { trail.splice(0, trail.length - 250); }
+      if (trail.length > 250) trail.splice(0, trail.length - 250);
       requestAnimationFrame(animate);
     }
-
-    resize();
-    animate();
+    resize(); animate();
   </script>
 </body>
 </html>
