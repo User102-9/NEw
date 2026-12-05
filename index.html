@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FallOut | Dashboard</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://cdn.discordapp.com; connect-src https://discord.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" referrerpolicy="no-referrer">
 
   <style>
     /* ==========================================================================
@@ -386,6 +388,20 @@
         <i class="fa-solid fa-code"></i>
         <h2>Methods</h2>
         <p>Our premium methods are currently being updated.</p>
+        <div class="settings-content" style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-seedling" style="color:var(--accent-color); margin-right:8px;"></i> Basic</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-bolt" style="color:var(--accent-color); margin-right:8px;"></i> Advanced</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-crown" style="color:var(--accent-color); margin-right:8px;"></i> OP</h3>
+            <p>Coming soon.</p>
+          </div>
+        </div>
       </div>
 
       <div id="view-tools" class="view-container center-view">
@@ -464,9 +480,9 @@
     let sessionTokens = {}; 
 
     function generateRandomString(length) {
-      let text = ''; const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      for (let i = 0; i < length; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
-      return text;
+      const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      const bytes = crypto.getRandomValues(new Uint8Array(length));
+      return Array.from(bytes, b => possible[b % possible.length]).join('');
     }
 
     async function generateCodeChallenge(v) {
@@ -477,25 +493,46 @@
     async function loginWithDiscord() {
       try {
         const verifier = generateRandomString(64);
-        sessionStorage.setItem('code_verifier', verifier); 
+        sessionStorage.setItem('code_verifier', verifier);
+        const state = generateRandomString(32);
+        sessionStorage.setItem('oauth_state', state);
         const challenge = await generateCodeChallenge(verifier);
-        window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256`;
+        window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256&state=${state}`;
       } catch (e) {
         alert("Login failed. Make sure you are on HTTPS.");
       }
     }
 
+    function isSafeAvatarUrl(u) {
+      return typeof u === 'string' && /^https:\/\/cdn\.discordapp\.com\/(embed\/avatars\/[0-4]|avatars\/\d{5,25}\/(a_)?[a-f0-9]{32})\.png$/.test(u);
+    }
+    function isValidUser(u) {
+      return u && typeof u === 'object' && typeof u.id === 'string' && /^\d{5,25}$/.test(u.id) &&
+        typeof u.username === 'string' && u.username.length > 0 && u.username.length <= 32 &&
+        (u.avatar == null || (typeof u.avatar === 'string' && /^(a_)?[a-f0-9]{32}$/.test(u.avatar))) &&
+        (u.avatarUrl === undefined || isSafeAvatarUrl(u.avatarUrl));
+    }
+
     function logout() {
       sessionStorage.removeItem('discord_user');
+      sessionTokens = {};
       currentUser = null;
       window.location.reload();
     }
 
     async function checkAuth() {
-      const code = new URLSearchParams(window.location.search).get('code');
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
       if (code) {
         window.history.replaceState({}, document.title, "/");
         const verifier = sessionStorage.getItem('code_verifier');
+        const expectedState = sessionStorage.getItem('oauth_state');
+        sessionStorage.removeItem('code_verifier');
+        sessionStorage.removeItem('oauth_state');
+        if (!verifier || !expectedState || params.get('state') !== expectedState || !/^[A-Za-z0-9]+$/.test(code)) {
+          console.warn('Login rejected: invalid or replayed OAuth response.');
+          return;
+        }
         try {
           const res = await fetch('https://discord.com/api/oauth2/token', {
             method: 'POST',
@@ -505,7 +542,9 @@
           const data = await res.json();
           if (data.access_token) {
             const userRes = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${data.access_token}` } });
-            const userData = await userRes.json();
+            const raw = await userRes.json();
+            if (!userRes.ok || !isValidUser(raw)) throw new Error('Invalid user data');
+            const userData = { id: raw.id, username: String(raw.username).slice(0, 32), avatar: raw.avatar };
             
             let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(userData.id) % 5}.png`;
             if (userData.avatar) avatar = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
@@ -522,8 +561,8 @@
     // 3. TOKEN SYSTEM
     // ==========================================
     function generateToken() {
-      const token = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
-      sessionTokens[token] = currentUser;
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b => b.toString(16).padStart(2, '0')).join('');
+      sessionTokens[token] = { user: currentUser, expires: Date.now() + 10 * 60 * 1000 };
       document.getElementById('generated-token').textContent = token;
       alert("Token generated! Save it somewhere safe.");
     }
@@ -531,8 +570,10 @@
     function handleTokenLogin() {
       const token = document.getElementById('login-token-input').value.trim();
       if(!token) return;
-      if(sessionTokens[token]) {
-        sessionStorage.setItem('discord_user', JSON.stringify(sessionTokens[token]));
+      const entry = Object.prototype.hasOwnProperty.call(sessionTokens, token) ? sessionTokens[token] : null;
+      if (entry) delete sessionTokens[token];
+      if(entry && entry.expires > Date.now() && isValidUser(entry.user)) {
+        sessionStorage.setItem('discord_user', JSON.stringify(entry.user));
         window.location.reload();
       } else {
         alert("Invalid Token.");
@@ -566,7 +607,12 @@
       const savedUser = sessionStorage.getItem('discord_user');
       
       if (savedUser) {
-        currentUser = JSON.parse(savedUser);
+        try { currentUser = JSON.parse(savedUser); } catch (e) { currentUser = null; }
+        if (!isValidUser(currentUser) || !isSafeAvatarUrl(currentUser.avatarUrl)) {
+          sessionStorage.removeItem('discord_user');
+          window.location.reload();
+          return;
+        }
         isOwner = currentUser.id === OWNER_ID;
         
         document.getElementById('landing-page').classList.add('hidden');
@@ -592,7 +638,7 @@
     }
 
     function escapeHTML(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function renderMembers() {
@@ -601,7 +647,7 @@
       registeredMembers.forEach(m => {
         container.innerHTML += `
           <div class="member-item">
-            <img src="${m.avatarUrl}" class="member-avatar" />
+            <img src="${isSafeAvatarUrl(m.avatarUrl) ? m.avatarUrl : ''}" class="member-avatar" />
             <div class="member-name">${escapeHTML(m.username)} ${m.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</div>
           </div>
         `;
@@ -617,7 +663,7 @@
 
       chatMessages.forEach((msg, index) => {
         if (msg.type === 'system') {
-          container.innerHTML += `<div class="system-msg ${msg.warn || ''}">${escapeHTML(msg.text)}</div>`;
+          container.innerHTML += `<div class="system-msg ${['danger','warn',''].includes(msg.warn) ? msg.warn : ''}">${escapeHTML(msg.text)}</div>`;
           return;
         }
 
@@ -626,7 +672,7 @@
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
-        if (!isGrouped) html += `<img src="${msg.user.avatarUrl}" class="message-avatar" />`;
+        if (!isGrouped) html += `<img src="${isSafeAvatarUrl(msg.user.avatarUrl) ? msg.user.avatarUrl : ''}" class="message-avatar" />`;
 
         html += `
           <div class="message-content">
@@ -641,7 +687,7 @@
         if (isOwner && msg.user.id !== OWNER_ID) {
           html += `
             <div class="mod-tools">
-              <button class="mod-btn danger" onclick="moderate('ban', '${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>
+              <button class="mod-btn danger" onclick="moderate('ban', ${index})" title="Ban"><i class="fa-solid fa-gavel"></i></button>
               <button class="mod-btn" onclick="deleteMessage(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
             </div>
           `;
@@ -668,7 +714,7 @@
 
     function sendMessage() {
       if (isMuted) return alert("You are currently muted.");
-      const text = chatInput.value.trim();
+      const text = chatInput.value.trim().slice(0, 2000);
       if (!text) return;
 
       const now = Date.now();
@@ -703,13 +749,16 @@
     }
 
     function deleteMessage(index) {
-      if (!isOwner) return;
+      if (!isOwner || !Number.isInteger(index) || index < 0 || index >= chatMessages.length) return;
       chatMessages.splice(index, 1);
       renderChat();
     }
 
-    function moderate(action, targetId, targetName) {
+    function moderate(action, index) {
       if (!isOwner) return;
+      const target = chatMessages[index];
+      if (!target || !target.user || target.user.id === OWNER_ID) return;
+      const targetId = target.user.id, targetName = target.user.username;
       if (action === 'ban' && confirm(`Ban ${targetName}?`)) {
         addSystem(`🚫 ${targetName} has been banned.`, 'danger');
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
