@@ -161,6 +161,10 @@
     .message-author { font-size: 15px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .message-time { font-size: 11px; color: var(--text-muted); }
     .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; word-wrap: break-word; }
+    
+    /* Ping / Mention Styles */
+    .mention { background: rgba(99, 102, 241, 0.2); color: var(--accent-color); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
     .message.grouped { margin-top: 0; padding-left: 64px; }
     .message.grouped .message-avatar, .message.grouped .message-header { display: none; }
 
@@ -188,14 +192,43 @@
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
-    /* Settings UI */
-    .settings-content { width: 100%; max-width: 600px; margin: 0 auto; text-align: left; }
-    .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
-    .settings-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
-    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-color); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; border: 1px solid var(--border-color); transition: all 0.3s; cursor: pointer; }
+    /* ==========================================================================
+       NEW ADVANCED SETTINGS UI
+       ========================================================================== */
+    .settings-wrapper { width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px; text-align: left; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .settings-panel { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
+    .panel-header { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    
+    /* Toggle Switch */
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .setting-info p { font-size: 12px; color: var(--text-muted); }
+    
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #27272a; border-radius: 24px; transition: .4s; border: 1px solid var(--border-color); }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: .4s; }
+    input:checked + .slider { background-color: var(--accent-color); border-color: var(--accent-color); }
+    input:checked + .slider:before { transform: translateX(20px); }
 
-    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } }
+    /* Token Box */
+    .token-box { display: flex; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .token-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: none; }
+    .btn-copy { background: var(--panel-inner); border: none; border-left: 1px solid var(--border-color); color: var(--text-muted); padding: 0 16px; cursor: pointer; transition: 0.2s; }
+    .btn-copy:hover { background: var(--btn-hover); color: var(--text-main); }
+    
+    .btn-action { width: 100%; padding: 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); }
+    .btn-action:hover { background: var(--btn-hover); color: var(--text-main); }
+    
+    /* Color Picker */
+    .color-picker { display: flex; gap: 12px; margin-top: 16px; }
+    .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+    .color-dot:hover { transform: scale(1.1); }
+    .color-dot.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -314,18 +347,113 @@
         <p>We are building the best tools for you. Coming soon.</p>
       </div>
 
-      <div id="view-settings" class="view-container center-view">
-        <div class="settings-content">
-          <h2 style="margin-bottom: 24px; font-size: 24px; text-align: left;">Settings</h2>
-          <div class="settings-card">
-            <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
-            <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. <strong>Keep this secret.</strong> It does not expire unless you click Generate New.</p>
+      <!-- ========================================== -->
+      <!-- NEW ADVANCED SETTINGS VIEW                 -->
+      <!-- ========================================== -->
+      <div id="view-settings" class="view-container">
+        <div class="settings-wrapper">
+          <h2 style="margin-bottom: 24px; font-size: 28px; font-weight: 800;">Settings</h2>
+          
+          <div class="settings-grid">
             
-            <div class="token-display" id="generated-token" onclick="toggleTokenVisibility()" title="Click to show/hide">Click to Reveal</div>
-            
-            <div style="display: flex; gap: 10px;">
-              <button class="btn-discord" style="margin-bottom: 0; flex: 1;" onclick="generateToken(this)">Generate New</button>
-              <button class="btn-token" style="margin-bottom: 0; flex: 1;" onclick="toggleTokenVisibility()">Show / Hide</button>
+            <!-- LEFT COLUMN -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Authentication Token -->
+              <div class="settings-panel">
+                <div class="panel-header"><i class="fa-solid fa-key"></i> Your Authentication Token</div>
+                <div class="token-box">
+                  <input type="password" id="generated-token-input" value="Loading..." readonly />
+                  <button class="btn-copy" onclick="toggleTokenVisibility()" title="Show/Hide"><i class="fa-solid fa-eye" id="toggle-icon"></i></button>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">This token is used to log in to your dashboard. Keep it secret.</p>
+                <button class="btn-action" onclick="generateToken(this)"><i class="fa-solid fa-rotate"></i> Generate New Token</button>
+              </div>
+
+              <!-- Directory -->
+              <div class="settings-panel">
+                <div class="panel-header"><i class="fa-solid fa-folder"></i> Directory</div>
+                <div class="setting-info" style="margin-bottom: 12px;">
+                  <h4>Current Path</h4>
+                  <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">none — set one below</p>
+                </div>
+                <div class="token-box">
+                  <input type="text" placeholder="new-path (3-32 chars)" style="font-family:'Inter',sans-serif;" />
+                  <button class="btn-copy" style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-check"></i> Save Path</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              
+              <!-- Hit Pings -->
+              <div class="settings-panel">
+                <div class="panel-header"><i class="fa-solid fa-bell"></i> Hit Pings & Notifications</div>
+                
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>@everyone</h4>
+                    <p>Ping @everyone on every hit notification.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="ping-everyone" onchange="togglePing('everyone', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>@here</h4>
+                    <p>Ping @here on every hit notification.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="ping-here" onchange="togglePing('here', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>All</h4>
+                    <p>Ping both @everyone and @here.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="ping-all" onchange="togglePing('all', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Background / Theme -->
+              <div class="settings-panel">
+                <div class="panel-header"><i class="fa-solid fa-palette"></i> Background Color</div>
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>Background Stars</h4>
+                    <p>Turn the accent starfield on or off.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-stars" checked onchange="toggleStars(this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">Extra stars in the colour you pick — the white starfield stays underneath.</p>
+                <div class="color-picker">
+                  <div class="color-dot active" style="background: #6366f1;" onclick="setStarColor('99, 102, 241', this)"></div>
+                  <div class="color-dot" style="background: #a855f7;" onclick="setStarColor('168, 85, 247', this)"></div>
+                  <div class="color-dot" style="background: #3b82f6;" onclick="setStarColor('59, 130, 246', this)"></div>
+                  <div class="color-dot" style="background: #06b6d4;" onclick="setStarColor('6, 182, 212', this)"></div>
+                  <div class="color-dot" style="background: #10b981;" onclick="setStarColor('16, 185, 129', this)"></div>
+                  <div class="color-dot" style="background: #eab308;" onclick="setStarColor('234, 179, 8', this)"></div>
+                  <div class="color-dot" style="background: #f97316;" onclick="setStarColor('249, 115, 22', this)"></div>
+                  <div class="color-dot" style="background: #ec4899;" onclick="setStarColor('236, 72, 153', this)"></div>
+                  <div class="color-dot" style="background: #ef4444;" onclick="setStarColor('239, 68, 68', this)"></div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -361,6 +489,7 @@
     
     let starRgb = '255, 255, 255';
     let trailRgb = '156, 163, 175';
+    let starsEnabled = true;
 
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
@@ -373,6 +502,26 @@
       else { starRgb = '255, 255, 255'; trailRgb = '156, 163, 175'; }
     }
 
+    function setStarColor(rgbString, el) {
+      starRgb = rgbString;
+      document.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function toggleStars(checked) {
+      starsEnabled = checked;
+    }
+
+    function togglePing(type, checked) {
+      // Logic for pings
+      if (type === 'all' && checked) {
+        document.getElementById('ping-everyone').checked = true;
+        document.getElementById('ping-here').checked = true;
+      } else if (type !== 'all' && !checked) {
+        document.getElementById('ping-all').checked = false;
+      }
+    }
+
     // ==========================================
     // 2. APP STATE & LOGIN LOGIC
     // ==========================================
@@ -382,20 +531,13 @@
     let currentToken = null;
     let isTokenVisible = false;
 
-    // Chat State
     let chatMessages = [];
     let registeredMembers = [];
     let chatPollInterval = null;
     let lastMessageCount = 0;
 
-    function loginWithDiscord() {
-      window.location.href = '/api/login';
-    }
-
-    function logout() {
-      window.location.href = '/api/logout';
-    }
-
+    function loginWithDiscord() { window.location.href = '/api/login'; }
+    function logout() { window.location.href = '/api/logout'; }
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -409,33 +551,29 @@
     async function handleTokenLogin() {
       const token = document.getElementById('login-token-input').value.trim();
       if (!token) return;
-
       try {
         const res = await fetch('/api/token-login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token })
         });
-
-        if (res.ok) {
-          window.location.reload();
-        } else {
-          alert("Invalid recovery token.");
-        }
-      } catch (e) {
-        alert("Server error. Try again.");
-      }
+        if (res.ok) window.location.reload();
+        else alert("Invalid recovery token.");
+      } catch (e) { alert("Server error. Try again."); }
     }
 
     // ==========================================
     // 3. TOKEN SETTINGS UI
     // ==========================================
     function toggleTokenVisibility() {
-      const el = document.getElementById('generated-token');
-      if (!currentToken) return; // Don't toggle if there is no token
+      const input = document.getElementById('generated-token-input');
+      const icon = document.getElementById('toggle-icon');
+      if (!currentToken) return;
       
       isTokenVisible = !isTokenVisible;
-      el.textContent = isTokenVisible ? currentToken : "••••••••••••••••••••••••";
+      input.type = isTokenVisible ? 'text' : 'password';
+      input.value = isTokenVisible ? currentToken : "••••••••••••••••••••••••";
+      icon.className = isTokenVisible ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
     }
 
     async function loadTokenForSettings() {
@@ -443,15 +581,16 @@
         const res = await fetch('/api/token-me');
         const data = await res.json();
         currentToken = data.token;
+        const input = document.getElementById('generated-token-input');
         
         if (currentToken) {
           isTokenVisible = false;
-          document.getElementById('generated-token').textContent = "••••••••••••••••••••••••";
+          input.value = "••••••••••••••••••••••••";
         } else {
-          document.getElementById('generated-token').textContent = "No token generated yet.";
+          input.value = "No token generated yet.";
         }
       } catch(e) {
-        document.getElementById('generated-token').textContent = "Error loading token.";
+        document.getElementById('generated-token-input').value = "Error loading token.";
       }
     }
 
@@ -466,7 +605,10 @@
         if (res.ok) {
           currentToken = data.token;
           isTokenVisible = false;
-          document.getElementById('generated-token').textContent = "••••••••••••••••••••••••";
+          const input = document.getElementById('generated-token-input');
+          input.type = 'password';
+          input.value = "••••••••••••••••••••••••";
+          document.getElementById('toggle-icon').className = 'fa-solid fa-eye';
           
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
           setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
@@ -510,10 +652,9 @@
           renderMembers();
           loadTokenForSettings();
           
-          // Start Live Chat Polling
           fetchChatMessages();
           if(chatPollInterval) clearInterval(chatPollInterval);
-          chatPollInterval = setInterval(fetchChatMessages, 2000); // Poll every 2s
+          chatPollInterval = setInterval(fetchChatMessages, 2000);
         } else {
           document.getElementById('landing-page').classList.remove('hidden');
           document.getElementById('dashboard-page').classList.add('hidden');
@@ -541,17 +682,13 @@
         const res = await fetch('/api/chat/messages');
         if (res.ok) {
           const data = await res.json();
-          
-          // Only re-render if the message count changed (prevents flickering)
           if (data.length !== lastMessageCount) {
             lastMessageCount = data.length;
             chatMessages = data;
             renderChat();
           }
         }
-      } catch (e) {
-        console.error("Failed to fetch chat");
-      }
+      } catch (e) { console.error("Failed to fetch chat"); }
     }
 
     function escapeHTML(str) {
@@ -570,6 +707,13 @@
         `;
       });
       document.getElementById('online-count').textContent = registeredMembers.length;
+    }
+
+    function formatText(text) {
+      let safeText = escapeHTML(text);
+      // Highlight mentions
+      safeText = safeText.replace(/(@everyone|@here)/g, '<span class="mention">$1</span>');
+      return safeText;
     }
 
     function renderChat() {
@@ -594,7 +738,7 @@
               <span class="message-author">${escapeHTML(msg.username)} ${msg.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</span>
               <span class="message-time">${timeStr}</span>
             </div>
-            <div class="message-text">${escapeHTML(msg.text)}</div>
+            <div class="message-text">${formatText(msg.text)}</div>
           </div>
         `;
 
@@ -613,7 +757,6 @@
         lastTime = msg.timestamp;
       });
 
-      // Auto-scroll to bottom only if they were already at the bottom
       if (isAtBottom || lastMessageCount === 0) {
         container.scrollTop = container.scrollHeight;
       }
@@ -630,7 +773,6 @@
       const text = chatInput.value.trim();
       if (!text) return;
 
-      // Lock input briefly
       sendBtn.disabled = true;
       chatInput.disabled = true;
       const originalPlaceholder = chatInput.placeholder;
@@ -646,7 +788,6 @@
         const data = await res.json();
 
         if (!res.ok) {
-          // Handle backend bot rejection
           if (data.error === 'bot') {
             chatMessages.push({ type: 'system', text: data.message, warn: 'danger' });
             renderChat();
@@ -655,16 +796,12 @@
           }
         } else {
           chatInput.value = '';
-          // Force immediate fetch to show the message
           await fetchChatMessages();
           const container = document.getElementById('chat-messages');
           container.scrollTop = container.scrollHeight;
         }
-      } catch (e) {
-        alert("Failed to reach server");
-      }
+      } catch (e) { alert("Failed to reach server"); }
 
-      // Unlock
       sendBtn.disabled = false;
       chatInput.disabled = false;
       chatInput.placeholder = originalPlaceholder;
@@ -674,19 +811,15 @@
     async function apiBan(targetId, targetName) {
       if (!isOwner) return;
       if (!confirm(`Permanently ban ${targetName}?`)) return;
-
       chatMessages.push({ type: 'system', text: `🚫 ${targetName} has been banned.`, warn: 'danger' });
       renderChat();
-      
       try {
         await fetch('/api/ban', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ targetId })
         });
-      } catch(e) {
-        console.error("Failed to reach ban API");
-      }
+      } catch(e) { console.error("Failed to reach ban API"); }
     }
 
     // START APP
@@ -727,12 +860,14 @@
         if (this.y < -10 || this.x < -10 || this.x > width + 10) { this.reset(); this.y = height + 10; this.x = Math.random() * width; }
       }
       draw() {
+        if (!starsEnabled) return;
         ctx.fillStyle = `rgba(${starRgb}, ${this.opacity})`;
         ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
       }
     }
 
     window.addEventListener('mousemove', (e) => {
+      if (!starsEnabled) return;
       for (let i = 0; i < TRAIL_DENSITY; i++) {
         trail.push({ x: e.clientX + (Math.random() - 0.5) * 20, y: e.clientY + (Math.random() - 0.5) * 20, age: 0, size: Math.random() * 3.5 + 1 });
       }
@@ -741,12 +876,15 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
       stars.forEach(star => { star.update(); star.draw(); });
-      for (let i = 0; i < trail.length; i++) {
-        let p = trail[i]; p.age += 1;
-        let opacity = Math.max(0, 1 - (p.age / TRAIL_MAX_AGE));
-        ctx.fillStyle = `rgba(${trailRgb}, ${opacity * 0.8})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
-        if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
+      
+      if (starsEnabled) {
+        for (let i = 0; i < trail.length; i++) {
+          let p = trail[i]; p.age += 1;
+          let opacity = Math.max(0, 1 - (p.age / TRAIL_MAX_AGE));
+          ctx.fillStyle = `rgba(${trailRgb}, ${opacity * 0.8})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+          if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
+        }
       }
       if (trail.length > 300) trail.splice(0, trail.length - 300);
       requestAnimationFrame(animate);
