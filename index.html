@@ -198,9 +198,7 @@
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
-    /* ==========================================================================
-       SETTINGS UI & MODALS
-       ========================================================================== */
+    /* SETTINGS UI & MODALS */
     .settings-wrapper { width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px; text-align: left; }
     .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .settings-panel { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
@@ -255,6 +253,8 @@
     .role-btn.vip { background: linear-gradient(135deg, #ef4444, #b91c1c); }
     .role-btn.user { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
     .role-btn.cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); margin-top: 10px; }
+
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -366,6 +366,7 @@
             </div>
           </div>
         </div>
+        <!-- PERMANENT LOGOUT FIX: Direct link -->
         <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
@@ -560,7 +561,6 @@
     let trailRgb = '156, 163, 175';
     let starsEnabled = true;
 
-    // Chat customization variables
     let myChatColor = '#fff';
     let myChatBold = false;
     let myChatItalic = false;
@@ -620,9 +620,9 @@
     let lastMessageCount = 0;
     let userRoles = {}; 
     let selectedTargetId = null;
-    let selectedTargetName = null;
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
+    
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -823,8 +823,6 @@
       registeredMembers.forEach(m => {
         const role = userRoles[m.id] || 'user';
         const badge = getRoleBadge(role);
-        
-        // Only the Owner can click to change roles. Clicking owner does nothing.
         const clickAction = (isOwner && m.id !== OWNER_ID) ? `onclick="openRoleModal('${m.id}', '${escapeHTML(m.username)}')" style="cursor:pointer;"` : '';
 
         container.innerHTML += `
@@ -837,11 +835,9 @@
       document.getElementById('online-count').textContent = registeredMembers.length;
     }
 
-    // Custom Role Modal Logic
     function openRoleModal(targetId, targetName) {
       if (!isOwner) return;
       selectedTargetId = targetId;
-      selectedTargetName = targetName;
       document.getElementById('targetUsername').textContent = targetName;
       document.getElementById('roleModal').classList.add('active');
     }
@@ -852,7 +848,6 @@
 
     async function assignRole(role) {
       if (!isOwner || !selectedTargetId) return;
-      
       try {
         await fetch('/api/role', {
           method: 'POST',
@@ -880,7 +875,6 @@
         const role = userRoles[msg.userId] || (msg.isOwner ? 'owner' : 'user');
         const badge = getRoleBadge(role);
 
-        // Apply custom colors to own messages
         let authorStyle = '';
         if (msg.userId === currentUser.id) {
           if (myChatColor === 'rainbow') {
@@ -890,7 +884,6 @@
           }
         }
 
-        // Apply text styles to own messages
         let textStyle = '';
         if (msg.userId === currentUser.id) {
           if (myChatBold) textStyle += 'font-weight: 800; ';
@@ -912,7 +905,6 @@
           </div>
         `;
 
-        // Show mod tools if Owner OR if it's your own message
         if (isOwner || msg.userId === currentUser.id) {
           html += `
             <div class="mod-tools">
