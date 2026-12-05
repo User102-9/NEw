@@ -532,12 +532,8 @@
     let lastMessageCount = 0;
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
+    function logout() { window.location.href = '/api/logout'; }
     
-    // LOGOUT FIX: Direct browser navigation to the backend API route
-    function logout() {
-      window.location.href = '/api/logout';
-    }
-
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -602,6 +598,7 @@
       try {
         const res = await fetch('/api/token-generate', { method: 'POST' });
         const data = await res.json();
+        
         if (res.ok) {
           currentToken = data.token;
           isTokenVisible = false;
@@ -613,12 +610,14 @@
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
           setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
         } else {
-          btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Error';
-          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+          console.error(data);
+          btn.innerHTML = '<i class="fa-solid fa-xmark"></i> ' + (data.error || 'Error');
+          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
         }
       } catch(e) {
-        btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Error';
-        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+        console.error(e);
+        btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Network Error';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
       }
     }
 
@@ -791,7 +790,7 @@
             chatMessages.push({ type: 'system', text: data.message, warn: 'danger' });
             renderChat();
           } else {
-            alert(data.error || "Failed to send message");
+            alert("Server Error: " + (data.error || "Unknown"));
           }
         } else {
           chatInput.value = '';
@@ -799,7 +798,9 @@
           const container = document.getElementById('chat-messages');
           container.scrollTop = container.scrollHeight;
         }
-      } catch (e) { alert("Failed to reach server"); }
+      } catch (e) { 
+        alert("Network Error: The server is down or the API folder is missing."); 
+      }
 
       sendBtn.disabled = false;
       chatInput.disabled = false;
