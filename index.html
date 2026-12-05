@@ -21,8 +21,8 @@
       --text-muted: #94a3b8;
       --text-dark: #475569;
       --border-color: rgba(255, 255, 255, 0.08);
-      --panel-bg: rgba(15, 15, 18, 0.6);
-      --panel-inner: #0a0a0c;
+      --panel-bg: rgba(15, 15, 18, 0.4); /* Made transparent for stars */
+      --panel-inner: rgba(20, 20, 25, 0.6);
       --panel-header: rgba(255, 255, 255, 0.03);
       --accent-color: #6366f1;
       --accent-hover: #4f46e5;
@@ -43,8 +43,8 @@
       --text-muted: #64748b;
       --text-dark: #94a3b8;
       --border-color: rgba(0, 0, 0, 0.08);
-      --panel-bg: rgba(255, 255, 255, 0.7);
-      --panel-inner: #ffffff;
+      --panel-bg: rgba(255, 255, 255, 0.6);
+      --panel-inner: rgba(255, 255, 255, 0.8);
       --panel-header: rgba(0, 0, 0, 0.02);
       --accent-color: #3b82f6;
       --accent-hover: #2563eb;
@@ -87,7 +87,7 @@
       overflow-x: hidden;
       transition: background 0.5s ease, color 0.5s ease;
     }
-    body.dashboard-active { overflow: hidden; height: 100vh; }
+    body.dashboard-active { overflow: hidden; height: 100vh; background: transparent; }
     
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
@@ -157,7 +157,7 @@
     /* ==========================================================================
        DASHBOARD UI
        ========================================================================== */
-    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; }
+    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; background: transparent; }
 
     /* Sidebar */
     .sidebar { width: 240px; background: var(--panel-bg); border-right: 1px solid var(--border-color); backdrop-filter: blur(20px); display: flex; flex-direction: column; }
@@ -168,18 +168,26 @@
     .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .nav-item:hover { background: var(--btn-bg); color: var(--text-main); }
     .nav-item.active { background: rgba(255,255,255,0.1); color: var(--text-main); }
+    
     .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-color); }
-    .profile-card { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--panel-inner); border-radius: 8px; border: 1px solid var(--border-color); }
+    
+    /* Dashboard Theme Selector */
+    .theme-wrapper-dash { position: relative; margin-bottom: 8px; }
+    .theme-select-dash { width: 100%; appearance: none; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
+    .theme-select-dash:hover { background: var(--btn-bg); }
+    .theme-wrapper-dash::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 10px; }
+
+    .profile-card { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--panel-inner); border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 8px; }
     .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .profile-text { display: flex; flex-direction: column; }
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
     .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
 
     /* Main Chat Area */
-    .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: var(--bg-color); }
+    .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; }
     #view-chat { display: flex; height: 100%; }
-    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); }
-    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.1); }
+    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; background: var(--panel-header); backdrop-filter: blur(10px); }
     .chat-header i { color: var(--text-muted); }
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     
@@ -203,7 +211,7 @@
     .mod-btn.danger:hover { background: rgba(239,68,68,0.2); color: var(--danger); }
 
     /* Chat Input */
-    .chat-input-area { padding: 20px; }
+    .chat-input-area { padding: 20px; background: var(--panel-header); backdrop-filter: blur(10px); }
     .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 10px 16px; }
     .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); outline: none; font-size: 14px; font-family: inherit; }
     .chat-input-box button { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; transition: 0.2s; }
@@ -211,7 +219,7 @@
     .chat-input-box button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Right Member List */
-    .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--panel-bg); }
+    .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--panel-bg); backdrop-filter: blur(20px); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
     .member-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 4px; margin-bottom: 2px; }
     .member-item:hover { background: var(--btn-bg); }
@@ -231,7 +239,7 @@
   <canvas id="bg-canvas"></canvas>
 
   <!-- ========================================== -->
-  <!-- LANDING PAGE (Original UI)                 -->
+  <!-- LANDING PAGE                               -->
   <!-- ========================================== -->
   <div id="landing-page" class="container">
     <nav>
@@ -295,7 +303,7 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- DASHBOARD PAGE (Discord Style)             -->
+  <!-- DASHBOARD PAGE                             -->
   <!-- ========================================== -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
@@ -312,6 +320,15 @@
       </div>
 
       <div class="sidebar-footer">
+        <!-- Dashboard Theme Selector -->
+        <div class="theme-wrapper-dash">
+          <select id="theme-selector-dash" class="theme-select-dash">
+            <option value="obsidian">Obsidian Theme</option>
+            <option value="light">Daylight Theme</option>
+            <option value="midnight">Midnight Theme</option>
+          </select>
+        </div>
+
         <div class="profile-card">
           <img id="sidebar-avatar" class="sidebar-avatar" src="" />
           <div class="profile-text">
@@ -321,7 +338,7 @@
             </div>
           </div>
         </div>
-        <a onclick="logout()" class="nav-item" style="margin-top:8px; color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+        <a onclick="logout()" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
 
@@ -358,34 +375,28 @@
 
   <script>
     // ==========================================
-    // 1. THEME & UI TOGGLING (Landing Page)
+    // 1. THEME LOGIC (Works on both pages)
     // ==========================================
     const themeSelector = document.getElementById('theme-selector');
-    if (themeSelector) {
-      themeSelector.addEventListener('change', (e) => {
-        document.body.setAttribute('data-theme', e.target.value);
-        updateCanvasColors(e.target.value);
-      });
+    const themeSelectorDash = document.getElementById('theme-selector-dash');
+
+    function applyTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      updateCanvasColors(theme);
+      if (themeSelector) themeSelector.value = theme;
+      if (themeSelectorDash) themeSelectorDash.value = theme;
+      localStorage.setItem('fallout_theme', theme);
     }
 
-    const btnShowToken = document.getElementById('btn-show-token');
-    const btnBack = document.getElementById('btn-back');
-    const loginOptions = document.getElementById('login-options');
-    const tokenForm = document.getElementById('token-form');
+    if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
+    if (themeSelectorDash) themeSelectorDash.addEventListener('change', (e) => applyTheme(e.target.value));
 
-    if(btnShowToken) {
-      btnShowToken.addEventListener('click', () => {
-        loginOptions.classList.add('hidden');
-        tokenForm.classList.remove('hidden');
-      });
-      btnBack.addEventListener('click', () => {
-        tokenForm.classList.add('hidden');
-        loginOptions.classList.remove('hidden');
-      });
-    }
+    // Load saved theme
+    const savedTheme = localStorage.getItem('fallout_theme');
+    if (savedTheme) applyTheme(savedTheme);
 
     // ==========================================
-    // 2. AUTHENTICATION
+    // 2. AUTHENTICATION & USER DATABASE
     // ==========================================
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
@@ -415,6 +426,15 @@
       window.location.reload();
     }
 
+    // Simulated Member Database
+    function addUserToDatabase(user) {
+      let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
+      if (!members.find(m => m.id === user.id)) {
+        members.push({ id: user.id, username: user.username, avatarUrl: user.avatarUrl, isOwner: user.id === OWNER_ID });
+        localStorage.setItem('fallout_members', JSON.stringify(members));
+      }
+    }
+
     async function checkAuth() {
       const code = new URLSearchParams(window.location.search).get('code');
       if (code) {
@@ -436,6 +456,12 @@
               alert("You are permanently banned from FALLOUT.");
               return;
             }
+
+            let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(userData.id) % 5}.png`;
+            if (userData.avatar) avatar = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
+            userData.avatarUrl = avatar;
+
+            addUserToDatabase(userData);
             localStorage.setItem('discord_user', JSON.stringify(userData));
             window.location.reload();
           }
@@ -467,10 +493,7 @@
         document.body.classList.add('dashboard-active');
         
         document.getElementById('sidebar-name').textContent = currentUser.username;
-        let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
-        if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
-        document.getElementById('sidebar-avatar').src = avatar;
-        currentUser.avatarUrl = avatar;
+        document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
 
         if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
 
@@ -504,19 +527,28 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
+    // ==========================================
+    // 5. RENDER MEMBERS (From Database)
+    // ==========================================
     function renderMembers() {
       const container = document.getElementById('member-list-container');
-      container.innerHTML = `
-        <div class="member-item">
-          <img src="${currentUser.avatarUrl}" class="member-avatar" />
-          <div class="member-name">${currentUser.username} ${isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</div>
-        </div>
-        <div class="member-item">
-          <img src="https://cdn.discordapp.com/embed/avatars/1.png" class="member-avatar" />
-          <div class="member-name">rif8</div>
-        </div>
-      `;
-      document.getElementById('online-count').textContent = 2;
+      let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
+      
+      // Fallback if current user isn't in the list yet
+      if (!members.find(m => m.id === currentUser.id)) {
+        members.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
+      }
+
+      container.innerHTML = '';
+      members.forEach(m => {
+        container.innerHTML += `
+          <div class="member-item">
+            <img src="${m.avatarUrl}" class="member-avatar" />
+            <div class="member-name">${escapeHTML(m.username)} ${m.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</div>
+          </div>
+        `;
+      });
+      document.getElementById('online-count').textContent = members.length;
     }
 
     function renderChat() {
@@ -570,7 +602,7 @@
     }
 
     // ==========================================
-    // 5. CHAT & ANTI-SPAM
+    // 6. CHAT & ANTI-SPAM
     // ==========================================
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
@@ -628,11 +660,17 @@
         addSystem(`🚫 ${targetName} has been banned.`, 'danger');
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
         renderChat();
+        
+        // Remove from members list
+        let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
+        members = members.filter(m => m.id !== targetId);
+        localStorage.setItem('fallout_members', JSON.stringify(members));
+        renderMembers();
       }
     }
 
     // ==========================================
-    // 6. CANVAS STAR ANIMATION
+    // 7. CANVAS STAR ANIMATION & MOUSE TRAIL
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
