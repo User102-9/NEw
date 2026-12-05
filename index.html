@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FallOut | Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       THEMES
+       ========================================================================== */
+    :root, [data-theme="obsidian"] {
+      --bg-color: #050505;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050505 70%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #475569;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.15);
+      --panel-bg: rgba(15, 15, 18, 0.6);
+      --panel-inner: #0a0a0c;
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.3);
+      --accent-green: #10b981;
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-hover: rgba(255, 255, 255, 0.1);
+      --star-rgb: 255, 255, 255;
+      --trail-rgb: 99, 102, 241;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dark: #94a3b8;
+      --border-color: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(0, 0, 0, 0.15);
+      --panel-bg: rgba(255, 255, 255, 0.7);
+      --panel-inner: #ffffff;
+      --panel-header: rgba(0, 0, 0, 0.02);
+      --accent-color: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --accent-green: #10b981;
+      --btn-bg: rgba(0, 0, 0, 0.04);
+      --btn-hover: rgba(0, 0, 0, 0.08);
+      --star-rgb: 59, 130, 246;
+      --trail-rgb: 59, 130, 246;
+    }
+
+    [data-theme="midnight"] {
+      --bg-color: #0f172a;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f172a 70%);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dark: #475569;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --panel-bg: rgba(30, 41, 59, 0.6);
+      --panel-inner: #0f172a;
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-glow: rgba(139, 92, 246, 0.3);
+      --accent-green: #34d399;
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-hover: rgba(255, 255, 255, 0.1);
+      --star-rgb: 148, 163, 184;
+      --trail-rgb: 139, 92, 246;
+    }
+
+    [data-theme="neon"] {
+      --bg-color: #090014;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #31003b 0%, #090014 70%);
+      --text-main: #fdf4ff;
+      --text-muted: #d8b4fe;
+      --text-dark: #7e22ce;
+      --border-color: rgba(216, 180, 254, 0.15);
+      --border-hover: rgba(216, 180, 254, 0.3);
+      --panel-bg: rgba(20, 0, 30, 0.7);
+      --panel-inner: #090014;
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #ec4899;
+      --accent-hover: #db2777;
+      --accent-glow: rgba(236, 72, 153, 0.4);
+      --accent-green: #06b6d4;
+      --btn-bg: rgba(236, 72, 153, 0.1);
+      --btn-hover: rgba(236, 72, 153, 0.2);
+      --star-rgb: 236, 72, 153;
+      --trail-rgb: 236, 72, 153;
+    }
+
+    [data-theme="emerald"] {
+      --bg-color: #022c22;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #064e3b 0%, #022c22 70%);
+      --text-main: #ecfdf5;
+      --text-muted: #6ee7b7;
+      --text-dark: #047857;
+      --border-color: rgba(110, 231, 183, 0.15);
+      --border-hover: rgba(110, 231, 183, 0.3);
+      --panel-bg: rgba(2, 44, 34, 0.7);
+      --panel-inner: #022c22;
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #10b981;
+      --accent-hover: #059669;
+      --accent-glow: rgba(16, 185, 129, 0.3);
+      --accent-green: #34d399;
+      --btn-bg: rgba(16, 185, 129, 0.1);
+      --btn-hover: rgba(16, 185, 129, 0.2);
+      --star-rgb: 52, 211, 153;
+      --trail-rgb: 52, 211, 153;
+    }
+
+    /* BASE */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    .hidden { display: none !important; }
+
+    /* ANIMATIONS */
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes floatWindow { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+    @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
+    @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+    @keyframes reflectPulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.05; } }
+
+    /* LAYOUT */
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 60px 0; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
+    .logo i { color: var(--accent-color); font-size: 18px; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+
+    /* THEME SELECTOR */
+    .theme-wrapper { position: relative; }
+    .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; transition: all 0.3s ease; font-family: 'Inter', sans-serif; }
+    .theme-select:hover { background: var(--btn-hover); border-color: var(--border-hover); }
+    .theme-wrapper::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 12px; }
+
+    /* BUTTONS */
+    .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .btn-community:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+    /* MAIN GRID */
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
+    .left-panel { max-width: 480px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 24px; text-transform: uppercase; }
+    .badge .dot { width: 6px; height: 6px; background-color: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); animation: pulseGlow 2s infinite; }
+    h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 16px; letter-spacing: -2px; background: linear-gradient(180deg, var(--text-main) 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-bottom: 40px; }
+
+    /* LOGIN BUTTONS */
+    .btn-discord { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+    .btn-discord:active { transform: translateY(1px) scale(0.98); }
+    .divider { display: flex; align-items: center; text-align: center; color: var(--text-dark); font-size: 12px; font-weight: 700; margin-bottom: 20px; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+    .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
+    
+    .btn-token { width: 100%; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: all 0.3s ease; }
+    .btn-token:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+    .btn-token:active { transform: translateY(1px) scale(0.98); }
+
+    /* TOKEN FORM */
+    .token-input-wrapper { position: relative; margin-bottom: 12px; }
+    .token-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dark); font-size: 14px; transition: color 0.3s ease; }
+    .token-input-wrapper input { width: 100%; background: var(--panel-inner); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px 16px 16px 44px; border-radius: 12px; font-size: 15px; font-family: 'JetBrains Mono', monospace; outline: none; transition: all 0.3s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+    .token-input-wrapper input::placeholder { color: var(--text-dark); font-family: 'Inter', sans-serif; }
+    .token-input-wrapper input:focus { border-color: var(--accent-color); box-shadow: 0 0 0 4px var(--accent-glow); }
+    .token-help { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+    .btn-submit { width: 100%; background: var(--accent-color); border: none; color: #fff; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: all 0.3s ease; box-shadow: 0 4px 15px var(--accent-glow); }
+    .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); }
+    .btn-back { width: 100%; background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: all 0.3s ease; }
+    .btn-back:hover { color: var(--text-main); background: var(--btn-bg); }
+    .btn-back i { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .btn-back:hover i { transform: translateX(-4px); }
+
+    .features { display: flex; gap: 24px; margin-top: 40px; }
+    .features span { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-dark); }
+
+    /* USER PROFILE */
+    .user-profile { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px; background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; backdrop-filter: blur(10px); }
+    .user-avatar { width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--accent-color); box-shadow: 0 0 20px var(--accent-glow); margin-bottom: 15px; }
+    .user-name { font-size: 24px; font-weight: 800; margin-bottom: 5px; color: var(--text-main); }
+    .user-tag { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+
+    /* RIGHT PANEL */
+    .mock-window { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.05); animation: floatWindow 6s ease-in-out infinite; transition: background-color 0.4s ease, border-color 0.4s ease; }
+    .window-header { display: flex; justify-content: center; align-items: center; position: relative; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+    .mac-dots { position: absolute; left: 0; display: flex; gap: 8px; }
+    .mac-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .mac-dots .red { background-color: #ff5f56; } .mac-dots .yellow { background-color: #ffbd2e; } .mac-dots .green { background-color: #27c93f; }
+    .url-bar { background: var(--panel-header); padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-color); }
+    .dashboard-inner { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 80px 20px; text-align: center; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+    .glow-orb { position: absolute; width: 250px; height: 250px; background: var(--accent-glow); filter: blur(60px); border-radius: 50%; z-index: 0; animation: floatOrb 8s ease-in-out infinite; pointer-events: none; }
+    .scanline { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, transparent 0%, var(--accent-glow) 50%, transparent 100%); height: 20px; width: 100%; opacity: 0.3; z-index: 1; animation: scanline 4s linear infinite; pointer-events: none; }
+    .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; display: inline-block; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
+    .mock-logo::after { content: 'FallOut'; position: absolute; left: 0; top: 100%; transform: scaleY(-1); background: linear-gradient(90deg, transparent 0%, transparent 40%, var(--accent-color) 50%, transparent 60%, transparent 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite, reflectPulse 4s ease-in-out infinite; pointer-events: none; }
+
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 60px; } .left-panel { max-width: 100%; } }
+    @media (max-width: 600px) { h1 { font-size: 42px; } .nav-right { flex-direction: column; align-items: flex-end; gap: 8px; } .theme-select { padding: 8px 32px 8px 12px; font-size: 12px; } .btn-community { padding: 8px 16px; font-size: 12px; } .mock-logo { font-size: 28px; letter-spacing: 8px; } }
+  </style>
+</head>
+<body data-theme="obsidian">
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <i class="fa-solid fa-angles-right"></i>
+        FallOut
+      </div>
+      
+      <div class="nav-right">
+        <div class="theme-wrapper">
+          <select id="theme-selector" class="theme-select">
+            <option value="obsidian">Obsidian Theme</option>
+            <option value="light">Daylight Theme</option>
+            <option value="midnight">Midnight Theme</option>
+            <option value="neon">Neon Cyberpunk</option>
+            <option value="emerald">Emerald Forest</option>
+          </select>
+        </div>
+        <a href="https://discord.gg/t3m6MNyFEa" target="_blank" rel="noopener noreferrer" class="btn-community">
+          <i class="fa-brands fa-discord"></i> Community
+        </a>
+      </div>
+    </nav>
+
+    <div class="main-grid">
+      
+      <div class="left-panel">
+        <div class="badge">
+          <span class="dot"></span> Servers Online
+        </div>
+        
+        <h1>Access FallOut<br>Dashboard.</h1>
+        <p class="subtitle">The #1 beaming site</p>
+
+        <!-- Default Login View -->
+        <div id="login-options" class="animate-in">
+          <button class="btn-discord" onclick="loginWithDiscord()">
+            <i class="fa-brands fa-discord"></i> Login with Discord
+          </button>
+
+          <div class="divider">OR</div>
+
+          <button class="btn-token" id="btn-show-token">
+            <i class="fa-solid fa-key"></i> Login with Token
+          </button>
+        </div>
+
+        <!-- New User Profile View -->
+        <div id="user-profile" class="user-profile hidden animate-in">
+          <img id="profile-avatar" class="user-avatar" src="" alt="Avatar" />
+          <div id="profile-name" class="user-name">Username</div>
+          <div id="profile-id" class="user-tag">@1234567890</div>
+          <button class="btn-token" onclick="logoutDiscord()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+        </div>
+
+        <!-- Token Form View -->
+        <div id="token-form" class="hidden">
+          <div class="token-input-wrapper">
+            <i class="fa-solid fa-key"></i>
+            <input type="text" placeholder="Enter your access token..." />
+          </div>
+          <p class="token-help">
+            Paste your recovery token from Settings &rarr; Your authentication token.
+          </p>
+          <button class="btn-submit">Submit</button>
+          <button class="btn-back" id="btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+        </div>
+
+        <div class="features">
+          <span><i class="fa-solid fa-shield-halved"></i> Secure auth</span>
+          <span><i class="fa-solid fa-bolt"></i> Realtime updates</span>
+          <span><i class="fa-solid fa-chart-line"></i> 35 logs captured</span>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="mock-window">
+          <div class="window-header">
+            <div class="mac-dots">
+              <span class="red"></span><span class="yellow"></span><span class="green"></span>
+            </div>
+            <div class="url-bar">fallout.us</div>
+          </div>
+          <div class="dashboard-inner">
+            <div class="glow-orb"></div>
+            <div class="scanline"></div>
+            <div class="mock-logo">FallOut</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN JAVASCRIPT -->
+  <script>
+    // ==========================================
+    // 1. DISCORD AUTHENTICATION (PKCE)
+    // ==========================================
+    const CLIENT_ID = '1576663322173112614'; 
+    const REDIRECT_URI = window.location.origin; // Automatically detects https://falloutsites.vercel.app
+
+    function generateRandomString(length) {
+      let text = '';
+      const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      for (let i = 0; i < length; i++) {
+        text += possible.charAt(Math.floor(Math.random() * possible.length));
+      }
+      return text;
+    }
+
+    async function generateCodeChallenge(codeVerifier) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(codeVerifier);
+      const digest = await window.crypto.subtle.digest('SHA-256', data);
+      return btoa(String.fromCharCode(...new Uint8Array(digest)))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    async function loginWithDiscord() {
+      const codeVerifier = generateRandomString(64);
+      localStorage.setItem('code_verifier', codeVerifier);
+      
+      const codeChallenge = await generateCodeChallenge(codeVerifier);
+      
+      const authUrl = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${codeChallenge}&code_challenge_method=S256`;
+      
+      window.location.href = authUrl;
+    }
+
+    function logoutDiscord() {
+      localStorage.removeItem('discord_user');
+      localStorage.removeItem('discord_token');
+      window.location.reload();
+    }
+
+    async function checkAuthCallback() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get('code');
+      
+      if (code) {
+        window.history.replaceState({}, document.title, "/");
+        
+        const codeVerifier = localStorage.getItem('code_verifier');
+        if (!codeVerifier) return;
+
+        try {
+          const tokenResponse = await fetch('https://discord.com/api/oauth2/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              client_id: CLIENT_ID,
+              grant_type: 'authorization_code',
+              code: code,
+              redirect_uri: REDIRECT_URI,
+              code_verifier: codeVerifier
+            })
+          });
+
+          const tokenData = await tokenResponse.json();
+          
+          if (tokenData.access_token) {
+            localStorage.setItem('discord_token', tokenData.access_token);
+            
+            const userResponse = await fetch('https://discord.com/api/users/@me', {
+              headers: { Authorization: `Bearer ${tokenData.access_token}` }
+            });
+            const userData = await userResponse.json();
+            
+            localStorage.setItem('discord_user', JSON.stringify(userData));
+            window.location.reload();
+          }
+        } catch (error) {
+          console.error("Auth error:", error);
+        }
+      }
+    }
+
+    checkAuthCallback();
+
+    function checkLoginState() {
+      const savedUser = localStorage.getItem('discord_user');
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+        
+        document.getElementById('login-options').classList.add('hidden');
+        
+        const profile = document.getElementById('user-profile');
+        profile.classList.remove('hidden');
+        
+        document.getElementById('profile-name').textContent = user.username;
+        document.getElementById('profile-id').textContent = '@' + user.id;
+        
+        if (user.avatar) {
+          document.getElementById('profile-avatar').src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`;
+        } else {
+          document.getElementById('profile-avatar').src = `https://cdn.discordapp.com/embed/avatars/${parseInt(user.id) % 5}.png`;
+        }
+      }
+    }
+    
+    checkLoginState();
+
+    // ==========================================
+    // 2. UI TOGGLING
+    // ==========================================
+    const btnShowToken = document.getElementById('btn-show-token');
+    const btnBack = document.getElementById('btn-back');
+    const loginOptions = document.getElementById('login-options');
+    const tokenForm = document.getElementById('token-form');
+
+    btnShowToken.addEventListener('click', () => {
+      loginOptions.classList.add('hidden');
+      loginOptions.classList.remove('animate-in');
+      
+      tokenForm.classList.remove('hidden');
+      requestAnimationFrame(() => tokenForm.classList.add('animate-in'));
+    });
+
+    btnBack.addEventListener('click', () => {
+      tokenForm.classList.add('hidden');
+      tokenForm.classList.remove('animate-in');
+      
+      loginOptions.classList.remove('hidden');
+      requestAnimationFrame(() => loginOptions.classList.add('animate-in'));
+    });
+
+    // ==========================================
+    // 3. THEME LOGIC
+    // ==========================================
+    const themeSelector = document.getElementById('theme-selector');
+    const bodyElement = document.body;
+    
+    let starRgb = '255, 255, 255';
+    let trailRgb = '99, 102, 241';
+
+    function updateThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      starRgb = styles.getPropertyValue('--star-rgb').trim();
+      trailRgb = styles.getPropertyValue('--trail-rgb').trim();
+    }
+
+    themeSelector.addEventListener('change', (e) => {
+      bodyElement.setAttribute('data-theme', e.target.value);
+      updateThemeColors();
+    });
+
+    updateThemeColors();
+  </script>
+
+  <!-- CANVAS ANIMATION -->
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let stars = [];
+    let trail = [];
+    
+    const STAR_COUNT = 120;
+    const TRAIL_MAX_AGE = 40; 
+    const TRAIL_DENSITY = 4; 
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+      initStars();
+    }
+
+    window.addEventListener('resize', resize);
+
+    class Star {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * height; 
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = height + 10;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedY = Math.random() * 0.5 + 0.1; 
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.6 + 0.2;
+        this.twinkle = Math.random() * 0.02 + 0.005;
+        this.twinkleDir = 1;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        this.opacity += this.twinkle * this.twinkleDir;
+        if (this.opacity > 0.8 || this.opacity < 0.1) { this.twinkleDir *= -1; }
+        if (this.y < -10 || this.x < -10 || this.x > width + 10) {
+          this.reset();
+          this.y = height + 10;
+          this.x = Math.random() * width;
+        }
+      }
+      draw() {
+        ctx.fillStyle = `rgba(${starRgb}, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < STAR_COUNT; i++) { stars.push(new Star()); }
+    }
+
+    let mouseX = -100;
+    let mouseY = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      for (let i = 0; i < TRAIL_DENSITY; i++) {
+        trail.push({
+          x: mouseX + (Math.random() - 0.5) * 20,
+          y: mouseY + (Math.random() - 0.5) * 20,
+          age: 0,
+          size: Math.random() * 3 + 1
+        });
+      }
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      stars.forEach(star => { star.update(); star.draw(); });
+      for (let i = 0; i < trail.length; i++) {
+        let p = trail[i];
+        p.age += 1;
+        let opacity = Math.max(0, 1 - (p.age / TRAIL_MAX_AGE));
+        ctx.fillStyle = `rgba(${trailRgb}, ${opacity * 0.8})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
+      }
+      if (trail.length > 250) { trail.splice(0, trail.length - 250); }
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    animate();
+  </script>
+</body>
+</html>
