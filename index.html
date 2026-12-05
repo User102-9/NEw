@@ -15,36 +15,36 @@
        PREMIUM THEMES
        ========================================================================== */
     
-    /* 1. OBSIDIAN (Default) */
+    /* 1. OBSIDIAN (Default - Grey/Silver Accents) */
     :root, [data-theme="obsidian"] {
-      --bg-color: #0b0b0f;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0b0b0f 70%);
-      --sidebar-bg: #13131a;
-      --panel-bg: rgba(19, 19, 26, 0.7);
-      --panel-inner: #1a1a24;
-      --text-main: #ffffff;
-      --text-muted: #8b8b93;
-      --text-dark: #4a4a55;
-      --border-color: #23232f;
-      --accent-color: #6366f1;
+      --bg-color: #0a0a0c;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1c1c24 0%, #0a0a0c 70%);
+      --sidebar-bg: #111116;
+      --panel-bg: rgba(17, 17, 22, 0.8);
+      --panel-inner: #18181f;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dark: #4b5563;
+      --border-color: #27272a;
+      --accent-color: #6366f1; /* Indigo for icons */
       --accent-hover: #4f46e5;
-      --accent-glow: rgba(99, 102, 241, 0.3);
+      --accent-glow: rgba(99, 102, 241, 0.2);
       --btn-bg: rgba(255, 255, 255, 0.05);
       --btn-hover: rgba(255, 255, 255, 0.1);
       --star-rgb: 255, 255, 255;
-      --trail-rgb: 99, 102, 241;
+      --trail-rgb: 156, 163, 175;
       --danger: #ef4444;
       --warning: #f59e0b;
       --success: #10b981;
     }
 
-    /* 2. MIDNIGHT (Deep Blue) */
+    /* 2. MIDNIGHT (Deep Sapphire) */
     [data-theme="midnight"] {
-      --bg-color: #0f172a;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #0f172a 70%);
-      --sidebar-bg: #1e293b;
-      --panel-bg: rgba(30, 41, 59, 0.7);
-      --panel-inner: #0f172a;
+      --bg-color: #0b1120;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #0b1120 70%);
+      --sidebar-bg: #111827;
+      --panel-bg: rgba(17, 24, 39, 0.8);
+      --panel-inner: #1f2937;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dark: #475569;
@@ -58,12 +58,12 @@
       --trail-rgb: 59, 130, 246;
     }
 
-    /* 3. CYBERPUNK (Neon) */
+    /* 3. CYBERPUNK (Neon Glow) */
     [data-theme="cyberpunk"] {
       --bg-color: #090014;
       --bg-gradient: radial-gradient(circle at 50% 0%, #31003b 0%, #090014 70%);
       --sidebar-bg: #140020;
-      --panel-bg: rgba(20, 0, 32, 0.8);
+      --panel-bg: rgba(20, 0, 32, 0.85);
       --panel-inner: #090014;
       --text-main: #fdf4ff;
       --text-muted: #d8b4fe;
@@ -78,12 +78,12 @@
       --trail-rgb: 6, 182, 212;
     }
 
-    /* 4. DAYLIGHT (Light Mode) */
+    /* 4. DAYLIGHT (Crisp Light Mode) */
     [data-theme="light"] {
       --bg-color: #f8fafc;
       --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
       --sidebar-bg: #ffffff;
-      --panel-bg: rgba(255, 255, 255, 0.8);
+      --panel-bg: rgba(255, 255, 255, 0.85);
       --panel-inner: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #64748b;
@@ -91,7 +91,7 @@
       --border-color: #e2e8f0;
       --accent-color: #4f46e5;
       --accent-hover: #4338ca;
-      --accent-glow: rgba(79, 70, 229, 0.2);
+      --accent-glow: rgba(79, 70, 229, 0.15);
       --btn-bg: rgba(0, 0, 0, 0.04);
       --btn-hover: rgba(0, 0, 0, 0.08);
       --star-rgb: 79, 70, 229;
@@ -147,9 +147,21 @@
     h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 16px; letter-spacing: -2px; background: linear-gradient(180deg, var(--text-main) 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-bottom: 40px; }
     
+    /* Discord Button - Specifically styled for Obsidian to be Grey */
     .btn-discord { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; box-shadow: 0 4px 20px var(--accent-glow); transition: all 0.3s ease; }
     .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
     
+    /* OVERRIDE: Obsidian Theme Discord Button */
+    [data-theme="obsidian"] .btn-discord {
+      background: #374151; /* Grey */
+      color: #f3f4f6;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    [data-theme="obsidian"] .btn-discord:hover {
+      background: #4b5563;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    }
+
     .divider { display: flex; align-items: center; text-align: center; color: var(--text-dark); font-size: 12px; font-weight: 700; margin-bottom: 20px; }
     .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
     .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
@@ -184,7 +196,6 @@
        ========================================================================== */
     .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; }
 
-    /* Sidebar */
     .sidebar { width: 240px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; z-index: 2; }
     .sidebar-logo { padding: 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; }
     .sidebar-logo i { color: var(--accent-color); }
@@ -206,29 +217,23 @@
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
     .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
 
-    /* Main Area */
     .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; position: relative; }
-    
-    /* View Containers */
     .view-container { display: none; flex-grow: 1; height: 100%; overflow-y: auto; }
     .view-container.active { display: flex; }
     
-    /* Centered Views (Methods, Tools, Settings) */
     .center-view { align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 40px; }
     .center-view i { font-size: 64px; color: var(--accent-color); margin-bottom: 20px; text-shadow: 0 0 30px var(--accent-glow); }
     .center-view h2 { font-size: 32px; margin-bottom: 10px; font-weight: 800; }
     .center-view p { font-size: 16px; color: var(--text-muted); }
 
-    /* Chat View Layout */
     #view-chat { display: none; flex-direction: row; width: 100%; height: 100%; }
     #view-chat.active { display: flex; }
     
-    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.2); }
+    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.15); }
     .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; background: var(--panel-bg); backdrop-filter: blur(10px); }
     .chat-header i { color: var(--text-muted); }
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     
-    /* Messages */
     .message { display: flex; gap: 16px; padding: 6px 8px; border-radius: 6px; margin-top: 4px; position: relative; }
     .message:hover { background: rgba(255,255,255,0.03); }
     .message-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
@@ -240,14 +245,12 @@
     .message.grouped { margin-top: 0; padding-left: 64px; }
     .message.grouped .message-avatar, .message.grouped .message-header { display: none; }
 
-    /* Mod Tools */
     .mod-tools { margin-left: auto; display: none; gap: 4px; align-items: center; position: absolute; right: 20px; background: var(--panel-inner); padding: 4px; border-radius: 6px; border: 1px solid var(--border-color); }
     .message:hover .mod-tools { display: flex; }
     .mod-btn { background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
     .mod-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
     .mod-btn.danger:hover { background: rgba(239,68,68,0.2); color: var(--danger); }
 
-    /* Chat Input */
     .chat-input-area { padding: 20px; background: var(--panel-bg); backdrop-filter: blur(10px); }
     .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 12px 16px; }
     .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); outline: none; font-size: 14px; font-family: inherit; }
@@ -255,7 +258,6 @@
     .chat-input-box button:hover:not(:disabled) { color: var(--accent-color); }
     .chat-input-box button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Right Member List */
     .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--sidebar-bg); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
     .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; cursor: pointer; }
@@ -263,12 +265,10 @@
     .member-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .member-name { font-size: 14px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
 
-    /* System Msg */
     .system-msg { text-align: center; font-size: 12px; color: var(--text-muted); padding: 4px; margin: 4px 0; }
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
-    /* Settings specific */
     .settings-content { width: 100%; max-width: 600px; margin: 0 auto; text-align: left; }
     .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
     .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
@@ -382,21 +382,18 @@
 
     <main class="dashboard-main">
       
-      <!-- Methods View -->
       <div id="view-methods" class="view-container center-view">
         <i class="fa-solid fa-code"></i>
         <h2>Methods</h2>
         <p>Our premium methods are currently being updated.</p>
       </div>
 
-      <!-- Tools View -->
       <div id="view-tools" class="view-container center-view">
         <i class="fa-solid fa-screwdriver-wrench"></i>
         <h2>Tools</h2>
         <p>We are building the best tools for you. Coming soon.</p>
       </div>
 
-      <!-- Settings View -->
       <div id="view-settings" class="view-container center-view">
         <div class="settings-content">
           <h2 style="margin-bottom: 24px; font-size: 24px; text-align: left;">Settings</h2>
@@ -409,7 +406,6 @@
         </div>
       </div>
 
-      <!-- Chat View -->
       <div id="view-chat" class="view-container active">
         <div class="chat-container">
           <div class="chat-header"><i class="fa-solid fa-hashtag"></i> general-chat</div>
@@ -438,20 +434,18 @@
     const themeSelector = document.getElementById('theme-selector');
     const themeSelectorDash = document.getElementById('theme-selector-dash');
     
-    // Canvas Variables
     let starRgb = '255, 255, 255';
-    let trailRgb = '99, 102, 241';
+    let trailRgb = '156, 163, 175';
 
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
       if (themeSelector) themeSelector.value = theme;
       if (themeSelectorDash) themeSelectorDash.value = theme;
       
-      // Update Canvas Colors based on theme
       if (theme === 'light') { starRgb = '79, 70, 229'; trailRgb = '79, 70, 229'; }
       else if (theme === 'midnight') { starRgb = '148, 163, 184'; trailRgb = '59, 130, 246'; }
       else if (theme === 'cyberpunk') { starRgb = '236, 72, 153'; trailRgb = '6, 182, 212'; }
-      else { starRgb = '255, 255, 255'; trailRgb = '99, 102, 241'; }
+      else { starRgb = '255, 255, 255'; trailRgb = '156, 163, 175'; }
     }
 
     // ==========================================
@@ -467,7 +461,7 @@
     let chatMessages = [];
     let spamCooldowns = [];
     let registeredMembers = [];
-    let sessionTokens = {}; // Memory only
+    let sessionTokens = {}; 
 
     function generateRandomString(length) {
       let text = ''; const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -483,7 +477,7 @@
     async function loginWithDiscord() {
       try {
         const verifier = generateRandomString(64);
-        sessionStorage.setItem('code_verifier', verifier); // ONLY for redirect
+        sessionStorage.setItem('code_verifier', verifier); 
         const challenge = await generateCodeChallenge(verifier);
         window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256`;
       } catch (e) {
@@ -559,12 +553,10 @@
     }
 
     function switchView(viewId) {
-      // Sidebar highlight
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       const navItem = document.getElementById(`nav-${viewId}`);
       if (navItem) navItem.classList.add('active');
       
-      // Panels
       document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`view-${viewId}`);
       if (target) target.classList.add('active');
@@ -737,7 +729,11 @@
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], trail = [];
-    const STAR_COUNT = 150, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
+    
+    // Increased Density
+    const STAR_COUNT = 350; 
+    const TRAIL_MAX_AGE = 50; 
+    const TRAIL_DENSITY = 6;
 
     function resize() {
       width = window.innerWidth; height = window.innerHeight;
@@ -751,8 +747,8 @@
       constructor() { this.reset(); this.y = Math.random() * height; }
       reset() {
         this.x = Math.random() * width; this.y = height + 10;
-        this.size = Math.random() * 1.5 + 0.5;
-        this.speedY = Math.random() * 0.4 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
+        this.size = Math.random() * 1.8 + 0.5; // Slightly bigger stars
+        this.speedY = Math.random() * 0.5 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
         this.opacity = Math.random() * 0.6 + 0.2; this.twinkle = Math.random() * 0.02 + 0.005; this.twinkleDir = 1;
       }
       update() {
@@ -769,7 +765,7 @@
 
     window.addEventListener('mousemove', (e) => {
       for (let i = 0; i < TRAIL_DENSITY; i++) {
-        trail.push({ x: e.clientX + (Math.random() - 0.5) * 20, y: e.clientY + (Math.random() - 0.5) * 20, age: 0, size: Math.random() * 3 + 1 });
+        trail.push({ x: e.clientX + (Math.random() - 0.5) * 20, y: e.clientY + (Math.random() - 0.5) * 20, age: 0, size: Math.random() * 3.5 + 1 });
       }
     });
 
@@ -783,7 +779,7 @@
         ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
         if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
       }
-      if (trail.length > 250) trail.splice(0, trail.length - 250);
+      if (trail.length > 300) trail.splice(0, trail.length - 300);
       requestAnimationFrame(animate);
     }
     resize(); animate();
