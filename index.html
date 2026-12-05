@@ -193,7 +193,7 @@
     .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
     .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
     .settings-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
-    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-color); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; border: 1px solid var(--border-color); }
+    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-color); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; border: 1px solid var(--border-color); transition: all 0.3s; cursor: pointer; }
 
     @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } }
   </style>
@@ -320,8 +320,14 @@
           <div class="settings-card">
             <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
             <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. <strong>Keep this secret.</strong> It does not expire unless you click Generate New.</p>
-            <div class="token-display" id="generated-token">Loading...</div>
-            <button class="btn-discord" style="margin-bottom: 0;" onclick="generateToken()">Generate New Token</button>
+            
+            <!-- Hide/Show toggle added here -->
+            <div class="token-display" id="generated-token" onclick="toggleTokenVisibility()" title="Click to show/hide">Click to Reveal</div>
+            
+            <div style="display: flex; gap: 10px;">
+              <button class="btn-discord" style="margin-bottom: 0; flex: 1;" onclick="generateToken()">Generate New</button>
+              <button class="btn-token" style="margin-bottom: 0; flex: 1;" onclick="toggleTokenVisibility()">Show / Hide</button>
+            </div>
           </div>
         </div>
       </div>
@@ -374,17 +380,19 @@
     const OWNER_ID = '1547664191228346439';
     let currentUser = null;
     let isOwner = false;
-    
+    let currentToken = null;
+    let isTokenVisible = false;
+
+    // Chat State
     let chatMessages = [];
     let registeredMembers = [];
-    let consecutiveMessages = 0; 
-    let spamCooldowns = [];
+    let chatPollInterval = null;
+    let lastMessageCount = 0;
 
     function loginWithDiscord() {
       window.location.href = '/api/login';
     }
 
-    // This now forces the browser to navigate to the backend, guaranteeing cookie clear
     function logout() {
       window.location.href = '/api/logout';
     }
@@ -420,12 +428,26 @@
       }
     }
 
+    // ==========================================
+    // 3. TOKEN SETTINGS UI
+    // ==========================================
+    function toggleTokenVisibility() {
+      const el = document.getElementById('generated-token');
+      if (!currentToken) return; // Don't toggle if there is no token
+      
+      isTokenVisible = !isTokenVisible;
+      el.textContent = isTokenVisible ? currentToken : "••••••••••••••••••••••••";
+    }
+
     async function loadTokenForSettings() {
       try {
         const res = await fetch('/api/token-me');
         const data = await res.json();
-        if (data.token) {
-          document.getElementById('generated-token').textContent = data.token;
+        currentToken = data.token;
+        
+        if (currentToken) {
+          isTokenVisible = false;
+          document.getElementById('generated-token').textContent = "••••••••••••••••••••••••";
         } else {
           document.getElementById('generated-token').textContent = "No token generated yet.";
         }
@@ -439,14 +461,19 @@
         const res = await fetch('/api/token-generate', { method: 'POST' });
         const data = await res.json();
         if (res.ok) {
-          document.getElementById('generated-token').textContent = data.token;
-          alert("New token generated successfully! Your old token is now invalid.");
+          currentToken = data.token;
+          isTokenVisible = false;
+          document.getElementById('generated-token').textContent = "••••••••••••••••••••••••";
+          alert("New token generated successfully!");
         }
       } catch(e) {
         alert("Failed to generate token.");
       }
     }
 
+    // ==========================================
+    // 4. INIT & CHAT POLLING
+    // ==========================================
     async function checkSession() {
       try {
         const res = await fetch('/api/me');
@@ -472,8 +499,12 @@
           }
 
           renderMembers();
-          renderChat();
           loadTokenForSettings();
+          
+          // Start Live Chat Polling
+          fetchChatMessages();
+          if(chatPollInterval) clearInterval(chatPollInterval);
+          chatPollInterval = setInterval(fetchChatMessages, 2000); // Poll every 2s
         } else {
           document.getElementById('landing-page').classList.remove('hidden');
           document.getElementById('dashboard-page').classList.add('hidden');
@@ -483,9 +514,6 @@
       }
     }
 
-    // ==========================================
-    // 3. UI FUNCTIONS
-    // ==========================================
     function switchView(viewId) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       const navItem = document.getElementById(`nav-${viewId}`);
@@ -494,6 +522,27 @@
       document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`view-${viewId}`);
       if (target) target.classList.add('active');
+    }
+
+    // ==========================================
+    // 5. REAL-TIME CHAT & BOT (API BACKED)
+    // ==========================================
+    async function fetchChatMessages() {
+      try {
+        const res = await fetch('/api/chat/messages');
+        if (res.ok) {
+          const data = await res.json();
+          
+          // Only re-render if the message count changed (prevents flickering)
+          if (data.length !== lastMessageCount) {
+            lastMessageCount = data.length;
+            chatMessages = data;
+            renderChat();
+          }
+        }
+      } catch (e) {
+        console.error("Failed to fetch chat");
+      }
     }
 
     function escapeHTML(str) {
@@ -516,37 +565,34 @@
 
     function renderChat() {
       const container = document.getElementById('chat-messages');
+      const isAtBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
+      
       container.innerHTML = '';
       let lastUser = null;
       let lastTime = 0;
 
       chatMessages.forEach((msg, index) => {
-        if (msg.type === 'system') {
-          container.innerHTML += `<div class="system-msg ${msg.warn || ''}">${escapeHTML(msg.text)}</div>`;
-          return;
-        }
-
         const timeSince = msg.timestamp - lastTime;
-        const isGrouped = (lastUser === msg.user.id && timeSince < 60000);
+        const isGrouped = (lastUser === msg.userId && timeSince < 60000);
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
-        if (!isGrouped) html += `<img src="${msg.user.avatarUrl}" class="message-avatar" />`;
+        if (!isGrouped) html += `<img src="${msg.avatarUrl}" class="message-avatar" />`;
 
         html += `
           <div class="message-content">
             <div class="message-header">
-              <span class="message-author">${escapeHTML(msg.user.username)} ${msg.user.id === OWNER_ID ? '<span class="owner-badge">OWNER</span>' : ''}</span>
+              <span class="message-author">${escapeHTML(msg.username)} ${msg.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}</span>
               <span class="message-time">${timeStr}</span>
             </div>
             <div class="message-text">${escapeHTML(msg.text)}</div>
           </div>
         `;
 
-        if (isOwner && msg.user.id !== OWNER_ID) {
+        if (isOwner && !msg.isOwner) {
           html += `
             <div class="mod-tools">
-              <button class="mod-btn danger" onclick="apiBan('${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>
+              <button class="mod-btn danger" onclick="apiBan('${msg.userId}', '${escapeHTML(msg.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>
               <button class="mod-btn" onclick="deleteMessage(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
             </div>
           `;
@@ -554,16 +600,16 @@
 
         html += `</div>`;
         container.innerHTML += html;
-        lastUser = msg.user.id;
+        lastUser = msg.userId;
         lastTime = msg.timestamp;
       });
 
-      container.scrollTop = container.scrollHeight;
+      // Auto-scroll to bottom only if they were already at the bottom
+      if (isAtBottom || lastMessageCount === 0) {
+        container.scrollTop = container.scrollHeight;
+      }
     }
 
-    // ==========================================
-    // 4. CHAT & MODERATION
-    // ==========================================
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
 
@@ -571,70 +617,58 @@
       if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
     });
 
-    function sendMessage() {
+    async function sendMessage() {
       const text = chatInput.value.trim();
       if (!text) return;
 
-      if (!isOwner) {
-        const linkRegex = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|(\.com|\.net|\.org|\.gg|\.io)/gi;
-        if (linkRegex.test(text)) {
-          addSystem("🚫 Links are not allowed in chat. Your message was blocked.", "danger");
-          chatInput.value = '';
-          return;
-        }
-
-        if (consecutiveMessages >= 5) {
-          addSystem("🤖 [AutoMod] You are talking too much! Wait for someone else to send a message.", "warn");
-          chatInput.value = '';
-          return;
-        }
-
-        const now = Date.now();
-        spamCooldowns = spamCooldowns.filter(t => now - t < 5000);
-        if (spamCooldowns.length > 2) {
-          addSystem("🤖 [AutoMod] Slow down.", "warn");
-          chatInput.value = '';
-          return;
-        }
-        spamCooldowns.push(now);
-        consecutiveMessages++;
-      }
-
+      // Lock input briefly
       sendBtn.disabled = true;
       chatInput.disabled = true;
+      const originalPlaceholder = chatInput.placeholder;
+      chatInput.placeholder = "Sending...";
 
-      chatMessages.push({ user: currentUser, text: text, timestamp: Date.now() });
-      chatInput.value = '';
-      renderChat();
+      try {
+        const res = await fetch('/api/chat/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
 
-      setTimeout(() => {
-        sendBtn.disabled = false;
-        chatInput.disabled = false;
-        chatInput.focus();
-      }, 500);
-    }
+        const data = await res.json();
 
-    function addSystem(text, warn = '') {
-      chatMessages.push({ type: 'system', text, warn });
-      renderChat();
-    }
+        if (!res.ok) {
+          // Handle backend bot rejection
+          if (data.error === 'bot') {
+            chatMessages.push({ type: 'system', text: data.message, warn: 'danger' });
+            renderChat();
+          } else {
+            alert(data.error || "Failed to send message");
+          }
+        } else {
+          chatInput.value = '';
+          // Force immediate fetch to show the message
+          await fetchChatMessages();
+          const container = document.getElementById('chat-messages');
+          container.scrollTop = container.scrollHeight;
+        }
+      } catch (e) {
+        alert("Failed to reach server");
+      }
 
-    function deleteMessage(index) {
-      if (!isOwner) return;
-      chatMessages.splice(index, 1);
-      renderChat();
+      // Unlock
+      sendBtn.disabled = false;
+      chatInput.disabled = false;
+      chatInput.placeholder = originalPlaceholder;
+      chatInput.focus();
     }
 
     async function apiBan(targetId, targetName) {
       if (!isOwner) return;
       if (!confirm(`Permanently ban ${targetName}?`)) return;
 
-      addSystem(`🚫 ${targetName} has been banned.`, 'danger');
-      chatMessages = chatMessages.filter(m => m.user.id !== targetId);
+      chatMessages.push({ type: 'system', text: `🚫 ${targetName} has been banned.`, warn: 'danger' });
       renderChat();
-      registeredMembers = registeredMembers.filter(m => m.id !== targetId);
-      renderMembers();
-
+      
       try {
         await fetch('/api/ban', {
           method: 'POST',
@@ -651,7 +685,7 @@
     checkSession();
 
     // ==========================================
-    // 5. CANVAS ANIMATION
+    // 6. CANVAS ANIMATION
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
