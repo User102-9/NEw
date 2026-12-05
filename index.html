@@ -328,6 +328,7 @@
             </div>
           </div>
         </div>
+        <!-- FIXED LOGOUT: Direct link to API -->
         <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
@@ -532,7 +533,8 @@
     let lastMessageCount = 0;
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
-    function logout() { window.location.href = '/api/logout'; }
+    
+    // Logout is handled by the <a href="/api/logout"> link in HTML
     
     function toggleTokenForm(show) {
       if(show) {
@@ -610,12 +612,10 @@
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
           setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
         } else {
-          console.error(data);
           btn.innerHTML = '<i class="fa-solid fa-xmark"></i> ' + (data.error || 'Error');
           setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
         }
       } catch(e) {
-        console.error(e);
         btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Network Error';
         setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
       }
