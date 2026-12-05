@@ -7,134 +7,196 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     /* ==========================================================================
-       THEMES & BASE
+       THEMES
        ========================================================================== */
-    :root {
-      --bg-color: #0b0b0f;
-      --panel-bg: #13131a;
-      --panel-inner: #1a1a24;
-      --text-main: #ffffff;
-      --text-muted: #8b8b93;
-      --text-dark: #4a4a55;
-      --border-color: #23232f;
-      --accent-color: #5865f2;
-      --accent-hover: #4752c4;
+    :root, [data-theme="obsidian"] {
+      --bg-color: #050505;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050505 70%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #475569;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --panel-bg: rgba(15, 15, 18, 0.6);
+      --panel-inner: #0a0a0c;
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.3);
+      --accent-green: #10b981;
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-hover: rgba(255, 255, 255, 0.1);
+      --star-rgb: 255, 255, 255;
+      --trail-rgb: 99, 102, 241;
       --danger: #ef4444;
-      --success: #10b981;
       --warning: #f59e0b;
     }
 
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dark: #94a3b8;
+      --border-color: rgba(0, 0, 0, 0.08);
+      --panel-bg: rgba(255, 255, 255, 0.7);
+      --panel-inner: #ffffff;
+      --panel-header: rgba(0, 0, 0, 0.02);
+      --accent-color: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --accent-green: #10b981;
+      --btn-bg: rgba(0, 0, 0, 0.04);
+      --btn-hover: rgba(0, 0, 0, 0.08);
+      --star-rgb: 59, 130, 246;
+      --trail-rgb: 59, 130, 246;
+    }
+
+    [data-theme="midnight"] {
+      --bg-color: #0f172a;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f172a 70%);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dark: #475569;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --panel-bg: rgba(30, 41, 59, 0.4);
+      --panel-inner: rgba(15, 23, 42, 0.6);
+      --panel-header: rgba(255, 255, 255, 0.03);
+      --accent-color: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-glow: rgba(139, 92, 246, 0.3);
+      --accent-green: #34d399;
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-hover: rgba(255, 255, 255, 0.1);
+      --star-rgb: 148, 163, 184;
+      --trail-rgb: 139, 92, 246;
+    }
+
+    /* BASE */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-color);
+      background-image: var(--bg-gradient);
       color: var(--text-main);
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
     }
+    body.dashboard-active { overflow: hidden; height: 100vh; }
+    
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
+
+    /* Animations */
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+    @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
 
     /* ==========================================================================
        LANDING PAGE
        ========================================================================== */
-    #landing-page {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      height: 100vh; width: 100vw; text-align: center;
-    }
-    #landing-page h1 { font-size: 56px; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; }
-    .btn-discord {
-      background: var(--accent-color); color: white; border: none;
-      padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s;
-    }
-    .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
+    .left-panel { max-width: 480px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 60px 0; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
+    .logo i { color: var(--accent-color); font-size: 18px; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    
+    .theme-wrapper { position: relative; }
+    .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
+    .theme-select:hover { background: var(--btn-hover); border-color: var(--border-hover); }
+    .theme-wrapper::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 12px; }
+    
+    .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+    .btn-community:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 24px; text-transform: uppercase; }
+    .badge .dot { width: 6px; height: 6px; background-color: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); animation: pulseGlow 2s infinite; }
+    h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 16px; letter-spacing: -2px; background: linear-gradient(180deg, var(--text-main) 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-bottom: 40px; }
+    
+    .btn-discord { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; box-shadow: 0 4px 20px var(--accent-glow); transition: all 0.3s ease; }
+    .btn-discord:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+    
+    .divider { display: flex; align-items: center; text-align: center; color: var(--text-dark); font-size: 12px; font-weight: 700; margin-bottom: 20px; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+    .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
+    
+    .btn-token { width: 100%; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: all 0.3s ease; }
+    .btn-token:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+
+    .token-input-wrapper { position: relative; margin-bottom: 12px; }
+    .token-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dark); font-size: 14px; }
+    .token-input-wrapper input { width: 100%; background: var(--panel-inner); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px 16px 16px 44px; border-radius: 12px; font-size: 15px; font-family: 'JetBrains Mono', monospace; outline: none; }
+    .token-help { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+    .btn-submit { width: 100%; background: var(--accent-color); border: none; color: #fff; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .btn-back { width: 100%; background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-back:hover { color: var(--text-main); background: var(--btn-bg); }
+
+    .features { display: flex; gap: 24px; margin-top: 40px; }
+    .features span { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-dark); }
+
+    .mock-window { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.2); }
+    .window-header { display: flex; justify-content: center; align-items: center; position: relative; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+    .mac-dots { position: absolute; left: 0; display: flex; gap: 8px; }
+    .mac-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .mac-dots .red { background-color: #ff5f56; } .mac-dots .yellow { background-color: #ffbd2e; } .mac-dots .green { background-color: #27c93f; }
+    .url-bar { background: var(--panel-header); padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-color); }
+    .dashboard-inner { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 80px 20px; text-align: center; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+    .glow-orb { position: absolute; width: 250px; height: 250px; background: var(--accent-glow); filter: blur(60px); border-radius: 50%; z-index: 0; animation: floatOrb 8s ease-in-out infinite; pointer-events: none; }
+    .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
 
     /* ==========================================================================
-       DASHBOARD LAYOUT (FIXED SPACING)
+       DASHBOARD UI
        ========================================================================== */
-    .dashboard-layout { display: flex; height: 100vh; width: 100vw; }
+    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; }
 
-    /* Left Sidebar */
-    .sidebar { 
-      width: 240px; background: var(--panel-bg); 
-      border-right: 1px solid var(--border-color); 
-      display: flex; flex-direction: column; 
-    }
-    .sidebar-logo { 
-      padding: 20px; font-weight: 800; font-size: 14px; 
-      letter-spacing: 2px; border-bottom: 1px solid var(--border-color);
-      display: flex; align-items: center; gap: 8px;
-    }
+    /* Sidebar */
+    .sidebar { width: 240px; background: var(--panel-bg); border-right: 1px solid var(--border-color); backdrop-filter: blur(20px); display: flex; flex-direction: column; }
+    .sidebar-logo { padding: 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; }
     .sidebar-logo i { color: var(--accent-color); }
-    
-    /* Grouped Nav Items - No more huge gaps */
-    .sidebar-nav { 
-      padding: 16px 12px; 
-      display: flex; flex-direction: column; 
-      gap: 4px; /* Fixed gap */
-      flex-grow: 1; /* Pushes profile to bottom */
-    }
-    .nav-section { 
-      font-size: 10px; font-weight: 700; text-transform: uppercase; 
-      color: var(--text-dark); margin: 8px 0 8px 10px; letter-spacing: 1px;
-    }
-    .nav-item { 
-      display: flex; align-items: center; gap: 12px; 
-      padding: 8px 12px; border-radius: 6px; 
-      color: var(--text-muted); text-decoration: none; 
-      font-size: 14px; font-weight: 500; cursor: pointer; 
-    }
-    .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+    .sidebar-nav { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+    .nav-section { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-dark); margin: 8px 0 8px 10px; letter-spacing: 1px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+    .nav-item:hover { background: var(--btn-bg); color: var(--text-main); }
     .nav-item.active { background: rgba(255,255,255,0.1); color: var(--text-main); }
-
     .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-color); }
-    .profile-card { 
-      display: flex; align-items: center; gap: 10px; 
-      padding: 8px; background: var(--panel-inner); 
-      border-radius: 8px; border: 1px solid var(--border-color);
-    }
+    .profile-card { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--panel-inner); border-radius: 8px; border: 1px solid var(--border-color); }
     .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .profile-text { display: flex; flex-direction: column; }
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-    .owner-badge { 
-      font-size: 9px; background: var(--warning); color: #fff; 
-      padding: 2px 6px; border-radius: 4px; font-weight: 800; 
-    }
+    .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
 
-    /* ==========================================================================
-       MAIN CHAT AREA
-       ========================================================================== */
+    /* Main Chat Area */
     .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: var(--bg-color); }
     #view-chat { display: flex; height: 100%; }
-    
     .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); }
     .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; }
     .chat-header i { color: var(--text-muted); }
-
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     
-    /* Message Grouping (Discord style) */
-    .message { display: flex; gap: 16px; padding: 4px 8px; border-radius: 4px; margin-top: 4px; }
+    /* Message Grouping */
+    .message { display: flex; gap: 16px; padding: 4px 8px; border-radius: 4px; margin-top: 4px; position: relative; }
     .message:hover { background: rgba(255,255,255,0.02); }
     .message-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
     .message-content { display: flex; flex-direction: column; max-width: 80%; }
     .message-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
     .message-author { font-size: 15px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .message-time { font-size: 11px; color: var(--text-muted); }
-    .message-text { font-size: 14px; color: #dcddde; line-height: 1.4; word-wrap: break-word; }
-    
-    /* Hide avatar/header for grouped messages */
+    .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.4; word-wrap: break-word; }
     .message.grouped { margin-top: 0; padding-left: 64px; }
     .message.grouped .message-avatar, .message.grouped .message-header { display: none; }
 
-    /* Moderation Tools */
+    /* Mod Tools */
     .mod-tools { margin-left: auto; display: none; gap: 4px; align-items: center; position: absolute; right: 20px; background: var(--panel-inner); padding: 4px; border-radius: 6px; border: 1px solid var(--border-color); }
-    .message { position: relative; }
     .message:hover .mod-tools { display: flex; }
     .mod-btn { background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
     .mod-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
@@ -142,18 +204,9 @@
 
     /* Chat Input */
     .chat-input-area { padding: 20px; }
-    .chat-input-box { 
-      background: var(--panel-inner); border: 1px solid var(--border-color); 
-      border-radius: 8px; display: flex; align-items: center; padding: 10px 16px; 
-    }
-    .chat-input-box input { 
-      flex-grow: 1; background: transparent; border: none; 
-      color: #fff; outline: none; font-size: 14px; font-family: inherit; 
-    }
-    .chat-input-box button { 
-      background: transparent; border: none; color: var(--text-muted); 
-      cursor: pointer; font-size: 16px; padding: 4px; transition: 0.2s;
-    }
+    .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 10px 16px; }
+    .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); outline: none; font-size: 14px; font-family: inherit; }
+    .chat-input-box button { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; transition: 0.2s; }
     .chat-input-box button:hover:not(:disabled) { color: var(--accent-color); }
     .chat-input-box button:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -161,29 +214,89 @@
     .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--panel-bg); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
     .member-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 4px; margin-bottom: 2px; }
-    .member-item:hover { background: rgba(255,255,255,0.05); }
+    .member-item:hover { background: var(--btn-bg); }
     .member-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .member-name { font-size: 14px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-    
-    /* System Messages */
+
+    /* System Msg */
     .system-msg { text-align: center; font-size: 12px; color: var(--text-muted); padding: 4px; margin: 4px 0; }
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } }
   </style>
 </head>
-<body>
+<body data-theme="obsidian">
 
-  <!-- LANDING PAGE -->
-  <div id="landing-page" class="hidden">
-    <h1>FALLOUT</h1>
-    <button class="btn-discord" onclick="loginWithDiscord()">
-      <i class="fa-brands fa-discord"></i> Login with Discord
-    </button>
-    <p id="auth-error" style="color:var(--danger); margin-top: 20px; font-weight: 600;"></p>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ========================================== -->
+  <!-- LANDING PAGE (Original UI)                 -->
+  <!-- ========================================== -->
+  <div id="landing-page" class="container">
+    <nav>
+      <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
+      <div class="nav-right">
+        <div class="theme-wrapper">
+          <select id="theme-selector" class="theme-select">
+            <option value="obsidian">Obsidian Theme</option>
+            <option value="light">Daylight Theme</option>
+            <option value="midnight">Midnight Theme</option>
+          </select>
+        </div>
+        <a href="https://discord.gg/t3m6MNyFEa" target="_blank" class="btn-community"><i class="fa-brands fa-discord"></i> Community</a>
+      </div>
+    </nav>
+
+    <div class="main-grid">
+      <div class="left-panel">
+        <div class="badge"><span class="dot"></span> Servers Online</div>
+        <h1>Access FallOut<br>Dashboard.</h1>
+        <p class="subtitle">The #1 beaming site</p>
+        
+        <!-- Discord Login -->
+        <div id="login-options" class="animate-in">
+          <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
+          <div class="divider">OR</div>
+          <button class="btn-token" id="btn-show-token"><i class="fa-solid fa-key"></i> Login with Token</button>
+        </div>
+
+        <!-- Token Form View -->
+        <div id="token-form" class="hidden animate-in">
+          <div class="token-input-wrapper">
+            <i class="fa-solid fa-key"></i>
+            <input type="text" placeholder="Enter your access token..." />
+          </div>
+          <p class="token-help">Paste your recovery token from Settings &rarr; Your authentication token.</p>
+          <button class="btn-submit" onclick="alert('Token login is currently disabled. Please use Discord.')">Submit</button>
+          <button class="btn-back" id="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        </div>
+
+        <div class="features">
+          <span><i class="fa-solid fa-shield-halved"></i> Secure auth</span>
+          <span><i class="fa-solid fa-bolt"></i> Realtime updates</span>
+          <span><i class="fa-solid fa-chart-line"></i> 35 logs captured</span>
+        </div>
+      </div>
+      
+      <div class="right-panel">
+        <div class="mock-window">
+          <div class="window-header">
+            <div class="mac-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+            <div class="url-bar">fallout.us</div>
+          </div>
+          <div class="dashboard-inner">
+            <div class="glow-orb"></div>
+            <div class="mock-logo">FallOut</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- DASHBOARD -->
+  <!-- ========================================== -->
+  <!-- DASHBOARD PAGE (Discord Style)             -->
+  <!-- ========================================== -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
     <!-- Sidebar -->
@@ -219,11 +332,7 @@
       <div id="view-chat" style="display:none;">
         <div class="chat-container">
           <div class="chat-header"><i class="fa-solid fa-hashtag"></i> general-chat</div>
-          
-          <div class="chat-messages" id="chat-messages">
-            <!-- Messages injected here -->
-          </div>
-
+          <div class="chat-messages" id="chat-messages"></div>
           <div class="chat-input-area">
             <div class="chat-input-box">
               <input type="text" id="chat-input" placeholder="Message the community..." maxlength="500" autocomplete="off" />
@@ -240,26 +349,47 @@
       </div>
 
       <!-- Placeholders -->
-      <div id="view-methods" style="display:none; padding:40px; text-align:center; color:var(--text-muted);">
-        <h2>Methods</h2><p>Coming soon</p>
-      </div>
-      <div id="view-tools" style="display:none; padding:40px; text-align:center; color:var(--text-muted);">
-        <h2>Tools</h2><p>Coming soon</p>
-      </div>
-      <div id="view-settings" style="display:none; padding:40px; text-align:center; color:var(--text-muted);">
-        <h2>Settings</h2><p>Coming soon</p>
-      </div>
+      <div id="view-methods" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Methods</h2><p>Coming soon</p></div>
+      <div id="view-tools" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Tools</h2><p>Coming soon</p></div>
+      <div id="view-settings" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Settings</h2><p>Coming soon</p></div>
 
     </main>
   </div>
 
   <script>
     // ==========================================
-    // 1. CONFIG & AUTHENTICATION
+    // 1. THEME & UI TOGGLING (Landing Page)
+    // ==========================================
+    const themeSelector = document.getElementById('theme-selector');
+    if (themeSelector) {
+      themeSelector.addEventListener('change', (e) => {
+        document.body.setAttribute('data-theme', e.target.value);
+        updateCanvasColors(e.target.value);
+      });
+    }
+
+    const btnShowToken = document.getElementById('btn-show-token');
+    const btnBack = document.getElementById('btn-back');
+    const loginOptions = document.getElementById('login-options');
+    const tokenForm = document.getElementById('token-form');
+
+    if(btnShowToken) {
+      btnShowToken.addEventListener('click', () => {
+        loginOptions.classList.add('hidden');
+        tokenForm.classList.remove('hidden');
+      });
+      btnBack.addEventListener('click', () => {
+        tokenForm.classList.add('hidden');
+        loginOptions.classList.remove('hidden');
+      });
+    }
+
+    // ==========================================
+    // 2. AUTHENTICATION
     // ==========================================
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
-    const OWNER_ID = '1547664191228346439'; // Your ID
+    const OWNER_ID = '1547664191228346439';
 
     function generateRandomString(length) {
       let text = ''; const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -286,17 +416,7 @@
     }
 
     async function checkAuth() {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
-      const error = params.get('error');
-      
-      if (error) {
-        document.getElementById('landing-page').classList.remove('hidden');
-        document.getElementById('auth-error').textContent = "Login failed. Please try again.";
-        window.history.replaceState({}, document.title, "/");
-        return;
-      }
-
+      const code = new URLSearchParams(window.location.search).get('code');
       if (code) {
         window.history.replaceState({}, document.title, "/");
         const verifier = localStorage.getItem('code_verifier');
@@ -307,32 +427,24 @@
             body: new URLSearchParams({ client_id: CLIENT_ID, grant_type: 'authorization_code', code, redirect_uri: REDIRECT_URI, code_verifier: verifier })
           });
           const data = await res.json();
-          
           if (data.access_token) {
             localStorage.setItem('discord_token', data.access_token);
             const userRes = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${data.access_token}` } });
             const userData = await userRes.json();
             
-            // Check if user is banned via localStorage (Simulated)
             if (localStorage.getItem(`banned_${userData.id}`)) {
               alert("You are permanently banned from FALLOUT.");
               return;
             }
-
             localStorage.setItem('discord_user', JSON.stringify(userData));
             window.location.reload();
-          } else {
-            document.getElementById('landing-page').classList.remove('hidden');
-            document.getElementById('auth-error').textContent = "Authentication failed.";
           }
-        } catch (e) {
-          document.getElementById('landing-page').classList.remove('hidden');
-        }
+        } catch (e) {}
       }
     }
 
     // ==========================================
-    // 2. APP STATE & INIT
+    // 3. DASHBOARD STATE & INIT
     // ==========================================
     let currentUser = null;
     let isOwner = false;
@@ -340,30 +452,20 @@
     let chatMessages = [];
     let spamCooldowns = [];
 
-    // Load chat history from localStorage
     if (localStorage.getItem('fallout_chat_history')) {
       chatMessages = JSON.parse(localStorage.getItem('fallout_chat_history'));
     }
 
     async function init() {
-      const token = localStorage.getItem('discord_token');
       const savedUser = localStorage.getItem('discord_user');
-
-      if (token && savedUser) {
+      if (savedUser) {
         currentUser = JSON.parse(savedUser);
         isOwner = currentUser.id === OWNER_ID;
         
-        // Simulated IP Ban Check
-        if (localStorage.getItem(`banned_ip_${currentUser.id}`)) {
-           alert("Your IP has been banned.");
-           logout();
-           return;
-        }
-
         document.getElementById('landing-page').classList.add('hidden');
         document.getElementById('dashboard-page').classList.remove('hidden');
+        document.body.classList.add('dashboard-active');
         
-        // Setup Profile
         document.getElementById('sidebar-name').textContent = currentUser.username;
         let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
         if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
@@ -383,7 +485,7 @@
     init();
 
     // ==========================================
-    // 3. UI & RENDERING
+    // 4. UI FUNCTIONS
     // ==========================================
     function switchView(viewId) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -404,7 +506,6 @@
 
     function renderMembers() {
       const container = document.getElementById('member-list-container');
-      // We simulate other members for the UI since there is no backend
       container.innerHTML = `
         <div class="member-item">
           <img src="${currentUser.avatarUrl}" class="member-avatar" />
@@ -414,12 +515,8 @@
           <img src="https://cdn.discordapp.com/embed/avatars/1.png" class="member-avatar" />
           <div class="member-name">rif8</div>
         </div>
-        <div class="member-item">
-          <img src="https://cdn.discordapp.com/embed/avatars/2.png" class="member-avatar" />
-          <div class="member-name">cheriii</div>
-        </div>
       `;
-      document.getElementById('online-count').textContent = 3;
+      document.getElementById('online-count').textContent = 2;
     }
 
     function renderChat() {
@@ -436,17 +533,11 @@
         }
 
         const timeSince = msg.timestamp - lastTime;
-        // Group if same user and within 60 seconds (60000ms)
         const isGrouped = (lastUser === msg.user.id && timeSince < 60000);
-
-        const date = new Date(msg.timestamp);
-        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
-        
-        if (!isGrouped) {
-          html += `<img src="${msg.user.avatarUrl || msg.user.avatar}" class="message-avatar" />`;
-        }
+        if (!isGrouped) html += `<img src="${msg.user.avatarUrl || msg.user.avatar}" class="message-avatar" />`;
 
         html += `
           <div class="message-content">
@@ -458,13 +549,10 @@
           </div>
         `;
 
-        // Owner Mod Tools
         if (isOwner && msg.user.id !== OWNER_ID) {
           html += `
             <div class="mod-tools">
-              <button class="mod-btn danger" onclick="moderate('ban', '${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="IP Ban"><i class="fa-solid fa-gavel"></i></button>
-              <button class="mod-btn danger" onclick="moderate('kick', '${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="Kick"><i class="fa-solid fa-door-open"></i></button>
-              <button class="mod-btn" onclick="moderate('mute', '${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="Mute"><i class="fa-solid fa-microphone-slash"></i></button>
+              <button class="mod-btn danger" onclick="moderate('ban', '${msg.user.id}', '${escapeHTML(msg.user.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>
               <button class="mod-btn" onclick="deleteMessage(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
             </div>
           `;
@@ -482,26 +570,20 @@
     }
 
     // ==========================================
-    // 4. SEND MESSAGE & ANTI-SPAM
+    // 5. CHAT & ANTI-SPAM
     // ==========================================
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
 
-    // Prevent double firing on Enter
     chatInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        sendMessage();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
     });
 
     function sendMessage() {
       if (isMuted) return alert("You are currently muted.");
-      
       const text = chatInput.value.trim();
       if (!text) return;
 
-      // 1. Strict Rate Limiting (5 msgs per 10 seconds)
       const now = Date.now();
       spamCooldowns = spamCooldowns.filter(t => now - t < 10000);
       
@@ -513,22 +595,14 @@
         return;
       }
       
-      // 2. Prevent double submission
       sendBtn.disabled = true;
       chatInput.disabled = true;
-
       spamCooldowns.push(now);
 
-      chatMessages.push({
-        user: currentUser,
-        text: text,
-        timestamp: now
-      });
-
+      chatMessages.push({ user: currentUser, text: text, timestamp: now });
       chatInput.value = '';
       renderChat();
 
-      // Unlock after small delay
       setTimeout(() => {
         sendBtn.disabled = false;
         chatInput.disabled = false;
@@ -541,9 +615,6 @@
       renderChat();
     }
 
-    // ==========================================
-    // 5. MODERATION
-    // ==========================================
     function deleteMessage(index) {
       if (!isOwner) return;
       chatMessages.splice(index, 1);
@@ -552,27 +623,77 @@
 
     function moderate(action, targetId, targetName) {
       if (!isOwner) return;
-      
-      if (action === 'ban' || action === 'kick') {
-        if (!confirm(`Are you sure you want to ${action.toUpperCase()} ${targetName}?`)) return;
-      }
-
-      if (action === 'ban') {
-        // Save ban to localStorage (Simulated Database)
+      if (action === 'ban' && confirm(`Ban ${targetName}?`)) {
         localStorage.setItem(`banned_${targetId}`, 'true');
-        localStorage.setItem(`banned_ip_${targetId}`, 'true'); 
-        addSystem(`🚫 ${targetName} has been IP Banned.`, 'danger');
-        // Remove their messages
+        addSystem(`🚫 ${targetName} has been banned.`, 'danger');
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
         renderChat();
-      } else if (action === 'kick') {
-        addSystem(`👢 ${targetName} has been kicked.`, 'warn');
-        chatMessages = chatMessages.filter(m => m.user.id !== targetId);
-        renderChat();
-      } else if (action === 'mute') {
-        addSystem(`🔇 ${targetName} has been muted.`, 'warn');
       }
     }
+
+    // ==========================================
+    // 6. CANVAS STAR ANIMATION
+    // ==========================================
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, stars = [], trail = [];
+    const STAR_COUNT = 120, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
+    let starRgb = '255, 255, 255', trailRgb = '99, 102, 241';
+
+    function updateCanvasColors(theme) {
+      if (theme === 'light') { starRgb = '59, 130, 246'; trailRgb = '59, 130, 246'; }
+      else if (theme === 'midnight') { starRgb = '148, 163, 184'; trailRgb = '139, 92, 246'; }
+      else { starRgb = '255, 255, 255'; trailRgb = '99, 102, 241'; }
+    }
+
+    function resize() {
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = width; canvas.height = height;
+      stars = [];
+      for (let i = 0; i < STAR_COUNT; i++) stars.push(new Star());
+    }
+    window.addEventListener('resize', resize);
+
+    class Star {
+      constructor() { this.reset(); this.y = Math.random() * height; }
+      reset() {
+        this.x = Math.random() * width; this.y = height + 10;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedY = Math.random() * 0.5 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.6 + 0.2; this.twinkle = Math.random() * 0.02 + 0.005; this.twinkleDir = 1;
+      }
+      update() {
+        this.y -= this.speedY; this.x += this.speedX;
+        this.opacity += this.twinkle * this.twinkleDir;
+        if (this.opacity > 0.8 || this.opacity < 0.1) this.twinkleDir *= -1;
+        if (this.y < -10 || this.x < -10 || this.x > width + 10) { this.reset(); this.y = height + 10; this.x = Math.random() * width; }
+      }
+      draw() {
+        ctx.fillStyle = `rgba(${starRgb}, ${this.opacity})`;
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      for (let i = 0; i < TRAIL_DENSITY; i++) {
+        trail.push({ x: e.clientX + (Math.random() - 0.5) * 20, y: e.clientY + (Math.random() - 0.5) * 20, age: 0, size: Math.random() * 3 + 1 });
+      }
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      stars.forEach(star => { star.update(); star.draw(); });
+      for (let i = 0; i < trail.length; i++) {
+        let p = trail[i]; p.age += 1;
+        let opacity = Math.max(0, 1 - (p.age / TRAIL_MAX_AGE));
+        ctx.fillStyle = `rgba(${trailRgb}, ${opacity * 0.8})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        if (p.age >= TRAIL_MAX_AGE) { trail.splice(i, 1); i--; }
+      }
+      if (trail.length > 250) trail.splice(0, trail.length - 250);
+      requestAnimationFrame(animate);
+    }
+    resize(); animate();
   </script>
 </body>
 </html>
