@@ -199,7 +199,7 @@
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
     /* ==========================================================================
-       NEW ADVANCED SETTINGS UI
+       SETTINGS UI & MODALS
        ========================================================================== */
     .settings-wrapper { width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px; text-align: left; }
     .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -232,12 +232,45 @@
     .color-dot.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
     .rainbow-dot { background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
 
-    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } }
+    /* Custom Modals */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--panel-inner); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 24px; width: 100%; max-width: 400px;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: translateY(20px); transition: transform 0.2s ease;
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0); }
+    .modal-box h3 { margin-bottom: 20px; font-size: 18px; }
+    .role-btn { display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; color: white; transition: 0.2s; }
+    .role-btn:hover { opacity: 0.8; }
+    .role-btn.admin { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+    .role-btn.vip { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .role-btn.user { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .role-btn.cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); margin-top: 10px; }
   </style>
 </head>
 <body data-theme="obsidian">
 
   <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Role Modal -->
+  <div id="roleModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>Assign Role to <span id="targetUsername" style="color: var(--accent-color);"></span></h3>
+      <button class="role-btn admin" onclick="assignRole('admin')">Admin</button>
+      <button class="role-btn vip" onclick="assignRole('vip')">VIP</button>
+      <button class="role-btn user" onclick="assignRole('user')">User (Member)</button>
+      <button class="role-btn cancel" onclick="closeRoleModal()">Cancel</button>
+    </div>
+  </div>
 
   <!-- LANDING PAGE -->
   <div id="landing-page" class="container hidden">
@@ -371,17 +404,50 @@
                 <button class="btn-action" onclick="generateToken(this)"><i class="fa-solid fa-rotate"></i> Generate New Token</button>
               </div>
 
-              <!-- Chat Appearance (NEW) -->
+              <!-- Chat Appearance -->
               <div class="settings-panel">
                 <div class="panel-header"><i class="fa-solid fa-palette"></i> Chat Appearance</div>
                 
                 <div class="setting-row">
                   <div class="setting-info">
-                    <h4>Text Style</h4>
-                    <p>Make your messages bold.</p>
+                    <h4>Bold Text</h4>
+                    <p>Make your messages thick.</p>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="style-bold" onchange="updateChatStyle()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>Italic Text</h4>
+                    <p>Slant your messages.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="style-italic" onchange="updateChatStyle()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>Underline</h4>
+                    <p>Put a line under your text.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="style-underline" onchange="updateChatStyle()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h4>Monospace Font</h4>
+                    <p>Use a coding font for your text.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="style-mono" onchange="updateChatStyle()">
                     <span class="slider"></span>
                   </label>
                 </div>
@@ -497,6 +563,9 @@
     // Chat customization variables
     let myChatColor = '#fff';
     let myChatBold = false;
+    let myChatItalic = false;
+    let myChatUnderline = false;
+    let myChatMono = false;
 
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
@@ -530,6 +599,9 @@
 
     function updateChatStyle() {
       myChatBold = document.getElementById('style-bold').checked;
+      myChatItalic = document.getElementById('style-italic').checked;
+      myChatUnderline = document.getElementById('style-underline').checked;
+      myChatMono = document.getElementById('style-mono').checked;
       renderChat();
     }
 
@@ -546,7 +618,9 @@
     let registeredMembers = [];
     let chatPollInterval = null;
     let lastMessageCount = 0;
-    let userRoles = {}; // Caches roles for users
+    let userRoles = {}; 
+    let selectedTargetId = null;
+    let selectedTargetName = null;
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
     function toggleTokenForm(show) {
@@ -655,7 +729,6 @@
           document.getElementById('sidebar-name').textContent = currentUser.username;
           document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
 
-          // Set Owner Tag
           const roleTag = document.getElementById('role-tag');
           roleTag.className = 'role-badge role-owner';
           roleTag.textContent = 'OWNER';
@@ -725,6 +798,17 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
+    function parseMarkdown(text) {
+      let html = escapeHTML(text);
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+      html = html.replace(/__(.*?)__/g, '<u>$1</u>');
+      html = html.replace(/~~(.*?)~~/g, '<del>$1</del>');
+      html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+      html = html.replace(/(@everyone|@here)/g, '<span class="mention">$1</span>');
+      return html;
+    }
+
     function getRoleBadge(role) {
       if (role === 'owner') return `<span class="role-badge role-owner">OWNER</span>`;
       if (role === 'admin') return `<span class="role-badge role-admin">Admin</span>`;
@@ -740,8 +824,8 @@
         const role = userRoles[m.id] || 'user';
         const badge = getRoleBadge(role);
         
-        // Only the Owner can click to change roles
-        const clickAction = isOwner ? `onclick="openRoleMenu('${m.id}')" style="cursor:pointer;"` : '';
+        // Only the Owner can click to change roles. Clicking owner does nothing.
+        const clickAction = (isOwner && m.id !== OWNER_ID) ? `onclick="openRoleModal('${m.id}', '${escapeHTML(m.username)}')" style="cursor:pointer;"` : '';
 
         container.innerHTML += `
           <div class="member-item" ${clickAction}>
@@ -753,28 +837,32 @@
       document.getElementById('online-count').textContent = registeredMembers.length;
     }
 
-    async function openRoleMenu(targetId) {
+    // Custom Role Modal Logic
+    function openRoleModal(targetId, targetName) {
       if (!isOwner) return;
-      if (targetId === OWNER_ID) return alert("You cannot change the Owner's role.");
+      selectedTargetId = targetId;
+      selectedTargetName = targetName;
+      document.getElementById('targetUsername').textContent = targetName;
+      document.getElementById('roleModal').classList.add('active');
+    }
 
-      const newRole = prompt("Assign role (admin, vip, user):");
-      if (!newRole || !['admin', 'vip', 'user'].includes(newRole.toLowerCase())) return;
+    function closeRoleModal() {
+      document.getElementById('roleModal').classList.remove('active');
+    }
 
+    async function assignRole(role) {
+      if (!isOwner || !selectedTargetId) return;
+      
       try {
         await fetch('/api/role', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ targetId, role: newRole.toLowerCase() })
+          body: JSON.stringify({ targetId: selectedTargetId, role })
         });
-        userRoles[targetId] = newRole.toLowerCase();
+        userRoles[selectedTargetId] = role;
         renderMembers();
-      } catch(e) { alert("Failed to update role."); }
-    }
-
-    function formatText(text) {
-      let safeText = escapeHTML(text);
-      safeText = safeText.replace(/(@everyone|@here)/g, '<span class="mention">$1</span>');
-      return safeText;
+        closeRoleModal();
+      } catch(e) { console.error("Failed to update role"); }
     }
 
     function renderChat() {
@@ -798,8 +886,17 @@
           if (myChatColor === 'rainbow') {
             authorStyle = 'animation: rainbow 3s infinite; font-weight: 800;';
           } else {
-            authorStyle = `color: ${myChatColor}; ${myChatBold ? 'font-weight:800;' : ''}`;
+            authorStyle = `color: ${myChatColor}; font-weight: 800;`;
           }
+        }
+
+        // Apply text styles to own messages
+        let textStyle = '';
+        if (msg.userId === currentUser.id) {
+          if (myChatBold) textStyle += 'font-weight: 800; ';
+          if (myChatItalic) textStyle += 'font-style: italic; ';
+          if (myChatUnderline) textStyle += 'text-decoration: underline; ';
+          if (myChatMono) textStyle += 'font-family: "JetBrains Mono", monospace; ';
         }
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
@@ -811,7 +908,7 @@
               <span class="message-author" style="${authorStyle}">${escapeHTML(msg.username)} ${badge}</span>
               <span class="message-time">${timeStr}</span>
             </div>
-            <div class="message-text">${formatText(msg.text)}</div>
+            <div class="message-text" style="${textStyle}">${parseMarkdown(msg.text)}</div>
           </div>
         `;
 
@@ -875,7 +972,7 @@
           container.scrollTop = container.scrollHeight;
         }
       } catch (e) { 
-        alert("Network Error: The server is down or the API folder is missing."); 
+        alert("Network Error: The server is down."); 
       }
 
       sendBtn.disabled = false;
@@ -885,7 +982,6 @@
     }
 
     async function deleteMessage(msgId) {
-      if (!confirm("Delete this message?")) return;
       try {
         await fetch('/api/chat/delete', {
           method: 'POST',
@@ -893,12 +989,11 @@
           body: JSON.stringify({ messageId: msgId })
         });
         await fetchChatMessages();
-      } catch(e) { alert("Failed to delete message."); }
+      } catch(e) { console.error("Failed to delete message."); }
     }
 
     async function apiBan(targetId, targetName) {
       if (!isOwner) return;
-      if (!confirm(`Permanently ban ${targetName}?`)) return;
       chatMessages.push({ type: 'system', text: `🚫 ${targetName} has been banned.`, warn: 'danger' });
       renderChat();
       try {
