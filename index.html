@@ -162,7 +162,6 @@
     .message-time { font-size: 11px; color: var(--text-muted); }
     .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; word-wrap: break-word; }
     
-    /* Ping / Mention Styles */
     .mention { background: rgba(99, 102, 241, 0.2); color: var(--accent-color); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
 
     .message.grouped { margin-top: 0; padding-left: 64px; }
@@ -329,7 +328,7 @@
             </div>
           </div>
         </div>
-        <a onclick="logout()" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+        <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
 
@@ -347,9 +346,6 @@
         <p>We are building the best tools for you. Coming soon.</p>
       </div>
 
-      <!-- ========================================== -->
-      <!-- NEW ADVANCED SETTINGS VIEW                 -->
-      <!-- ========================================== -->
       <div id="view-settings" class="view-container">
         <div class="settings-wrapper">
           <h2 style="margin-bottom: 24px; font-size: 28px; font-weight: 800;">Settings</h2>
@@ -513,7 +509,6 @@
     }
 
     function togglePing(type, checked) {
-      // Logic for pings
       if (type === 'all' && checked) {
         document.getElementById('ping-everyone').checked = true;
         document.getElementById('ping-here').checked = true;
@@ -537,7 +532,12 @@
     let lastMessageCount = 0;
 
     function loginWithDiscord() { window.location.href = '/api/login'; }
-    function logout() { window.location.href = '/api/logout'; }
+    
+    // LOGOUT FIX: Direct browser navigation to the backend API route
+    function logout() {
+      window.location.href = '/api/logout';
+    }
+
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -711,7 +711,6 @@
 
     function formatText(text) {
       let safeText = escapeHTML(text);
-      // Highlight mentions
       safeText = safeText.replace(/(@everyone|@here)/g, '<span class="mention">$1</span>');
       return safeText;
     }
