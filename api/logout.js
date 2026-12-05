@@ -5,18 +5,16 @@ export default async function handler(req, res) {
   const match = cookies.match(/session=([^;]+)/);
   
   if (match) {
-    const sessionId = match[1];
     try {
-      // Delete from the database
-      await kv.del(`session:${sessionId}`);
-    } catch(e) {
-      console.error("KV Delete Error:", e);
-    }
+      await kv.del(`session:${match[1]}`);
+    } catch(e) {}
   }
 
-  // Forcefully expire the cookie
-  res.setHeader('Set-Cookie', 'session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict');
+  // Aggressively destroy the cookie
+  res.setHeader('Set-Cookie', [
+    'session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict',
+    'session=; Path=/api; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict'
+  ]);
   
-  // Redirect back to the landing page
   res.redirect('/');
 }
