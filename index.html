@@ -21,8 +21,8 @@
       --text-muted: #94a3b8;
       --text-dark: #475569;
       --border-color: rgba(255, 255, 255, 0.08);
-      --panel-bg: rgba(15, 15, 18, 0.4); /* Made transparent for stars */
-      --panel-inner: rgba(20, 20, 25, 0.6);
+      --panel-bg: rgba(15, 15, 18, 0.6);
+      --panel-inner: #0a0a0c;
       --panel-header: rgba(255, 255, 255, 0.03);
       --accent-color: #6366f1;
       --accent-hover: #4f46e5;
@@ -43,8 +43,8 @@
       --text-muted: #64748b;
       --text-dark: #94a3b8;
       --border-color: rgba(0, 0, 0, 0.08);
-      --panel-bg: rgba(255, 255, 255, 0.6);
-      --panel-inner: rgba(255, 255, 255, 0.8);
+      --panel-bg: rgba(255, 255, 255, 0.7);
+      --panel-inner: #ffffff;
       --panel-header: rgba(0, 0, 0, 0.02);
       --accent-color: #3b82f6;
       --accent-hover: #2563eb;
@@ -89,6 +89,7 @@
     }
     body.dashboard-active { overflow: hidden; height: 100vh; background: transparent; }
     
+    /* Canvas strictly in background */
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
 
@@ -137,7 +138,8 @@
     .token-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dark); font-size: 14px; }
     .token-input-wrapper input { width: 100%; background: var(--panel-inner); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px 16px 16px 44px; border-radius: 12px; font-size: 15px; font-family: 'JetBrains Mono', monospace; outline: none; }
     .token-help { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
-    .btn-submit { width: 100%; background: var(--accent-color); border: none; color: #fff; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .btn-submit { width: 100%; background: var(--accent-color); border: none; color: #fff; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: all 0.3s ease; }
+    .btn-submit:hover { background: var(--accent-hover); }
     .btn-back { width: 100%; background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
     .btn-back:hover { color: var(--text-main); background: var(--btn-bg); }
 
@@ -171,7 +173,6 @@
     
     .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-color); }
     
-    /* Dashboard Theme Selector */
     .theme-wrapper-dash { position: relative; margin-bottom: 8px; }
     .theme-select-dash { width: 100%; appearance: none; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
     .theme-select-dash:hover { background: var(--btn-bg); }
@@ -183,7 +184,7 @@
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
     .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
 
-    /* Main Chat Area */
+    /* Main Area */
     .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; }
     #view-chat { display: flex; height: 100%; }
     .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.1); }
@@ -191,7 +192,6 @@
     .chat-header i { color: var(--text-muted); }
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     
-    /* Message Grouping */
     .message { display: flex; gap: 16px; padding: 4px 8px; border-radius: 4px; margin-top: 4px; position: relative; }
     .message:hover { background: rgba(255,255,255,0.02); }
     .message-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
@@ -231,6 +231,13 @@
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
+    /* Settings View */
+    #view-settings { padding: 40px; color: var(--text-main); max-width: 600px; margin: 0 auto; }
+    .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
+    .settings-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-green); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; }
+
     @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } }
   </style>
 </head>
@@ -241,7 +248,7 @@
   <!-- ========================================== -->
   <!-- LANDING PAGE                               -->
   <!-- ========================================== -->
-  <div id="landing-page" class="container">
+  <div id="landing-page" class="container hidden">
     <nav>
       <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
       <div class="nav-right">
@@ -273,10 +280,10 @@
         <div id="token-form" class="hidden animate-in">
           <div class="token-input-wrapper">
             <i class="fa-solid fa-key"></i>
-            <input type="text" placeholder="Enter your access token..." />
+            <input type="text" id="login-token-input" placeholder="Enter your 24-char token..." />
           </div>
-          <p class="token-help">Paste your recovery token from Settings &rarr; Your authentication token.</p>
-          <button class="btn-submit" onclick="alert('Token login is currently disabled. Please use Discord.')">Submit</button>
+          <p class="token-help">Paste the recovery token generated in your Settings.</p>
+          <button class="btn-submit" onclick="handleTokenLogin()">Submit</button>
           <button class="btn-back" id="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</button>
         </div>
 
@@ -316,7 +323,7 @@
         <a onclick="switchView('methods')" class="nav-item"><i class="fa-solid fa-code"></i> Methods</a>
         <a onclick="switchView('chat')" class="nav-item active" id="nav-chat"><i class="fa-solid fa-comments"></i> Chat</a>
         <a onclick="switchView('tools')" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
-        <a onclick="switchView('settings')" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a onclick="switchView('settings')" class="nav-item" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
       </div>
 
       <div class="sidebar-footer">
@@ -365,17 +372,29 @@
         </div>
       </div>
 
+      <!-- Settings View -->
+      <div id="view-settings" style="display:none;">
+        <h2 style="margin-bottom: 24px; font-size: 24px;">Settings</h2>
+        
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
+          <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. Keep it secret, keep it safe.</p>
+          
+          <div class="token-display" id="generated-token">No token generated yet.</div>
+          <button class="btn-discord" style="margin-bottom: 0;" onclick="generateToken()">Generate New Token</button>
+        </div>
+      </div>
+
       <!-- Placeholders -->
       <div id="view-methods" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Methods</h2><p>Coming soon</p></div>
       <div id="view-tools" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Tools</h2><p>Coming soon</p></div>
-      <div id="view-settings" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Settings</h2><p>Coming soon</p></div>
 
     </main>
   </div>
 
   <script>
     // ==========================================
-    // 1. THEME LOGIC (Works on both pages)
+    // 1. THEME LOGIC
     // ==========================================
     const themeSelector = document.getElementById('theme-selector');
     const themeSelectorDash = document.getElementById('theme-selector-dash');
@@ -391,12 +410,11 @@
     if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
     if (themeSelectorDash) themeSelectorDash.addEventListener('change', (e) => applyTheme(e.target.value));
 
-    // Load saved theme
     const savedTheme = localStorage.getItem('fallout_theme');
     if (savedTheme) applyTheme(savedTheme);
 
     // ==========================================
-    // 2. AUTHENTICATION & USER DATABASE
+    // 2. AUTHENTICATION
     // ==========================================
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
@@ -426,7 +444,7 @@
       window.location.reload();
     }
 
-    // Simulated Member Database
+    // Token Database Simulation
     function addUserToDatabase(user) {
       let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
       if (!members.find(m => m.id === user.id)) {
@@ -470,7 +488,48 @@
     }
 
     // ==========================================
-    // 3. DASHBOARD STATE & INIT
+    // 3. TOKEN SYSTEM
+    // ==========================================
+    function generateToken() {
+      // 24-character secure token
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
+      
+      // Save token -> UserID mapping
+      let tokens = JSON.parse(localStorage.getItem('fallout_recovery_tokens') || '{}');
+      tokens[token] = currentUser.id;
+      localStorage.setItem('fallout_recovery_tokens', JSON.stringify(tokens));
+      
+      document.getElementById('generated-token').textContent = token;
+      alert("Token generated! Save it somewhere safe. It will not be shown again.");
+    }
+
+    function handleTokenLogin() {
+      const token = document.getElementById('login-token-input').value.trim();
+      if(!token) return;
+
+      const tokens = JSON.parse(localStorage.getItem('fallout_recovery_tokens') || '{}');
+      const userId = tokens[token];
+
+      if(userId) {
+        const members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
+        const user = members.find(m => m.id === userId);
+        if(user) {
+          if (localStorage.getItem(`banned_${user.id}`)) {
+            alert("This account is banned.");
+            return;
+          }
+          localStorage.setItem('discord_user', JSON.stringify(user));
+          window.location.reload();
+        } else {
+          alert("User data not found.");
+        }
+      } else {
+        alert("Invalid Token.");
+      }
+    }
+
+    // ==========================================
+    // 4. DASHBOARD STATE & INIT
     // ==========================================
     let currentUser = null;
     let isOwner = false;
@@ -508,7 +567,7 @@
     init();
 
     // ==========================================
-    // 4. UI FUNCTIONS
+    // 5. UI FUNCTIONS
     // ==========================================
     function switchView(viewId) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -528,13 +587,12 @@
     }
 
     // ==========================================
-    // 5. RENDER MEMBERS (From Database)
+    // 6. RENDER
     // ==========================================
     function renderMembers() {
       const container = document.getElementById('member-list-container');
       let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
       
-      // Fallback if current user isn't in the list yet
       if (!members.find(m => m.id === currentUser.id)) {
         members.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
       }
@@ -602,7 +660,7 @@
     }
 
     // ==========================================
-    // 6. CHAT & ANTI-SPAM
+    // 7. CHAT & ANTI-SPAM
     // ==========================================
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
@@ -661,7 +719,6 @@
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
         renderChat();
         
-        // Remove from members list
         let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
         members = members.filter(m => m.id !== targetId);
         localStorage.setItem('fallout_members', JSON.stringify(members));
@@ -669,8 +726,18 @@
       }
     }
 
+    // UI Toggle for Login
+    document.getElementById('btn-show-token').addEventListener('click', () => {
+      document.getElementById('login-options').classList.add('hidden');
+      document.getElementById('token-form').classList.remove('hidden');
+    });
+    document.getElementById('btn-back').addEventListener('click', () => {
+      document.getElementById('token-form').classList.add('hidden');
+      document.getElementById('login-options').classList.remove('hidden');
+    });
+
     // ==========================================
-    // 7. CANVAS STAR ANIMATION & MOUSE TRAIL
+    // 8. CANVAS STAR ANIMATION & MOUSE TRAIL
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
