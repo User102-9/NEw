@@ -11,9 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    /* ==========================================================================
-       THEMES
-       ========================================================================== */
+    /* THEMES */
     :root, [data-theme="obsidian"] {
       --bg-color: #050505;
       --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050505 70%);
@@ -35,7 +33,6 @@
       --danger: #ef4444;
       --warning: #f59e0b;
     }
-
     [data-theme="light"] {
       --bg-color: #f8fafc;
       --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
@@ -55,7 +52,6 @@
       --star-rgb: 59, 130, 246;
       --trail-rgb: 59, 130, 246;
     }
-
     [data-theme="midnight"] {
       --bg-color: #0f172a;
       --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f172a 70%);
@@ -89,7 +85,6 @@
     }
     body.dashboard-active { overflow: hidden; height: 100vh; background: transparent; }
     
-    /* Canvas strictly in background */
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
 
@@ -100,9 +95,7 @@
     @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
 
-    /* ==========================================================================
-       LANDING PAGE
-       ========================================================================== */
+    /* LANDING PAGE */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
     .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
     .left-panel { max-width: 480px; }
@@ -156,12 +149,8 @@
     .glow-orb { position: absolute; width: 250px; height: 250px; background: var(--accent-glow); filter: blur(60px); border-radius: 50%; z-index: 0; animation: floatOrb 8s ease-in-out infinite; pointer-events: none; }
     .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
 
-    /* ==========================================================================
-       DASHBOARD UI
-       ========================================================================== */
+    /* DASHBOARD */
     .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; background: transparent; }
-
-    /* Sidebar */
     .sidebar { width: 240px; background: var(--panel-bg); border-right: 1px solid var(--border-color); backdrop-filter: blur(20px); display: flex; flex-direction: column; }
     .sidebar-logo { padding: 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; }
     .sidebar-logo i { color: var(--accent-color); }
@@ -172,7 +161,6 @@
     .nav-item.active { background: rgba(255,255,255,0.1); color: var(--text-main); }
     
     .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-color); }
-    
     .theme-wrapper-dash { position: relative; margin-bottom: 8px; }
     .theme-select-dash { width: 100%; appearance: none; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
     .theme-select-dash:hover { background: var(--btn-bg); }
@@ -232,7 +220,7 @@
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
     /* Settings View */
-    #view-settings { padding: 40px; color: var(--text-main); max-width: 600px; margin: 0 auto; }
+    #view-settings { padding: 40px; color: var(--text-main); max-width: 600px; margin: 0 auto; width: 100%; }
     .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
     .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
     .settings-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
@@ -246,9 +234,9 @@
   <canvas id="bg-canvas"></canvas>
 
   <!-- ========================================== -->
-  <!-- LANDING PAGE                               -->
+  <!-- LANDING PAGE (Visible by default)          -->
   <!-- ========================================== -->
-  <div id="landing-page" class="container hidden">
+  <div id="landing-page" class="container">
     <nav>
       <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
       <div class="nav-right">
@@ -269,14 +257,12 @@
         <h1>Access FallOut<br>Dashboard.</h1>
         <p class="subtitle">The #1 beaming site</p>
         
-        <!-- Discord Login -->
         <div id="login-options" class="animate-in">
           <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
           <div class="divider">OR</div>
           <button class="btn-token" id="btn-show-token"><i class="fa-solid fa-key"></i> Login with Token</button>
         </div>
 
-        <!-- Token Form View -->
         <div id="token-form" class="hidden animate-in">
           <div class="token-input-wrapper">
             <i class="fa-solid fa-key"></i>
@@ -310,11 +296,10 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- DASHBOARD PAGE                             -->
+  <!-- DASHBOARD PAGE (Hidden by default)         -->
   <!-- ========================================== -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-logo"><i class="fa-solid fa-angles-right"></i> FALLOUT</div>
       
@@ -327,7 +312,6 @@
       </div>
 
       <div class="sidebar-footer">
-        <!-- Dashboard Theme Selector -->
         <div class="theme-wrapper-dash">
           <select id="theme-selector-dash" class="theme-select-dash">
             <option value="obsidian">Obsidian Theme</option>
@@ -349,10 +333,8 @@
       </div>
     </aside>
 
-    <!-- Main Area -->
     <main class="dashboard-main">
       
-      <!-- Chat View -->
       <div id="view-chat" style="display:none;">
         <div class="chat-container">
           <div class="chat-header"><i class="fa-solid fa-hashtag"></i> general-chat</div>
@@ -365,27 +347,22 @@
           </div>
         </div>
 
-        <!-- Member List -->
         <div class="member-list">
           <div class="member-group-title">Online — <span id="online-count">1</span></div>
           <div id="member-list-container"></div>
         </div>
       </div>
 
-      <!-- Settings View -->
       <div id="view-settings" style="display:none;">
         <h2 style="margin-bottom: 24px; font-size: 24px;">Settings</h2>
-        
         <div class="settings-card">
           <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
-          <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. Keep it secret, keep it safe.</p>
-          
+          <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. Keep it secret. <strong>Because we do not use LocalStorage, this token is only valid for this browser session.</strong></p>
           <div class="token-display" id="generated-token">No token generated yet.</div>
           <button class="btn-discord" style="margin-bottom: 0;" onclick="generateToken()">Generate New Token</button>
         </div>
       </div>
 
-      <!-- Placeholders -->
       <div id="view-methods" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Methods</h2><p>Coming soon</p></div>
       <div id="view-tools" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Tools</h2><p>Coming soon</p></div>
 
@@ -394,7 +371,7 @@
 
   <script>
     // ==========================================
-    // 1. THEME LOGIC
+    // 1. THEME LOGIC (Memory only)
     // ==========================================
     const themeSelector = document.getElementById('theme-selector');
     const themeSelectorDash = document.getElementById('theme-selector-dash');
@@ -404,21 +381,25 @@
       updateCanvasColors(theme);
       if (themeSelector) themeSelector.value = theme;
       if (themeSelectorDash) themeSelectorDash.value = theme;
-      localStorage.setItem('fallout_theme', theme);
     }
 
     if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
     if (themeSelectorDash) themeSelectorDash.addEventListener('change', (e) => applyTheme(e.target.value));
 
-    const savedTheme = localStorage.getItem('fallout_theme');
-    if (savedTheme) applyTheme(savedTheme);
-
     // ==========================================
-    // 2. AUTHENTICATION
+    // 2. AUTHENTICATION & IN-MEMORY STATE
     // ==========================================
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
     const OWNER_ID = '1547664191228346439';
+
+    let currentUser = null;
+    let isOwner = false;
+    let isMuted = false;
+    let chatMessages = [];
+    let spamCooldowns = [];
+    let registeredMembers = [];
+    let sessionTokens = {}; // In-memory token map
 
     function generateRandomString(length) {
       let text = ''; const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -432,32 +413,27 @@
     }
 
     async function loginWithDiscord() {
-      const verifier = generateRandomString(64);
-      localStorage.setItem('code_verifier', verifier);
-      const challenge = await generateCodeChallenge(verifier);
-      window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256`;
+      try {
+        const verifier = generateRandomString(64);
+        sessionStorage.setItem('code_verifier', verifier); // Using sessionStorage ONLY for the redirect
+        const challenge = await generateCodeChallenge(verifier);
+        window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256`;
+      } catch (e) {
+        alert("Login failed. Make sure you are on a secure (HTTPS) connection.");
+      }
     }
 
     function logout() {
-      localStorage.removeItem('discord_user');
-      localStorage.removeItem('discord_token');
+      sessionStorage.removeItem('discord_user');
+      currentUser = null;
       window.location.reload();
-    }
-
-    // Token Database Simulation
-    function addUserToDatabase(user) {
-      let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
-      if (!members.find(m => m.id === user.id)) {
-        members.push({ id: user.id, username: user.username, avatarUrl: user.avatarUrl, isOwner: user.id === OWNER_ID });
-        localStorage.setItem('fallout_members', JSON.stringify(members));
-      }
     }
 
     async function checkAuth() {
       const code = new URLSearchParams(window.location.search).get('code');
       if (code) {
         window.history.replaceState({}, document.title, "/");
-        const verifier = localStorage.getItem('code_verifier');
+        const verifier = sessionStorage.getItem('code_verifier');
         try {
           const res = await fetch('https://discord.com/api/oauth2/token', {
             method: 'POST',
@@ -466,109 +442,87 @@
           });
           const data = await res.json();
           if (data.access_token) {
-            localStorage.setItem('discord_token', data.access_token);
             const userRes = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${data.access_token}` } });
             const userData = await userRes.json();
             
-            if (localStorage.getItem(`banned_${userData.id}`)) {
-              alert("You are permanently banned from FALLOUT.");
-              return;
-            }
-
             let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(userData.id) % 5}.png`;
             if (userData.avatar) avatar = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
             userData.avatarUrl = avatar;
 
-            addUserToDatabase(userData);
-            localStorage.setItem('discord_user', JSON.stringify(userData));
+            // Save to session only
+            sessionStorage.setItem('discord_user', JSON.stringify(userData));
             window.location.reload();
           }
-        } catch (e) {}
+        } catch (e) {
+          console.error(e);
+        }
       }
     }
 
     // ==========================================
-    // 3. TOKEN SYSTEM
+    // 3. TOKEN SYSTEM (In-memory)
     // ==========================================
     function generateToken() {
-      // 24-character secure token
       const token = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
       
-      // Save token -> UserID mapping
-      let tokens = JSON.parse(localStorage.getItem('fallout_recovery_tokens') || '{}');
-      tokens[token] = currentUser.id;
-      localStorage.setItem('fallout_recovery_tokens', JSON.stringify(tokens));
-      
+      // Save token in memory ONLY
+      sessionTokens[token] = currentUser;
       document.getElementById('generated-token').textContent = token;
-      alert("Token generated! Save it somewhere safe. It will not be shown again.");
+      alert("Token generated! Save it somewhere safe. (Note: This resets if you close the browser).");
     }
 
     function handleTokenLogin() {
       const token = document.getElementById('login-token-input').value.trim();
       if(!token) return;
 
-      const tokens = JSON.parse(localStorage.getItem('fallout_recovery_tokens') || '{}');
-      const userId = tokens[token];
-
-      if(userId) {
-        const members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
-        const user = members.find(m => m.id === userId);
-        if(user) {
-          if (localStorage.getItem(`banned_${user.id}`)) {
-            alert("This account is banned.");
-            return;
-          }
-          localStorage.setItem('discord_user', JSON.stringify(user));
-          window.location.reload();
-        } else {
-          alert("User data not found.");
-        }
+      if(sessionTokens[token]) {
+        sessionStorage.setItem('discord_user', JSON.stringify(sessionTokens[token]));
+        window.location.reload();
       } else {
-        alert("Invalid Token.");
+        alert("Invalid Token. (Tokens only last for the current browser session).");
       }
     }
 
     // ==========================================
-    // 4. DASHBOARD STATE & INIT
+    // 4. INIT & RENDER
     // ==========================================
-    let currentUser = null;
-    let isOwner = false;
-    let isMuted = false;
-    let chatMessages = [];
-    let spamCooldowns = [];
-
-    if (localStorage.getItem('fallout_chat_history')) {
-      chatMessages = JSON.parse(localStorage.getItem('fallout_chat_history'));
-    }
-
     async function init() {
-      const savedUser = localStorage.getItem('discord_user');
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-        isOwner = currentUser.id === OWNER_ID;
+      try {
+        const savedUser = sessionStorage.getItem('discord_user');
         
-        document.getElementById('landing-page').classList.add('hidden');
-        document.getElementById('dashboard-page').classList.remove('hidden');
-        document.body.classList.add('dashboard-active');
-        
-        document.getElementById('sidebar-name').textContent = currentUser.username;
-        document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
+        if (savedUser) {
+          currentUser = JSON.parse(savedUser);
+          isOwner = currentUser.id === OWNER_ID;
+          
+          document.getElementById('landing-page').classList.add('hidden');
+          document.getElementById('dashboard-page').classList.remove('hidden');
+          document.body.classList.add('dashboard-active');
+          
+          document.getElementById('sidebar-name').textContent = currentUser.username;
+          document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
 
-        if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
+          if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
 
-        renderMembers();
-        renderChat();
-        switchView('chat');
-      } else {
+          // Add self to members list if not there
+          if(!registeredMembers.find(m => m.id === currentUser.id)) {
+            registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
+          }
+
+          renderMembers();
+          renderChat();
+          switchView('chat');
+        } else {
+          // Show landing page
+          document.getElementById('landing-page').classList.remove('hidden');
+          document.getElementById('dashboard-page').classList.add('hidden');
+          checkAuth();
+        }
+      } catch (err) {
+        console.error("Init error:", err);
         document.getElementById('landing-page').classList.remove('hidden');
-        checkAuth();
       }
     }
-    init();
 
-    // ==========================================
-    // 5. UI FUNCTIONS
-    // ==========================================
     function switchView(viewId) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       if (document.getElementById(`nav-${viewId}`)) document.getElementById(`nav-${viewId}`).classList.add('active');
@@ -586,19 +540,11 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
-    // ==========================================
-    // 6. RENDER
-    // ==========================================
     function renderMembers() {
       const container = document.getElementById('member-list-container');
-      let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
-      
-      if (!members.find(m => m.id === currentUser.id)) {
-        members.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
-      }
-
       container.innerHTML = '';
-      members.forEach(m => {
+      
+      registeredMembers.forEach(m => {
         container.innerHTML += `
           <div class="member-item">
             <img src="${m.avatarUrl}" class="member-avatar" />
@@ -606,7 +552,7 @@
           </div>
         `;
       });
-      document.getElementById('online-count').textContent = members.length;
+      document.getElementById('online-count').textContent = registeredMembers.length;
     }
 
     function renderChat() {
@@ -627,7 +573,7 @@
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
-        if (!isGrouped) html += `<img src="${msg.user.avatarUrl || msg.user.avatar}" class="message-avatar" />`;
+        if (!isGrouped) html += `<img src="${msg.user.avatarUrl}" class="message-avatar" />`;
 
         html += `
           <div class="message-content">
@@ -656,11 +602,10 @@
       });
 
       container.scrollTop = container.scrollHeight;
-      localStorage.setItem('fallout_chat_history', JSON.stringify(chatMessages));
     }
 
     // ==========================================
-    // 7. CHAT & ANTI-SPAM
+    // 5. CHAT FUNCTIONS
     // ==========================================
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
@@ -714,14 +659,11 @@
     function moderate(action, targetId, targetName) {
       if (!isOwner) return;
       if (action === 'ban' && confirm(`Ban ${targetName}?`)) {
-        localStorage.setItem(`banned_${targetId}`, 'true');
         addSystem(`🚫 ${targetName} has been banned.`, 'danger');
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
         renderChat();
         
-        let members = JSON.parse(localStorage.getItem('fallout_members') || '[]');
-        members = members.filter(m => m.id !== targetId);
-        localStorage.setItem('fallout_members', JSON.stringify(members));
+        registeredMembers = registeredMembers.filter(m => m.id !== targetId);
         renderMembers();
       }
     }
@@ -736,8 +678,11 @@
       document.getElementById('login-options').classList.remove('hidden');
     });
 
+    // START APP
+    init();
+
     // ==========================================
-    // 8. CANVAS STAR ANIMATION & MOUSE TRAIL
+    // 6. CANVAS ANIMATION
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
