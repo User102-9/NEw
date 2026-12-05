@@ -384,8 +384,14 @@
       window.location.href = '/api/login';
     }
 
+    // Updated Logout function to call the backend
     async function logout() {
-      window.location.href = '/'; 
+      try {
+        await fetch('/api/logout');
+        window.location.reload(); 
+      } catch (e) {
+        window.location.reload();
+      }
     }
 
     function toggleTokenForm(show) {
