@@ -384,14 +384,9 @@
       window.location.href = '/api/login';
     }
 
-    // Updated Logout function to call the backend
-    async function logout() {
-      try {
-        await fetch('/api/logout');
-        window.location.reload(); 
-      } catch (e) {
-        window.location.reload();
-      }
+    // This now forces the browser to navigate to the backend, guaranteeing cookie clear
+    function logout() {
+      window.location.href = '/api/logout';
     }
 
     function toggleTokenForm(show) {
