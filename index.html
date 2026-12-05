@@ -11,68 +11,96 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    /* THEMES */
+    /* ==========================================================================
+       PREMIUM THEMES
+       ========================================================================== */
+    
+    /* 1. OBSIDIAN (Default) */
     :root, [data-theme="obsidian"] {
-      --bg-color: #050505;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050505 70%);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dark: #475569;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --panel-bg: rgba(15, 15, 18, 0.6);
-      --panel-inner: #0a0a0c;
-      --panel-header: rgba(255, 255, 255, 0.03);
+      --bg-color: #0b0b0f;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0b0b0f 70%);
+      --sidebar-bg: #13131a;
+      --panel-bg: rgba(19, 19, 26, 0.7);
+      --panel-inner: #1a1a24;
+      --text-main: #ffffff;
+      --text-muted: #8b8b93;
+      --text-dark: #4a4a55;
+      --border-color: #23232f;
       --accent-color: #6366f1;
       --accent-hover: #4f46e5;
       --accent-glow: rgba(99, 102, 241, 0.3);
-      --accent-green: #10b981;
       --btn-bg: rgba(255, 255, 255, 0.05);
       --btn-hover: rgba(255, 255, 255, 0.1);
       --star-rgb: 255, 255, 255;
       --trail-rgb: 99, 102, 241;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --success: #10b981;
     }
-    [data-theme="light"] {
-      --bg-color: #f8fafc;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-dark: #94a3b8;
-      --border-color: rgba(0, 0, 0, 0.08);
-      --panel-bg: rgba(255, 255, 255, 0.7);
-      --panel-inner: #ffffff;
-      --panel-header: rgba(0, 0, 0, 0.02);
-      --accent-color: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.2);
-      --accent-green: #10b981;
-      --btn-bg: rgba(0, 0, 0, 0.04);
-      --btn-hover: rgba(0, 0, 0, 0.08);
-      --star-rgb: 59, 130, 246;
-      --trail-rgb: 59, 130, 246;
-    }
+
+    /* 2. MIDNIGHT (Deep Blue) */
     [data-theme="midnight"] {
       --bg-color: #0f172a;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f172a 70%);
-      --text-main: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #0f172a 70%);
+      --sidebar-bg: #1e293b;
+      --panel-bg: rgba(30, 41, 59, 0.7);
+      --panel-inner: #0f172a;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dark: #475569;
-      --border-color: rgba(255, 255, 255, 0.1);
-      --panel-bg: rgba(30, 41, 59, 0.4);
-      --panel-inner: rgba(15, 23, 42, 0.6);
-      --panel-header: rgba(255, 255, 255, 0.03);
-      --accent-color: #8b5cf6;
-      --accent-hover: #7c3aed;
-      --accent-glow: rgba(139, 92, 246, 0.3);
-      --accent-green: #34d399;
+      --border-color: #334155;
+      --accent-color: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.3);
       --btn-bg: rgba(255, 255, 255, 0.05);
       --btn-hover: rgba(255, 255, 255, 0.1);
       --star-rgb: 148, 163, 184;
-      --trail-rgb: 139, 92, 246;
+      --trail-rgb: 59, 130, 246;
     }
 
-    /* BASE */
+    /* 3. CYBERPUNK (Neon) */
+    [data-theme="cyberpunk"] {
+      --bg-color: #090014;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #31003b 0%, #090014 70%);
+      --sidebar-bg: #140020;
+      --panel-bg: rgba(20, 0, 32, 0.8);
+      --panel-inner: #090014;
+      --text-main: #fdf4ff;
+      --text-muted: #d8b4fe;
+      --text-dark: #7e22ce;
+      --border-color: #4c1d95;
+      --accent-color: #ec4899;
+      --accent-hover: #db2777;
+      --accent-glow: rgba(236, 72, 153, 0.4);
+      --btn-bg: rgba(236, 72, 153, 0.1);
+      --btn-hover: rgba(236, 72, 153, 0.2);
+      --star-rgb: 236, 72, 153;
+      --trail-rgb: 6, 182, 212;
+    }
+
+    /* 4. DAYLIGHT (Light Mode) */
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 70%);
+      --sidebar-bg: #ffffff;
+      --panel-bg: rgba(255, 255, 255, 0.8);
+      --panel-inner: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dark: #94a3b8;
+      --border-color: #e2e8f0;
+      --accent-color: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-glow: rgba(79, 70, 229, 0.2);
+      --btn-bg: rgba(0, 0, 0, 0.04);
+      --btn-hover: rgba(0, 0, 0, 0.08);
+      --star-rgb: 79, 70, 229;
+      --trail-rgb: 79, 70, 229;
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', sans-serif;
@@ -83,7 +111,7 @@
       overflow-x: hidden;
       transition: background 0.5s ease, color 0.5s ease;
     }
-    body.dashboard-active { overflow: hidden; height: 100vh; background: transparent; }
+    body.dashboard-active { overflow: hidden; height: 100vh; }
     
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     .hidden { display: none !important; }
@@ -95,7 +123,9 @@
     @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -20px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
 
-    /* LANDING PAGE */
+    /* ==========================================================================
+       LANDING PAGE
+       ========================================================================== */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; position: relative; z-index: 1; }
     .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 40px; min-height: 500px; }
     .left-panel { max-width: 480px; }
@@ -106,14 +136,14 @@
     
     .theme-wrapper { position: relative; }
     .theme-select { appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 36px 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
-    .theme-select:hover { background: var(--btn-hover); border-color: var(--border-hover); }
+    .theme-select:hover { background: var(--btn-hover); border-color: var(--accent-color); }
     .theme-wrapper::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 12px; }
     
     .btn-community { background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
-    .btn-community:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+    .btn-community:hover { background: var(--btn-hover); border-color: var(--accent-color); transform: translateY(-2px); }
 
     .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 24px; text-transform: uppercase; }
-    .badge .dot { width: 6px; height: 6px; background-color: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); animation: pulseGlow 2s infinite; }
+    .badge .dot { width: 6px; height: 6px; background-color: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); animation: pulseGlow 2s infinite; }
     h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 16px; letter-spacing: -2px; background: linear-gradient(180deg, var(--text-main) 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .subtitle { color: var(--text-muted); font-size: 16px; font-weight: 500; margin-bottom: 40px; }
     
@@ -125,7 +155,7 @@
     .divider::before { margin-right: 15px; } .divider::after { margin-left: 15px; }
     
     .btn-token { width: 100%; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: all 0.3s ease; }
-    .btn-token:hover { background: var(--btn-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+    .btn-token:hover { background: var(--btn-hover); border-color: var(--accent-color); transform: translateY(-2px); }
 
     .token-input-wrapper { position: relative; margin-bottom: 12px; }
     .token-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dark); font-size: 14px; }
@@ -144,50 +174,69 @@
     .mac-dots { position: absolute; left: 0; display: flex; gap: 8px; }
     .mac-dots span { width: 12px; height: 12px; border-radius: 50%; }
     .mac-dots .red { background-color: #ff5f56; } .mac-dots .yellow { background-color: #ffbd2e; } .mac-dots .green { background-color: #27c93f; }
-    .url-bar { background: var(--panel-header); padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-color); }
+    .url-bar { background: var(--panel-inner); padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border-color); }
     .dashboard-inner { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 80px 20px; text-align: center; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
     .glow-orb { position: absolute; width: 250px; height: 250px; background: var(--accent-glow); filter: blur(60px); border-radius: 50%; z-index: 0; animation: floatOrb 8s ease-in-out infinite; pointer-events: none; }
     .mock-logo { font-size: 42px; font-weight: 800; letter-spacing: 16px; text-transform: uppercase; position: relative; z-index: 2; background: linear-gradient(90deg, var(--text-main) 0%, var(--text-main) 40%, var(--accent-color) 50%, var(--text-main) 60%, var(--text-main) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 4s linear infinite; }
 
-    /* DASHBOARD */
-    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; background: transparent; }
-    .sidebar { width: 240px; background: var(--panel-bg); border-right: 1px solid var(--border-color); backdrop-filter: blur(20px); display: flex; flex-direction: column; }
+    /* ==========================================================================
+       DASHBOARD UI
+       ========================================================================== */
+    .dashboard-layout { display: flex; height: 100vh; width: 100vw; position: relative; z-index: 1; }
+
+    /* Sidebar */
+    .sidebar { width: 240px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; z-index: 2; }
     .sidebar-logo { padding: 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; }
     .sidebar-logo i { color: var(--accent-color); }
     .sidebar-nav { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
     .nav-section { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-dark); margin: 8px 0 8px 10px; letter-spacing: 1px; }
     .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
     .nav-item:hover { background: var(--btn-bg); color: var(--text-main); }
-    .nav-item.active { background: rgba(255,255,255,0.1); color: var(--text-main); }
+    .nav-item.active { background: var(--accent-glow); color: var(--accent-color); border: 1px solid var(--accent-color); }
     
     .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-color); }
-    .theme-wrapper-dash { position: relative; margin-bottom: 8px; }
-    .theme-select-dash { width: 100%; appearance: none; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
-    .theme-select-dash:hover { background: var(--btn-bg); }
+    .theme-wrapper-dash { position: relative; margin-bottom: 12px; }
+    .theme-select-dash { width: 100%; appearance: none; background: var(--btn-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
+    .theme-select-dash:hover { background: var(--btn-hover); border-color: var(--accent-color); }
     .theme-wrapper-dash::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 10px; }
 
-    .profile-card { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--panel-inner); border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 8px; }
+    .profile-card { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--panel-inner); border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 8px; }
     .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .profile-text { display: flex; flex-direction: column; }
     .sidebar-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
     .owner-badge { font-size: 9px; background: var(--warning); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
 
     /* Main Area */
-    .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; }
-    #view-chat { display: flex; height: 100%; }
-    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.1); }
-    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; background: var(--panel-header); backdrop-filter: blur(10px); }
+    .dashboard-main { flex-grow: 1; display: flex; flex-direction: column; background: transparent; position: relative; }
+    
+    /* View Containers */
+    .view-container { display: none; flex-grow: 1; height: 100%; overflow-y: auto; }
+    .view-container.active { display: flex; }
+    
+    /* Centered Views (Methods, Tools, Settings) */
+    .center-view { align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 40px; }
+    .center-view i { font-size: 64px; color: var(--accent-color); margin-bottom: 20px; text-shadow: 0 0 30px var(--accent-glow); }
+    .center-view h2 { font-size: 32px; margin-bottom: 10px; font-weight: 800; }
+    .center-view p { font-size: 16px; color: var(--text-muted); }
+
+    /* Chat View Layout */
+    #view-chat { display: none; flex-direction: row; width: 100%; height: 100%; }
+    #view-chat.active { display: flex; }
+    
+    .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.2); }
+    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; background: var(--panel-bg); backdrop-filter: blur(10px); }
     .chat-header i { color: var(--text-muted); }
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     
-    .message { display: flex; gap: 16px; padding: 4px 8px; border-radius: 4px; margin-top: 4px; position: relative; }
-    .message:hover { background: rgba(255,255,255,0.02); }
+    /* Messages */
+    .message { display: flex; gap: 16px; padding: 6px 8px; border-radius: 6px; margin-top: 4px; position: relative; }
+    .message:hover { background: rgba(255,255,255,0.03); }
     .message-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
     .message-content { display: flex; flex-direction: column; max-width: 80%; }
     .message-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
     .message-author { font-size: 15px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .message-time { font-size: 11px; color: var(--text-muted); }
-    .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.4; word-wrap: break-word; }
+    .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; word-wrap: break-word; }
     .message.grouped { margin-top: 0; padding-left: 64px; }
     .message.grouped .message-avatar, .message.grouped .message-header { display: none; }
 
@@ -199,17 +248,17 @@
     .mod-btn.danger:hover { background: rgba(239,68,68,0.2); color: var(--danger); }
 
     /* Chat Input */
-    .chat-input-area { padding: 20px; background: var(--panel-header); backdrop-filter: blur(10px); }
-    .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 10px 16px; }
+    .chat-input-area { padding: 20px; background: var(--panel-bg); backdrop-filter: blur(10px); }
+    .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 12px 16px; }
     .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); outline: none; font-size: 14px; font-family: inherit; }
     .chat-input-box button { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; transition: 0.2s; }
     .chat-input-box button:hover:not(:disabled) { color: var(--accent-color); }
     .chat-input-box button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Right Member List */
-    .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--panel-bg); backdrop-filter: blur(20px); }
+    .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--sidebar-bg); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
-    .member-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 4px; margin-bottom: 2px; }
+    .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; cursor: pointer; }
     .member-item:hover { background: var(--btn-bg); }
     .member-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .member-name { font-size: 14px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
@@ -219,12 +268,12 @@
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
 
-    /* Settings View */
-    #view-settings { padding: 40px; color: var(--text-main); max-width: 600px; margin: 0 auto; width: 100%; }
+    /* Settings specific */
+    .settings-content { width: 100%; max-width: 600px; margin: 0 auto; text-align: left; }
     .settings-card { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
     .settings-card h3 { margin-bottom: 12px; font-size: 18px; }
     .settings-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
-    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-green); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; }
+    .token-display { background: var(--bg-color); padding: 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent-color); margin-bottom: 16px; letter-spacing: 1px; text-align: center; word-break: break-all; border: 1px solid var(--border-color); }
 
     @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } }
   </style>
@@ -233,18 +282,17 @@
 
   <canvas id="bg-canvas"></canvas>
 
-  <!-- ========================================== -->
-  <!-- LANDING PAGE (Visible by default)          -->
-  <!-- ========================================== -->
+  <!-- LANDING PAGE -->
   <div id="landing-page" class="container">
     <nav>
       <div class="logo"><i class="fa-solid fa-angles-right"></i> FallOut</div>
       <div class="nav-right">
         <div class="theme-wrapper">
-          <select id="theme-selector" class="theme-select">
-            <option value="obsidian">Obsidian Theme</option>
-            <option value="light">Daylight Theme</option>
-            <option value="midnight">Midnight Theme</option>
+          <select id="theme-selector" class="theme-select" onchange="applyTheme(this.value)">
+            <option value="obsidian">Obsidian</option>
+            <option value="midnight">Midnight</option>
+            <option value="cyberpunk">Cyberpunk</option>
+            <option value="light">Daylight</option>
           </select>
         </div>
         <a href="https://discord.gg/t3m6MNyFEa" target="_blank" class="btn-community"><i class="fa-brands fa-discord"></i> Community</a>
@@ -260,17 +308,17 @@
         <div id="login-options" class="animate-in">
           <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
           <div class="divider">OR</div>
-          <button class="btn-token" id="btn-show-token"><i class="fa-solid fa-key"></i> Login with Token</button>
+          <button class="btn-token" onclick="toggleTokenForm(true)"><i class="fa-solid fa-key"></i> Login with Token</button>
         </div>
 
         <div id="token-form" class="hidden animate-in">
           <div class="token-input-wrapper">
             <i class="fa-solid fa-key"></i>
-            <input type="text" id="login-token-input" placeholder="Enter your 24-char token..." />
+            <input type="text" id="login-token-input" placeholder="Enter your token..." />
           </div>
           <p class="token-help">Paste the recovery token generated in your Settings.</p>
           <button class="btn-submit" onclick="handleTokenLogin()">Submit</button>
-          <button class="btn-back" id="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn-back" onclick="toggleTokenForm(false)"><i class="fa-solid fa-arrow-left"></i> Back</button>
         </div>
 
         <div class="features">
@@ -295,9 +343,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- DASHBOARD PAGE (Hidden by default)         -->
-  <!-- ========================================== -->
+  <!-- DASHBOARD PAGE -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
     <aside class="sidebar">
@@ -305,18 +351,19 @@
       
       <div class="sidebar-nav">
         <div class="nav-section">MAIN</div>
-        <a onclick="switchView('methods')" class="nav-item"><i class="fa-solid fa-code"></i> Methods</a>
+        <a onclick="switchView('methods')" class="nav-item" id="nav-methods"><i class="fa-solid fa-code"></i> Methods</a>
         <a onclick="switchView('chat')" class="nav-item active" id="nav-chat"><i class="fa-solid fa-comments"></i> Chat</a>
-        <a onclick="switchView('tools')" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
+        <a onclick="switchView('tools')" class="nav-item" id="nav-tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
         <a onclick="switchView('settings')" class="nav-item" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
       </div>
 
       <div class="sidebar-footer">
         <div class="theme-wrapper-dash">
-          <select id="theme-selector-dash" class="theme-select-dash">
+          <select id="theme-selector-dash" class="theme-select-dash" onchange="applyTheme(this.value)">
             <option value="obsidian">Obsidian Theme</option>
-            <option value="light">Daylight Theme</option>
             <option value="midnight">Midnight Theme</option>
+            <option value="cyberpunk">Cyberpunk Theme</option>
+            <option value="light">Daylight Theme</option>
           </select>
         </div>
 
@@ -335,7 +382,35 @@
 
     <main class="dashboard-main">
       
-      <div id="view-chat" style="display:none;">
+      <!-- Methods View -->
+      <div id="view-methods" class="view-container center-view">
+        <i class="fa-solid fa-code"></i>
+        <h2>Methods</h2>
+        <p>Our premium methods are currently being updated.</p>
+      </div>
+
+      <!-- Tools View -->
+      <div id="view-tools" class="view-container center-view">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <h2>Tools</h2>
+        <p>We are building the best tools for you. Coming soon.</p>
+      </div>
+
+      <!-- Settings View -->
+      <div id="view-settings" class="view-container center-view">
+        <div class="settings-content">
+          <h2 style="margin-bottom: 24px; font-size: 24px; text-align: left;">Settings</h2>
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
+            <p>Generate a recovery token. You can use this token to log in if you lose your Discord account. Keep it secret. <strong>Tokens are session-based.</strong></p>
+            <div class="token-display" id="generated-token">No token generated yet.</div>
+            <button class="btn-discord" style="margin-bottom: 0;" onclick="generateToken()">Generate New Token</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat View -->
+      <div id="view-chat" class="view-container active">
         <div class="chat-container">
           <div class="chat-header"><i class="fa-solid fa-hashtag"></i> general-chat</div>
           <div class="chat-messages" id="chat-messages"></div>
@@ -353,41 +428,34 @@
         </div>
       </div>
 
-      <div id="view-settings" style="display:none;">
-        <h2 style="margin-bottom: 24px; font-size: 24px;">Settings</h2>
-        <div class="settings-card">
-          <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
-          <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. Keep it secret. <strong>Because we do not use LocalStorage, this token is only valid for this browser session.</strong></p>
-          <div class="token-display" id="generated-token">No token generated yet.</div>
-          <button class="btn-discord" style="margin-bottom: 0;" onclick="generateToken()">Generate New Token</button>
-        </div>
-      </div>
-
-      <div id="view-methods" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Methods</h2><p>Coming soon</p></div>
-      <div id="view-tools" style="display:none; padding:40px; text-align:center; color:var(--text-muted);"><h2>Tools</h2><p>Coming soon</p></div>
-
     </main>
   </div>
 
   <script>
     // ==========================================
-    // 1. THEME LOGIC (Memory only)
+    // 1. THEME & CANVAS LOGIC
     // ==========================================
     const themeSelector = document.getElementById('theme-selector');
     const themeSelectorDash = document.getElementById('theme-selector-dash');
+    
+    // Canvas Variables
+    let starRgb = '255, 255, 255';
+    let trailRgb = '99, 102, 241';
 
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
-      updateCanvasColors(theme);
       if (themeSelector) themeSelector.value = theme;
       if (themeSelectorDash) themeSelectorDash.value = theme;
+      
+      // Update Canvas Colors based on theme
+      if (theme === 'light') { starRgb = '79, 70, 229'; trailRgb = '79, 70, 229'; }
+      else if (theme === 'midnight') { starRgb = '148, 163, 184'; trailRgb = '59, 130, 246'; }
+      else if (theme === 'cyberpunk') { starRgb = '236, 72, 153'; trailRgb = '6, 182, 212'; }
+      else { starRgb = '255, 255, 255'; trailRgb = '99, 102, 241'; }
     }
 
-    if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
-    if (themeSelectorDash) themeSelectorDash.addEventListener('change', (e) => applyTheme(e.target.value));
-
     // ==========================================
-    // 2. AUTHENTICATION & IN-MEMORY STATE
+    // 2. AUTHENTICATION
     // ==========================================
     const CLIENT_ID = '1576663322173112614'; 
     const REDIRECT_URI = window.location.origin;
@@ -399,7 +467,7 @@
     let chatMessages = [];
     let spamCooldowns = [];
     let registeredMembers = [];
-    let sessionTokens = {}; // In-memory token map
+    let sessionTokens = {}; // Memory only
 
     function generateRandomString(length) {
       let text = ''; const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -415,11 +483,11 @@
     async function loginWithDiscord() {
       try {
         const verifier = generateRandomString(64);
-        sessionStorage.setItem('code_verifier', verifier); // Using sessionStorage ONLY for the redirect
+        sessionStorage.setItem('code_verifier', verifier); // ONLY for redirect
         const challenge = await generateCodeChallenge(verifier);
         window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify&code_challenge=${challenge}&code_challenge_method=S256`;
       } catch (e) {
-        alert("Login failed. Make sure you are on a secure (HTTPS) connection.");
+        alert("Login failed. Make sure you are on HTTPS.");
       }
     }
 
@@ -449,91 +517,86 @@
             if (userData.avatar) avatar = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
             userData.avatarUrl = avatar;
 
-            // Save to session only
             sessionStorage.setItem('discord_user', JSON.stringify(userData));
             window.location.reload();
           }
-        } catch (e) {
-          console.error(e);
-        }
+        } catch (e) { console.error(e); }
       }
     }
 
     // ==========================================
-    // 3. TOKEN SYSTEM (In-memory)
+    // 3. TOKEN SYSTEM
     // ==========================================
     function generateToken() {
       const token = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
-      
-      // Save token in memory ONLY
       sessionTokens[token] = currentUser;
       document.getElementById('generated-token').textContent = token;
-      alert("Token generated! Save it somewhere safe. (Note: This resets if you close the browser).");
+      alert("Token generated! Save it somewhere safe.");
     }
 
     function handleTokenLogin() {
       const token = document.getElementById('login-token-input').value.trim();
       if(!token) return;
-
       if(sessionTokens[token]) {
         sessionStorage.setItem('discord_user', JSON.stringify(sessionTokens[token]));
         window.location.reload();
       } else {
-        alert("Invalid Token. (Tokens only last for the current browser session).");
+        alert("Invalid Token.");
       }
     }
 
     // ==========================================
-    // 4. INIT & RENDER
+    // 4. INIT & UI
     // ==========================================
-    async function init() {
-      try {
-        const savedUser = sessionStorage.getItem('discord_user');
-        
-        if (savedUser) {
-          currentUser = JSON.parse(savedUser);
-          isOwner = currentUser.id === OWNER_ID;
-          
-          document.getElementById('landing-page').classList.add('hidden');
-          document.getElementById('dashboard-page').classList.remove('hidden');
-          document.body.classList.add('dashboard-active');
-          
-          document.getElementById('sidebar-name').textContent = currentUser.username;
-          document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
-
-          if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
-
-          // Add self to members list if not there
-          if(!registeredMembers.find(m => m.id === currentUser.id)) {
-            registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
-          }
-
-          renderMembers();
-          renderChat();
-          switchView('chat');
-        } else {
-          // Show landing page
-          document.getElementById('landing-page').classList.remove('hidden');
-          document.getElementById('dashboard-page').classList.add('hidden');
-          checkAuth();
-        }
-      } catch (err) {
-        console.error("Init error:", err);
-        document.getElementById('landing-page').classList.remove('hidden');
+    function toggleTokenForm(show) {
+      if(show) {
+        document.getElementById('login-options').classList.add('hidden');
+        document.getElementById('token-form').classList.remove('hidden');
+      } else {
+        document.getElementById('token-form').classList.add('hidden');
+        document.getElementById('login-options').classList.remove('hidden');
       }
     }
 
     function switchView(viewId) {
+      // Sidebar highlight
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      if (document.getElementById(`nav-${viewId}`)) document.getElementById(`nav-${viewId}`).classList.add('active');
+      const navItem = document.getElementById(`nav-${viewId}`);
+      if (navItem) navItem.classList.add('active');
       
-      ['chat', 'methods', 'tools', 'settings'].forEach(v => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) el.style.display = 'none';
-      });
-      
+      // Panels
+      document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`view-${viewId}`);
-      if (target) target.style.display = viewId === 'chat' ? 'flex' : 'block';
+      if (target) target.classList.add('active');
+    }
+
+    function init() {
+      const savedUser = sessionStorage.getItem('discord_user');
+      
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        isOwner = currentUser.id === OWNER_ID;
+        
+        document.getElementById('landing-page').classList.add('hidden');
+        document.getElementById('dashboard-page').classList.remove('hidden');
+        document.body.classList.add('dashboard-active');
+        
+        document.getElementById('sidebar-name').textContent = currentUser.username;
+        document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
+
+        if (isOwner) document.getElementById('role-tag').classList.remove('hidden');
+
+        if(!registeredMembers.find(m => m.id === currentUser.id)) {
+          registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, isOwner });
+        }
+
+        renderMembers();
+        renderChat();
+      } else {
+        document.getElementById('landing-page').classList.remove('hidden');
+        document.getElementById('dashboard-page').classList.add('hidden');
+        checkAuth();
+      }
     }
 
     function escapeHTML(str) {
@@ -543,7 +606,6 @@
     function renderMembers() {
       const container = document.getElementById('member-list-container');
       container.innerHTML = '';
-      
       registeredMembers.forEach(m => {
         container.innerHTML += `
           <div class="member-item">
@@ -558,7 +620,6 @@
     function renderChat() {
       const container = document.getElementById('chat-messages');
       container.innerHTML = '';
-      
       let lastUser = null;
       let lastTime = 0;
 
@@ -596,7 +657,6 @@
 
         html += `</div>`;
         container.innerHTML += html;
-        
         lastUser = msg.user.id;
         lastTime = msg.timestamp;
       });
@@ -662,39 +722,22 @@
         addSystem(`🚫 ${targetName} has been banned.`, 'danger');
         chatMessages = chatMessages.filter(m => m.user.id !== targetId);
         renderChat();
-        
         registeredMembers = registeredMembers.filter(m => m.id !== targetId);
         renderMembers();
       }
     }
 
-    // UI Toggle for Login
-    document.getElementById('btn-show-token').addEventListener('click', () => {
-      document.getElementById('login-options').classList.add('hidden');
-      document.getElementById('token-form').classList.remove('hidden');
-    });
-    document.getElementById('btn-back').addEventListener('click', () => {
-      document.getElementById('token-form').classList.add('hidden');
-      document.getElementById('login-options').classList.remove('hidden');
-    });
-
-    // START APP
+    // START
+    applyTheme('obsidian');
     init();
 
     // ==========================================
-    // 6. CANVAS ANIMATION
+    // 6. CANVAS STAR & TRAIL ANIMATION
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], trail = [];
-    const STAR_COUNT = 120, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
-    let starRgb = '255, 255, 255', trailRgb = '99, 102, 241';
-
-    function updateCanvasColors(theme) {
-      if (theme === 'light') { starRgb = '59, 130, 246'; trailRgb = '59, 130, 246'; }
-      else if (theme === 'midnight') { starRgb = '148, 163, 184'; trailRgb = '139, 92, 246'; }
-      else { starRgb = '255, 255, 255'; trailRgb = '99, 102, 241'; }
-    }
+    const STAR_COUNT = 150, TRAIL_MAX_AGE = 40, TRAIL_DENSITY = 4;
 
     function resize() {
       width = window.innerWidth; height = window.innerHeight;
@@ -709,7 +752,7 @@
       reset() {
         this.x = Math.random() * width; this.y = height + 10;
         this.size = Math.random() * 1.5 + 0.5;
-        this.speedY = Math.random() * 0.5 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = Math.random() * 0.4 + 0.1; this.speedX = (Math.random() - 0.5) * 0.3;
         this.opacity = Math.random() * 0.6 + 0.2; this.twinkle = Math.random() * 0.02 + 0.005; this.twinkleDir = 1;
       }
       update() {
