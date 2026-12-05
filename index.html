@@ -321,11 +321,10 @@
             <h3><i class="fa-solid fa-key" style="color:var(--accent-color); margin-right:8px;"></i> Recovery Token</h3>
             <p>Generate a recovery token. You can use this token to log in if you ever lose access to your Discord account. <strong>Keep this secret.</strong> It does not expire unless you click Generate New.</p>
             
-            <!-- Hide/Show toggle added here -->
             <div class="token-display" id="generated-token" onclick="toggleTokenVisibility()" title="Click to show/hide">Click to Reveal</div>
             
             <div style="display: flex; gap: 10px;">
-              <button class="btn-discord" style="margin-bottom: 0; flex: 1;" onclick="generateToken()">Generate New</button>
+              <button class="btn-discord" style="margin-bottom: 0; flex: 1;" onclick="generateToken(this)">Generate New</button>
               <button class="btn-token" style="margin-bottom: 0; flex: 1;" onclick="toggleTokenVisibility()">Show / Hide</button>
             </div>
           </div>
@@ -456,7 +455,11 @@
       }
     }
 
-    async function generateToken() {
+    async function generateToken(btn) {
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+      btn.disabled = true;
+
       try {
         const res = await fetch('/api/token-generate', { method: 'POST' });
         const data = await res.json();
@@ -464,10 +467,16 @@
           currentToken = data.token;
           isTokenVisible = false;
           document.getElementById('generated-token').textContent = "••••••••••••••••••••••••";
-          alert("New token generated successfully!");
+          
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
+          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+        } else {
+          btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Error';
+          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
         }
       } catch(e) {
-        alert("Failed to generate token.");
+        btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Error';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
       }
     }
 
