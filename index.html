@@ -1,4 +1,4 @@
-<!-- VERSION 5.0 FINAL -->
+<!-- THE ULTIMATE SINGLE FILE BUILD -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -304,17 +304,15 @@
         <p class="subtitle">The #1 beaming site</p>
         
         <div id="login-options" class="animate-in">
-          <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
-          <div class="divider">OR</div>
-          <button class="btn-token" onclick="toggleTokenForm(true)"><i class="fa-solid fa-key"></i> Login with Token</button>
+          <button class="btn-token" onclick="toggleTokenForm(true)"><i class="fa-solid fa-key"></i> Login with Access Token</button>
         </div>
 
         <div id="token-form" class="hidden animate-in">
           <div class="token-input-wrapper">
             <i class="fa-solid fa-key"></i>
-            <input type="text" id="login-token-input" placeholder="Enter your recovery token..." />
+            <input type="text" id="login-token-input" placeholder="Enter your access token..." />
           </div>
-          <p class="token-help">Paste the token you generated in Settings.</p>
+          <p class="token-help">Paste the token the owner gave you.</p>
           <button class="btn-submit" onclick="handleTokenLogin()">Submit</button>
           <button class="btn-back" onclick="toggleTokenForm(false)"><i class="fa-solid fa-arrow-left"></i> Back</button>
         </div>
@@ -336,38 +334,6 @@
             <div class="glow-orb"></div>
             <div class="mock-logo">FallOut</div>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- WEBHOOK SETUP PAGE -->
-  <div id="webhook-setup-page" class="hidden">
-    <div class="webhook-grid">
-      <div class="webhook-left animate-in">
-        <div class="badge"><span class="dot"></span> Almost There</div>
-        <h1>Webhook setup.</h1>
-        <p>The #1 beaming site.</p>
-      </div>
-      <div class="right-panel animate-in">
-        <div class="setup-card">
-          <div class="window-header" style="border-bottom:none; padding-bottom:0; margin-bottom: 24px;">
-            <div class="mac-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
-            <div class="url-bar">ashfall.us</div>
-          </div>
-          <div class="setup-account-box">
-            <div class="setup-avatar" id="setup-avatar"></div>
-            <div class="setup-account-text">
-              <h4 id="setup-username">Discord User</h4>
-              <p>Discord account</p>
-            </div>
-          </div>
-          <label class="setup-label">Webhook URL</label>
-          <input type="text" id="setup-webhook-input" class="setup-input" placeholder="https://discord.com/api/webhooks/..." />
-          <p class="setup-help">Server Settings &rarr; Integrations &rarr; Webhooks &rarr; Copy Webhook URL. This becomes your default webhook in Filters; every capture lands there.</p>
-          <button class="btn-complete" onclick="saveWebhook(this)">
-            <i class="fa-regular fa-circle-check"></i> Complete setup
-          </button>
         </div>
       </div>
     </div>
@@ -410,7 +376,7 @@
             </div>
           </div>
         </div>
-        <a href="/api/auth?action=logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+        <a onclick="logoutUser()" class="nav-item" style="color:var(--danger); cursor:pointer;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
 
@@ -445,7 +411,7 @@
         <div class="settings-wrapper" style="max-width: 600px;">
           <div class="settings-panel" style="border-color: var(--danger);">
             <div class="panel-header" style="color: var(--danger);"><i class="fa-solid fa-bullhorn"></i> Broadcast Update</div>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Send a notification to ALL connected Discord webhooks.</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Send a notification to ALL connected Discord webhooks. (Simulation in this file).</p>
             <textarea id="broadcast-msg" placeholder="Type your update message here..." style="width: 100%; height: 100px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px; border-radius: 8px; margin-bottom: 16px; font-family: inherit; resize: none;"></textarea>
             <button class="btn-complete" style="background: var(--danger);" onclick="sendBroadcast(this)"><i class="fa-solid fa-paper-plane"></i> Send to All Webhooks</button>
           </div>
@@ -468,8 +434,7 @@
                   <input type="password" id="generated-token-input" value="Loading..." readonly />
                   <button class="btn-copy" onclick="toggleTokenVisibility()" title="Show/Hide"><i class="fa-solid fa-eye" id="toggle-icon"></i></button>
                 </div>
-                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">This token is used to log in to your dashboard. Keep it secret.</p>
-                <button class="btn-action" onclick="generateToken(this)"><i class="fa-solid fa-rotate"></i> Generate New Token</button>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">Use this to log in. Keep it secret.</p>
               </div>
 
               <!-- Chat Appearance -->
@@ -619,6 +584,29 @@
 
   <script>
     // ==========================================
+    // SINGLE FILE LOCALSTORAGE AUTH SYSTEM
+    // ==========================================
+    // This simulates a database using LocalStorage
+    // In a real app, you would use Firebase/Supabase.
+
+    // Default Owner Account
+    const OWNER_TOKEN = "FALLOUT-OWNER-MASTER-KEY-9999";
+    const OWNER_ID = "1";
+    
+    let currentUser = null;
+    let isOwner = false;
+
+    // Initialize Local Database if empty
+    if (!localStorage.getItem("fallout_users")) {
+      localStorage.setItem("fallout_users", JSON.stringify([
+        { id: OWNER_ID, username: "Owner", token: OWNER_TOKEN, role: "owner", avatarUrl: "https://cdn.discordapp.com/embed/avatars/0.png" }
+      ]));
+    }
+
+    function getUsers() { return JSON.parse(localStorage.getItem("fallout_users")); }
+    function saveUsers(users) { localStorage.setItem("fallout_users", JSON.stringify(users)); }
+
+    // ==========================================
     // 1. THEME & CANVAS LOGIC
     // ==========================================
     const themeSelector = document.getElementById('theme-selector');
@@ -670,24 +658,8 @@
     }
 
     // ==========================================
-    // 2. APP STATE & LOGIN LOGIC
+    // 2. LOGIN & SESSION LOGIC
     // ==========================================
-    const OWNER_ID = '1547664191228346439';
-    let currentUser = null;
-    let isOwner = false;
-    let currentToken = null;
-    let isTokenVisible = false;
-
-    let chatMessages = [];
-    let registeredMembers = [];
-    let chatPollInterval = null;
-    let lastMessageCount = 0;
-    let userRoles = {}; 
-    let selectedTargetId = null;
-
-    // POINTS TO THE NEW CONSOLIDATED ENDPOINT
-    function loginWithDiscord() { window.location.href = '/api/auth?action=login'; }
-    
     function toggleTokenForm(show) {
       if(show) {
         document.getElementById('login-options').classList.add('hidden');
@@ -698,267 +670,105 @@
       }
     }
 
-    async function handleTokenLogin() {
-      const token = document.getElementById('login-token-input').value.trim();
-      if (!token) return;
-      try {
-        const res = await fetch('/api/token?action=login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token })
-        });
-        if (res.ok) window.location.reload();
-        else alert("Invalid recovery token.");
-      } catch (e) { alert("Server error. Try again."); }
-    }
+    function handleTokenLogin() {
+      const tokenInput = document.getElementById('login-token-input').value.trim();
+      if (!tokenInput) return;
 
-    // ==========================================
-    // 3. WEBHOOK SETUP LOGIC
-    // ==========================================
-    async function checkWebhookStatus() {
-      try {
-        const res = await fetch('/api/webhook?action=status');
-        if (res.ok) {
-          const data = await res.json();
-          if (!data.hasWebhook) {
-            document.getElementById('dashboard-page').classList.add('hidden');
-            document.getElementById('webhook-setup-page').classList.remove('hidden');
-            
-            let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
-            if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
-            document.getElementById('setup-avatar').innerHTML = `<img src="${avatar}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;" />`;
-            document.getElementById('setup-username').textContent = currentUser.username;
-            return false;
-          }
-          return true;
-        }
-      } catch(e) {}
-      return true;
-    }
+      const users = getUsers();
+      const user = users.find(u => u.token === tokenInput);
 
-    async function saveWebhook(btn) {
-      const url = document.getElementById('setup-webhook-input').value.trim();
-      if (!url || !url.startsWith('https://discord.com/api/webhooks/')) {
-        alert("Please enter a valid Discord Webhook URL.");
-        return;
-      }
-
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('/api/webhook?action=save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ webhookUrl: url })
-        });
-
-        if (res.ok) {
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Success!';
-          setTimeout(() => {
-            document.getElementById('webhook-setup-page').classList.add('hidden');
-            document.getElementById('dashboard-page').classList.remove('hidden');
-          }, 800);
-        } else {
-          const data = await res.json();
-          alert(data.error || "Failed to save webhook.");
-          btn.innerHTML = 'Complete setup';
-          btn.disabled = false;
-        }
-      } catch(e) {
-        alert("Network error.");
-        btn.innerHTML = 'Complete setup';
-        btn.disabled = false;
+      if (user) {
+        currentUser = user;
+        isOwner = user.role === 'owner';
+        localStorage.setItem("fallout_session", JSON.stringify(user));
+        window.location.reload();
+      } else {
+        alert("Invalid Access Token.");
       }
     }
 
-    // ==========================================
-    // 4. TOKEN SETTINGS UI
-    // ==========================================
-    function toggleTokenVisibility() {
-      const input = document.getElementById('generated-token-input');
-      const icon = document.getElementById('toggle-icon');
-      if (!currentToken) return;
-      
-      isTokenVisible = !isTokenVisible;
-      input.type = isTokenVisible ? 'text' : 'password';
-      input.value = isTokenVisible ? currentToken : "••••••••••••••••••••••••";
-      icon.className = isTokenVisible ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    function logoutUser() {
+      localStorage.removeItem("fallout_session");
+      window.location.reload();
     }
 
-    async function loadTokenForSettings() {
-      try {
-        const res = await fetch('/api/token?action=me');
-        const data = await res.json();
-        currentToken = data.token;
-        const input = document.getElementById('generated-token-input');
+    function checkSession() {
+      const session = localStorage.getItem("fallout_session");
+      if (session) {
+        currentUser = JSON.parse(session);
+        isOwner = currentUser.role === 'owner';
         
-        if (currentToken) {
-          isTokenVisible = false;
-          input.value = "••••••••••••••••••••••••";
-        } else {
-          input.value = "No token generated yet.";
-        }
-      } catch(e) {
-        document.getElementById('generated-token-input').value = "Error loading token.";
-      }
-    }
-
-    async function generateToken(btn) {
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('/api/token?action=generate', { method: 'POST' });
-        const data = await res.json();
+        document.getElementById('landing-page').classList.add('hidden');
+        document.getElementById('dashboard-page').classList.remove('hidden');
+        document.body.classList.add('dashboard-active');
         
-        if (res.ok) {
-          currentToken = data.token;
-          isTokenVisible = false;
-          const input = document.getElementById('generated-token-input');
-          input.type = 'password';
-          input.value = "••••••••••••••••••••••••";
-          document.getElementById('toggle-icon').className = 'fa-solid fa-eye';
-          
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
-          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
-        } else {
-          btn.innerHTML = '<i class="fa-solid fa-xmark"></i> ' + (data.error || 'Error');
-          setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
+        document.getElementById('sidebar-name').textContent = currentUser.username;
+        document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
+        document.getElementById('generated-token-input').value = currentUser.token;
+
+        const roleTag = document.getElementById('role-tag');
+        roleTag.className = `role-badge role-${currentUser.role}`;
+        roleTag.textContent = currentUser.role.toUpperCase();
+        roleTag.classList.remove('hidden');
+
+        if (isOwner) {
+          document.getElementById('admin-section-title').classList.remove('hidden');
+          document.getElementById('nav-admin').classList.remove('hidden');
         }
-      } catch(e) {
-        btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Network Error';
-        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
-      }
-    }
 
-    // ==========================================
-    // 5. ADMIN BROADCAST
-    // ==========================================
-    async function sendBroadcast(btn) {
-      const msg = document.getElementById('broadcast-msg').value.trim();
-      if (!msg) return;
-
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('/api/webhook?action=broadcast', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: msg })
-        });
-        const data = await res.json();
-        
-        if (res.ok) {
-          btn.innerHTML = `<i class="fa-solid fa-check"></i> Sent to ${data.sent} webhooks!`;
-          document.getElementById('broadcast-msg').value = '';
-        } else {
-          btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
-          alert(data.error);
-        }
-      } catch(e) {
-        btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
-      }
-      
-      setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send to All Webhooks'; btn.disabled = false; }, 3000);
-    }
-
-    // ==========================================
-    // 6. INIT & CHAT POLLING
-    // ==========================================
-    async function checkSession() {
-      try {
-        const res = await fetch('/api/auth?action=me');
-        if (res.ok) {
-          currentUser = await res.json();
-          isOwner = currentUser.id === OWNER_ID;
-          
-          let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
-          if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
-          currentUser.avatarUrl = avatar;
-
-          document.getElementById('landing-page').classList.add('hidden');
-          
-          const isReady = await checkWebhookStatus();
-          if (!isReady) return; 
-
-          document.getElementById('dashboard-page').classList.remove('hidden');
-          document.body.classList.add('dashboard-active');
-          
-          document.getElementById('sidebar-name').textContent = currentUser.username;
-          document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
-
-          const roleTag = document.getElementById('role-tag');
-          roleTag.className = 'role-badge role-owner';
-          roleTag.textContent = 'OWNER';
-          roleTag.classList.remove('hidden');
-
-          if (isOwner) {
-            document.getElementById('admin-section-title').classList.remove('hidden');
-            document.getElementById('nav-admin').classList.remove('hidden');
-          }
-
-          if(!registeredMembers.find(m => m.id === currentUser.id)) {
-            registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl });
-          }
-
-          await fetchRolesForMembers();
-          renderMembers();
-          loadTokenForSettings();
-          
-          fetchChatMessages();
-          if(chatPollInterval) clearInterval(chatPollInterval);
-          chatPollInterval = setInterval(fetchChatMessages, 2000);
-        } else {
-          document.getElementById('landing-page').classList.remove('hidden');
-          document.getElementById('dashboard-page').classList.add('hidden');
-          document.getElementById('webhook-setup-page').classList.add('hidden');
-        }
-      } catch (e) {
+        renderMembers();
+        fetchChatMessages();
+      } else {
         document.getElementById('landing-page').classList.remove('hidden');
       }
     }
 
-    async function fetchRolesForMembers() {
-      for (let m of registeredMembers) {
-        if (m.id === OWNER_ID) { userRoles[m.id] = 'owner'; continue; }
-        try {
-          const res = await fetch(`/api/role?userId=${m.id}`);
-          if (res.ok) {
-            const data = await res.json();
-            userRoles[m.id] = data.role;
-          }
-        } catch(e) {}
-      }
-    }
-
-    function switchView(viewId) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      const navItem = document.getElementById(`nav-${viewId}`);
-      if (navItem) navItem.classList.add('active');
+    // ==========================================
+    // 3. ADMIN FUNCTIONS (CREATE TOKENS)
+    // ==========================================
+    function generateNewToken() {
+      if (!isOwner) return;
+      const newToken = "FALLOUT-" + Math.random().toString(36).substring(2, 8).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
       
-      document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById(`view-${viewId}`);
-      if (target) target.classList.add('active');
+      const users = getUsers();
+      users.push({
+        id: Date.now().toString(),
+        username: "User_" + Math.floor(Math.random() * 1000),
+        token: newToken,
+        role: "user",
+        avatarUrl: `https://cdn.discordapp.com/embed/avatars/${Math.floor(Math.random() * 5)}.png`
+      });
+      saveUsers(users);
+      
+      alert(`New Access Token Generated:\n${newToken}\n\nGive this to the user.`);
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById('generated-token-input');
+      const icon = document.getElementById('toggle-icon');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.className = input.type === 'password' ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+    }
+
+    function sendBroadcast(btn) {
+      const msg = document.getElementById('broadcast-msg').value.trim();
+      if (!msg) return;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Broadcast Sent (Simulated)';
+      document.getElementById('broadcast-msg').value = '';
+      setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send to All Webhooks'; }, 3000);
     }
 
     // ==========================================
-    // 7. REAL-TIME CHAT & BOT
+    // 4. CHAT SYSTEM (LOCALSTORAGE)
     // ==========================================
-    async function fetchChatMessages() {
-      try {
-        const res = await fetch('/api/chat?action=messages');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.length !== lastMessageCount) {
-            lastMessageCount = data.length;
-            chatMessages = data;
-            renderChat();
-          }
-        }
-      } catch (e) { console.error("Failed to fetch chat"); }
+    let chatMessages = [];
+    if(localStorage.getItem('fallout_chat')) {
+      chatMessages = JSON.parse(localStorage.getItem('fallout_chat'));
+    }
+
+    function fetchChatMessages() {
+      // Just re-render from the array stored in memory
+      renderChat();
     }
 
     function escapeHTML(str) {
@@ -976,61 +786,11 @@
       return html;
     }
 
-    function getRoleBadge(role) {
-      if (role === 'owner') return `<span class="role-badge role-owner">OWNER</span>`;
-      if (role === 'admin') return `<span class="role-badge role-admin">Admin</span>`;
-      if (role === 'vip') return `<span class="role-badge role-vip">VIP</span>`;
-      if (role === 'user') return `<span class="role-badge role-user">User</span>`;
-      return '';
-    }
-
-    function renderMembers() {
-      const container = document.getElementById('member-list-container');
-      container.innerHTML = '';
-      registeredMembers.forEach(m => {
-        const role = userRoles[m.id] || 'user';
-        const badge = getRoleBadge(role);
-        const clickAction = (isOwner && m.id !== OWNER_ID) ? `onclick="openRoleModal('${m.id}', '${escapeHTML(m.username)}')" style="cursor:pointer;"` : '';
-
-        container.innerHTML += `
-          <div class="member-item" ${clickAction}>
-            <img src="${m.avatarUrl}" class="member-avatar" />
-            <div class="member-name">${escapeHTML(m.username)} ${badge}</div>
-          </div>
-        `;
-      });
-      document.getElementById('online-count').textContent = registeredMembers.length;
-    }
-
-    function openRoleModal(targetId, targetName) {
-      if (!isOwner) return;
-      selectedTargetId = targetId;
-      document.getElementById('targetUsername').textContent = targetName;
-      document.getElementById('roleModal').classList.add('active');
-    }
-
-    function closeRoleModal() {
-      document.getElementById('roleModal').classList.remove('active');
-    }
-
-    async function assignRole(role) {
-      if (!isOwner || !selectedTargetId) return;
-      try {
-        await fetch('/api/role', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ targetId: selectedTargetId, role })
-        });
-        userRoles[selectedTargetId] = role;
-        renderMembers();
-        closeRoleModal();
-      } catch(e) { console.error("Failed to update role"); }
-    }
-
     function renderChat() {
       const container = document.getElementById('chat-messages');
-      const isAtBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
+      if(!container) return;
       
+      const isAtBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
       container.innerHTML = '';
       let lastUser = null;
       let lastTime = 0;
@@ -1039,16 +799,11 @@
         const timeSince = msg.timestamp - lastTime;
         const isGrouped = (lastUser === msg.userId && timeSince < 60000);
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const role = userRoles[msg.userId] || (msg.isOwner ? 'owner' : 'user');
-        const badge = getRoleBadge(role);
 
         let authorStyle = '';
         if (msg.userId === currentUser.id) {
-          if (myChatColor === 'rainbow') {
-            authorStyle = 'animation: rainbow 3s infinite; font-weight: 800;';
-          } else {
-            authorStyle = `color: ${myChatColor}; font-weight: 800;`;
-          }
+          if (myChatColor === 'rainbow') authorStyle = 'animation: rainbow 3s infinite; font-weight: 800;';
+          else authorStyle = `color: ${myChatColor}; font-weight: 800;`;
         }
 
         let textStyle = '';
@@ -1065,18 +820,18 @@
         html += `
           <div class="message-content">
             <div class="message-header">
-              <span class="message-author" style="${authorStyle}">${escapeHTML(msg.username)} ${badge}</span>
+              <span class="message-author" style="${authorStyle}">${escapeHTML(msg.username)}</span>
               <span class="message-time">${timeStr}</span>
             </div>
             <div class="message-text" style="${textStyle}">${parseMarkdown(msg.text)}</div>
           </div>
         `;
 
+        // Allow deleting own messages or if Owner
         if (isOwner || msg.userId === currentUser.id) {
           html += `
             <div class="mod-tools">
-              <button class="mod-btn danger" onclick="deleteMessage('${msg.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
-              ${isOwner && !msg.isOwner ? `<button class="mod-btn danger" onclick="apiBan('${msg.userId}', '${escapeHTML(msg.username)}')" title="Ban"><i class="fa-solid fa-gavel"></i></button>` : ''}
+              <button class="mod-btn danger" onclick="deleteMessage(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
             </div>
           `;
         }
@@ -1087,97 +842,78 @@
         lastTime = msg.timestamp;
       });
 
-      if (isAtBottom || lastMessageCount === 0) {
-        container.scrollTop = container.scrollHeight;
-      }
+      if (isAtBottom) container.scrollTop = container.scrollHeight;
+      localStorage.setItem('fallout_chat', JSON.stringify(chatMessages));
+    }
+
+    function renderMembers() {
+      const container = document.getElementById('member-list-container');
+      if(!container) return;
+      const users = getUsers();
+      
+      container.innerHTML = '';
+      users.forEach(u => {
+        const badge = u.role === 'owner' ? '<span class="role-badge role-owner">OWNER</span>' : '';
+        container.innerHTML += `
+          <div class="member-item">
+            <img src="${u.avatarUrl}" class="member-avatar" />
+            <div class="member-name">${u.username} ${badge}</div>
+          </div>
+        `;
+      });
+      document.getElementById('online-count').textContent = users.length;
     }
 
     const sendBtn = document.getElementById('send-btn');
     const chatInput = document.getElementById('chat-input');
 
-    chatInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
-    });
+    if(chatInput) {
+      chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+      });
+    }
 
-    async function sendMessage() {
+    function sendMessage() {
       const text = chatInput.value.trim();
       if (!text) return;
 
-      sendBtn.disabled = true;
-      chatInput.disabled = true;
-      const originalPlaceholder = chatInput.placeholder;
-      chatInput.placeholder = "Sending...";
+      chatMessages.push({
+        userId: currentUser.id,
+        username: currentUser.username,
+        avatarUrl: currentUser.avatarUrl,
+        text: text,
+        timestamp: Date.now()
+      });
 
-      try {
-        const res = await fetch('/api/chat?action=send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          if (data.error === 'bot') {
-            chatMessages.push({ type: 'system', text: data.message, warn: 'danger' });
-            renderChat();
-          } else {
-            alert("Server Error: " + (data.error || "Unknown"));
-          }
-        } else {
-          chatInput.value = '';
-          await fetchChatMessages();
-          const container = document.getElementById('chat-messages');
-          container.scrollTop = container.scrollHeight;
-        }
-      } catch (e) { 
-        alert("Network Error: The server is down."); 
-      }
-
-      sendBtn.disabled = false;
-      chatInput.disabled = false;
-      chatInput.placeholder = originalPlaceholder;
-      chatInput.focus();
-    }
-
-    async function deleteMessage(msgId) {
-      try {
-        await fetch('/api/chat?action=delete', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messageId: msgId })
-        });
-        await fetchChatMessages();
-      } catch(e) { console.error("Failed to delete message."); }
-    }
-
-    async function apiBan(targetId, targetName) {
-      if (!isOwner) return;
-      chatMessages.push({ type: 'system', text: `🚫 ${targetName} has been banned.`, warn: 'danger' });
+      chatInput.value = '';
       renderChat();
-      try {
-        await fetch('/api/ban', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ targetId })
-        });
-      } catch(e) { console.error("Failed to reach ban API"); }
     }
 
-    // START APP
+    function deleteMessage(index) {
+      chatMessages.splice(index, 1);
+      renderChat();
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const navItem = document.getElementById(`nav-${viewId}`);
+      if (navItem) navItem.classList.add('active');
+      document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add('active');
+    }
+
+    // ==========================================
+    // 5. START APP
+    // ==========================================
     applyTheme('obsidian');
     checkSession();
 
-    // ==========================================
-    // 8. CANVAS ANIMATION
-    // ==========================================
+    // Canvas animation (same as before)
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], trail = [];
-    
-    const STAR_COUNT = 350; 
-    const TRAIL_MAX_AGE = 50; 
-    const TRAIL_DENSITY = 6;
+    const STAR_COUNT = 350, TRAIL_MAX_AGE = 50, TRAIL_DENSITY = 6;
 
     function resize() {
       width = window.innerWidth; height = window.innerHeight;
@@ -1218,7 +954,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
       stars.forEach(star => { star.update(); star.draw(); });
-      
       if (starsEnabled) {
         for (let i = 0; i < trail.length; i++) {
           let p = trail[i]; p.age += 1;
