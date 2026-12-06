@@ -8,6 +8,10 @@ export default async function handler(req, res) {
   const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
   const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
   
+  const protocol = req.headers['x-forwarded-proto'] || 'http';
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const redirectUri = `${protocol}://${host}/api/callback`;
+
   try {
     const response = await fetch('https://discord.com/api/oauth2/token', {
       method: 'POST',
@@ -17,26 +21,21 @@ export default async function handler(req, res) {
         client_secret: CLIENT_SECRET,
         grant_type: 'authorization_code',
         code: code,
-        redirect_uri: "https://fallout-beaming.vercel.app/api/callback"
+        redirect_uri: redirectUri // Now dynamic!
       })
     });
 
     const data = await response.json();
     if (!data.access_token) return res.redirect('/?error=auth_failed');
 
-    // Get user info from Discord
     const userRes = await fetch('https://discord.com/api/users/@me', {
       headers: { Authorization: `Bearer ${data.access_token}` }
     });
     const userData = await userRes.json();
 
-    // Generate a secure session ID
     const sessionId = crypto.randomUUID();
-    
-    // Save session to Vercel KV database (expires in 30 days)
     await kv.set(`session:${sessionId}`, userData, { ex: 60 * 60 * 24 * 30 });
 
-    // Set HttpOnly Cookie (Hackers cannot read this via JS)
     res.setHeader('Set-Cookie', `session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000`);
     res.redirect('/');
   } catch (error) {
