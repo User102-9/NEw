@@ -1,4 +1,4 @@
-<!-- VERSION 3.0 -->
+<!-- VERSION 5.0 FINAL -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -341,27 +341,20 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- WEBHOOK SETUP PAGE (NEW)                   -->
-  <!-- ========================================== -->
+  <!-- WEBHOOK SETUP PAGE -->
   <div id="webhook-setup-page" class="hidden">
     <div class="webhook-grid">
-      
-      <!-- Left Side -->
       <div class="webhook-left animate-in">
         <div class="badge"><span class="dot"></span> Almost There</div>
         <h1>Webhook setup.</h1>
         <p>The #1 beaming site.</p>
       </div>
-
-      <!-- Right Side (Card) -->
       <div class="right-panel animate-in">
         <div class="setup-card">
           <div class="window-header" style="border-bottom:none; padding-bottom:0; margin-bottom: 24px;">
             <div class="mac-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
             <div class="url-bar">ashfall.us</div>
           </div>
-
           <div class="setup-account-box">
             <div class="setup-avatar" id="setup-avatar"></div>
             <div class="setup-account-text">
@@ -369,18 +362,14 @@
               <p>Discord account</p>
             </div>
           </div>
-
           <label class="setup-label">Webhook URL</label>
           <input type="text" id="setup-webhook-input" class="setup-input" placeholder="https://discord.com/api/webhooks/..." />
-          
           <p class="setup-help">Server Settings &rarr; Integrations &rarr; Webhooks &rarr; Copy Webhook URL. This becomes your default webhook in Filters; every capture lands there.</p>
-
           <button class="btn-complete" onclick="saveWebhook(this)">
             <i class="fa-regular fa-circle-check"></i> Complete setup
           </button>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -421,7 +410,7 @@
             </div>
           </div>
         </div>
-        <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+        <a href="/api/auth?action=logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
 
@@ -629,9 +618,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // 1. THEME & CANVAS LOGIC
-    // ==========================================
     const themeSelector = document.getElementById('theme-selector');
     const themeSelectorDash = document.getElementById('theme-selector-dash');
     
@@ -680,9 +666,6 @@
       renderChat();
     }
 
-    // ==========================================
-    // 2. APP STATE & LOGIN LOGIC
-    // ==========================================
     const OWNER_ID = '1547664191228346439';
     let currentUser = null;
     let isOwner = false;
@@ -696,7 +679,8 @@
     let userRoles = {}; 
     let selectedTargetId = null;
 
-    function loginWithDiscord() { window.location.href = '/api/login'; }
+    // THIS IS THE CRITICAL FIX: Pointing to /api/auth instead of /api/login
+    function loginWithDiscord() { window.location.href = '/api/auth?action=login'; }
     
     function toggleTokenForm(show) {
       if(show) {
@@ -712,7 +696,7 @@
       const token = document.getElementById('login-token-input').value.trim();
       if (!token) return;
       try {
-        const res = await fetch('/api/token-login', {
+        const res = await fetch('/api/token?action=login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token })
@@ -722,18 +706,14 @@
       } catch (e) { alert("Server error. Try again."); }
     }
 
-    // ==========================================
-    // 3. WEBHOOK SETUP LOGIC
-    // ==========================================
     async function checkWebhookStatus() {
       try {
-        const res = await fetch('/api/webhook/status');
+        const res = await fetch('/api/webhook?action=status');
         if (res.ok) {
           const data = await res.json();
           if (!data.hasWebhook) {
             document.getElementById('dashboard-page').classList.add('hidden');
             document.getElementById('webhook-setup-page').classList.remove('hidden');
-            
             let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
             if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
             document.getElementById('setup-avatar').innerHTML = `<img src="${avatar}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;" />`;
@@ -752,17 +732,14 @@
         alert("Please enter a valid Discord Webhook URL.");
         return;
       }
-
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
       btn.disabled = true;
-
       try {
-        const res = await fetch('/api/webhook/save', {
+        const res = await fetch('/api/webhook?action=save', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ webhookUrl: url })
         });
-
         if (res.ok) {
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Success!';
           setTimeout(() => {
@@ -782,14 +759,10 @@
       }
     }
 
-    // ==========================================
-    // 4. TOKEN SETTINGS UI
-    // ==========================================
     function toggleTokenVisibility() {
       const input = document.getElementById('generated-token-input');
       const icon = document.getElementById('toggle-icon');
       if (!currentToken) return;
-      
       isTokenVisible = !isTokenVisible;
       input.type = isTokenVisible ? 'text' : 'password';
       input.value = isTokenVisible ? currentToken : "••••••••••••••••••••••••";
@@ -798,11 +771,10 @@
 
     async function loadTokenForSettings() {
       try {
-        const res = await fetch('/api/token-me');
+        const res = await fetch('/api/token?action=me');
         const data = await res.json();
         currentToken = data.token;
         const input = document.getElementById('generated-token-input');
-        
         if (currentToken) {
           isTokenVisible = false;
           input.value = "••••••••••••••••••••••••";
@@ -818,11 +790,9 @@
       const originalText = btn.innerHTML;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
       btn.disabled = true;
-
       try {
-        const res = await fetch('/api/token-generate', { method: 'POST' });
+        const res = await fetch('/api/token?action=generate', { method: 'POST' });
         const data = await res.json();
-        
         if (res.ok) {
           currentToken = data.token;
           isTokenVisible = false;
@@ -830,7 +800,6 @@
           input.type = 'password';
           input.value = "••••••••••••••••••••••••";
           document.getElementById('toggle-icon').className = 'fa-solid fa-eye';
-          
           btn.innerHTML = '<i class="fa-solid fa-check"></i> Generated!';
           setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
         } else {
@@ -843,24 +812,18 @@
       }
     }
 
-    // ==========================================
-    // 5. ADMIN BROADCAST
-    // ==========================================
     async function sendBroadcast(btn) {
       const msg = document.getElementById('broadcast-msg').value.trim();
       if (!msg) return;
-
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
       btn.disabled = true;
-
       try {
-        const res = await fetch('/api/webhook/broadcast', {
+        const res = await fetch('/api/webhook?action=broadcast', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: msg })
         });
         const data = await res.json();
-        
         if (res.ok) {
           btn.innerHTML = `<i class="fa-solid fa-check"></i> Sent to ${data.sent} webhooks!`;
           document.getElementById('broadcast-msg').value = '';
@@ -871,53 +834,39 @@
       } catch(e) {
         btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
       }
-      
       setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send to All Webhooks'; btn.disabled = false; }, 3000);
     }
 
-    // ==========================================
-    // 6. INIT & CHAT POLLING
-    // ==========================================
     async function checkSession() {
       try {
-        const res = await fetch('/api/me');
+        const res = await fetch('/api/auth?action=me');
         if (res.ok) {
           currentUser = await res.json();
           isOwner = currentUser.id === OWNER_ID;
-          
           let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
           if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
           currentUser.avatarUrl = avatar;
-
           document.getElementById('landing-page').classList.add('hidden');
-          
           const isReady = await checkWebhookStatus();
           if (!isReady) return; 
-
           document.getElementById('dashboard-page').classList.remove('hidden');
           document.body.classList.add('dashboard-active');
-          
           document.getElementById('sidebar-name').textContent = currentUser.username;
           document.getElementById('sidebar-avatar').src = currentUser.avatarUrl;
-
           const roleTag = document.getElementById('role-tag');
           roleTag.className = 'role-badge role-owner';
           roleTag.textContent = 'OWNER';
           roleTag.classList.remove('hidden');
-
           if (isOwner) {
             document.getElementById('admin-section-title').classList.remove('hidden');
             document.getElementById('nav-admin').classList.remove('hidden');
           }
-
           if(!registeredMembers.find(m => m.id === currentUser.id)) {
             registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl });
           }
-
           await fetchRolesForMembers();
           renderMembers();
           loadTokenForSettings();
-          
           fetchChatMessages();
           if(chatPollInterval) clearInterval(chatPollInterval);
           chatPollInterval = setInterval(fetchChatMessages, 2000);
@@ -948,18 +897,14 @@
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       const navItem = document.getElementById(`nav-${viewId}`);
       if (navItem) navItem.classList.add('active');
-      
       document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`view-${viewId}`);
       if (target) target.classList.add('active');
     }
 
-    // ==========================================
-    // 7. REAL-TIME CHAT & BOT
-    // ==========================================
     async function fetchChatMessages() {
       try {
-        const res = await fetch('/api/chat/messages');
+        const res = await fetch('/api/chat?action=messages');
         if (res.ok) {
           const data = await res.json();
           if (data.length !== lastMessageCount) {
@@ -1001,7 +946,6 @@
         const role = userRoles[m.id] || 'user';
         const badge = getRoleBadge(role);
         const clickAction = (isOwner && m.id !== OWNER_ID) ? `onclick="openRoleModal('${m.id}', '${escapeHTML(m.username)}')" style="cursor:pointer;"` : '';
-
         container.innerHTML += `
           <div class="member-item" ${clickAction}>
             <img src="${m.avatarUrl}" class="member-avatar" />
@@ -1040,18 +984,15 @@
     function renderChat() {
       const container = document.getElementById('chat-messages');
       const isAtBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
-      
       container.innerHTML = '';
       let lastUser = null;
       let lastTime = 0;
-
       chatMessages.forEach((msg, index) => {
         const timeSince = msg.timestamp - lastTime;
         const isGrouped = (lastUser === msg.userId && timeSince < 60000);
         const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const role = userRoles[msg.userId] || (msg.isOwner ? 'owner' : 'user');
         const badge = getRoleBadge(role);
-
         let authorStyle = '';
         if (msg.userId === currentUser.id) {
           if (myChatColor === 'rainbow') {
@@ -1060,7 +1001,6 @@
             authorStyle = `color: ${myChatColor}; font-weight: 800;`;
           }
         }
-
         let textStyle = '';
         if (msg.userId === currentUser.id) {
           if (myChatBold) textStyle += 'font-weight: 800; ';
@@ -1068,10 +1008,8 @@
           if (myChatUnderline) textStyle += 'text-decoration: underline; ';
           if (myChatMono) textStyle += 'font-family: "JetBrains Mono", monospace; ';
         }
-
         let html = `<div class="message ${isGrouped ? 'grouped' : ''}">`;
         if (!isGrouped) html += `<img src="${msg.avatarUrl}" class="message-avatar" />`;
-
         html += `
           <div class="message-content">
             <div class="message-header">
@@ -1081,7 +1019,6 @@
             <div class="message-text" style="${textStyle}">${parseMarkdown(msg.text)}</div>
           </div>
         `;
-
         if (isOwner || msg.userId === currentUser.id) {
           html += `
             <div class="mod-tools">
@@ -1090,13 +1027,11 @@
             </div>
           `;
         }
-
         html += `</div>`;
         container.innerHTML += html;
         lastUser = msg.userId;
         lastTime = msg.timestamp;
       });
-
       if (isAtBottom || lastMessageCount === 0) {
         container.scrollTop = container.scrollHeight;
       }
@@ -1112,21 +1047,17 @@
     async function sendMessage() {
       const text = chatInput.value.trim();
       if (!text) return;
-
       sendBtn.disabled = true;
       chatInput.disabled = true;
       const originalPlaceholder = chatInput.placeholder;
       chatInput.placeholder = "Sending...";
-
       try {
-        const res = await fetch('/api/chat/send', {
+        const res = await fetch('/api/chat?action=send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text })
         });
-
         const data = await res.json();
-
         if (!res.ok) {
           if (data.error === 'bot') {
             chatMessages.push({ type: 'system', text: data.message, warn: 'danger' });
@@ -1140,10 +1071,7 @@
           const container = document.getElementById('chat-messages');
           container.scrollTop = container.scrollHeight;
         }
-      } catch (e) { 
-        alert("Network Error: The server is down."); 
-      }
-
+      } catch (e) { alert("Network Error: The server is down."); }
       sendBtn.disabled = false;
       chatInput.disabled = false;
       chatInput.placeholder = originalPlaceholder;
@@ -1152,7 +1080,7 @@
 
     async function deleteMessage(msgId) {
       try {
-        await fetch('/api/chat/delete', {
+        await fetch('/api/chat?action=delete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messageId: msgId })
@@ -1174,20 +1102,13 @@
       } catch(e) { console.error("Failed to reach ban API"); }
     }
 
-    // START APP
     applyTheme('obsidian');
     checkSession();
 
-    // ==========================================
-    // 8. CANVAS ANIMATION
-    // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], trail = [];
-    
-    const STAR_COUNT = 350; 
-    const TRAIL_MAX_AGE = 50; 
-    const TRAIL_DENSITY = 6;
+    const STAR_COUNT = 350, TRAIL_MAX_AGE = 50, TRAIL_DENSITY = 6;
 
     function resize() {
       width = window.innerWidth; height = window.innerHeight;
@@ -1228,7 +1149,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
       stars.forEach(star => { star.update(); star.draw(); });
-      
       if (starsEnabled) {
         for (let i = 0; i < trail.length; i++) {
           let p = trail[i]; p.age += 1;
