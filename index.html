@@ -1,4 +1,3 @@
-<!-- VERSION 2.0 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -153,7 +152,7 @@
     .center-view h2 { font-size: 32px; margin-bottom: 10px; font-weight: 800; }
     .center-view p { font-size: 16px; color: var(--text-muted); }
 
-    /* METHODS UI (NEW) */
+    /* METHODS UI */
     .methods-wrapper { width: 100%; max-width: 900px; margin: 0 auto; padding: 40px; text-align: left; }
     .methods-wrapper h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
     .method-section { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 24px; transition: 0.2s; }
@@ -162,20 +161,17 @@
     .method-header i { font-size: 24px; }
     .method-header h3 { font-size: 20px; font-weight: 700; }
     .method-content { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-    
-    /* Specific Colors for Methods */
     .method-basic i { color: var(--success); }
     .method-advanced i { color: var(--warning); }
     .method-op i { color: #a855f7; }
 
+    /* CHAT UI */
     #view-chat { display: none; flex-direction: row; width: 100%; height: 100%; }
     #view-chat.active { display: flex; }
-    
     .chat-container { flex-grow: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: rgba(0,0,0,0.15); }
     .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; background: var(--panel-bg); backdrop-filter: blur(10px); }
     .chat-header i { color: var(--text-muted); }
     .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    
     .message { display: flex; gap: 16px; padding: 6px 8px; border-radius: 6px; margin-top: 4px; position: relative; }
     .message:hover { background: rgba(255,255,255,0.03); }
     .message-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
@@ -184,32 +180,26 @@
     .message-author { font-size: 15px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .message-time { font-size: 11px; color: var(--text-muted); }
     .message-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; word-wrap: break-word; }
-    
     .mention { background: rgba(99, 102, 241, 0.2); color: var(--accent-color); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-
     .message.grouped { margin-top: 0; padding-left: 64px; }
     .message.grouped .message-avatar, .message.grouped .message-header { display: none; }
-
     .mod-tools { margin-left: auto; display: none; gap: 4px; align-items: center; position: absolute; right: 20px; background: var(--panel-inner); padding: 4px; border-radius: 6px; border: 1px solid var(--border-color); }
     .message:hover .mod-tools { display: flex; }
     .mod-btn { background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
     .mod-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
     .mod-btn.danger:hover { background: rgba(239,68,68,0.2); color: var(--danger); }
-
     .chat-input-area { padding: 20px; background: var(--panel-bg); backdrop-filter: blur(10px); }
     .chat-input-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; padding: 12px 16px; }
     .chat-input-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); outline: none; font-size: 14px; font-family: inherit; }
     .chat-input-box button { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; transition: 0.2s; }
     .chat-input-box button:hover:not(:disabled) { color: var(--accent-color); }
     .chat-input-box button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .member-list { width: 240px; padding: 20px 12px; overflow-y: auto; background: var(--sidebar-bg); }
     .member-group-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
     .member-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; margin-bottom: 2px; transition: 0.2s; }
     .member-item:hover { background: var(--btn-bg); }
     .member-avatar { width: 32px; height: 32px; border-radius: 50%; }
     .member-name { font-size: 14px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-
     .system-msg { text-align: center; font-size: 12px; color: var(--text-muted); padding: 4px; margin: 4px 0; }
     .system-msg.danger { color: var(--danger); font-weight: 600; }
     .system-msg.warn { color: var(--warning); font-weight: 600; }
@@ -219,48 +209,49 @@
     .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .settings-panel { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
     .panel-header { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
-    
     .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color); }
     .setting-row:last-child { border-bottom: none; }
     .setting-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
     .setting-info p { font-size: 12px; color: var(--text-muted); }
-    
     .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #27272a; border-radius: 24px; transition: .4s; border: 1px solid var(--border-color); }
     .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: .4s; }
     input:checked + .slider { background-color: var(--accent-color); border-color: var(--accent-color); }
     input:checked + .slider:before { transform: translateX(20px); }
-
     .token-box { display: flex; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
     .token-box input { flex-grow: 1; background: transparent; border: none; color: var(--text-main); padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: none; }
     .btn-copy { background: var(--panel-inner); border: none; border-left: 1px solid var(--border-color); color: var(--text-muted); padding: 0 16px; cursor: pointer; transition: 0.2s; }
     .btn-copy:hover { background: var(--btn-hover); color: var(--text-main); }
-    
     .btn-action { width: 100%; padding: 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); }
     .btn-action:hover { background: var(--btn-hover); color: var(--text-main); }
-    
     .color-picker { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
     .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
     .color-dot:hover { transform: scale(1.1); }
     .color-dot.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
     .rainbow-dot { background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
 
+    /* WEBHOOK SETUP UI (NEW) */
+    #webhook-setup-page { display: flex; height: 100vh; width: 100vw; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 40px; }
+    .webhook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .webhook-left h1 { font-size: 56px; font-weight: 800; letter-spacing: -2px; margin-bottom: 16px; }
+    .webhook-left p { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+    .setup-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; backdrop-filter: blur(20px); box-shadow: 0 30px 60px rgba(0,0,0,0.2); }
+    .setup-account-box { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 24px; }
+    .setup-avatar { width: 48px; height: 48px; border-radius: 12px; background: #5865f2; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; }
+    .setup-account-text h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .setup-account-text p { font-size: 13px; color: var(--text-muted); }
+    .setup-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; display: block; }
+    .setup-input { width: 100%; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); padding: 16px; border-radius: 12px; font-size: 14px; font-family: 'JetBrains Mono', monospace; outline: none; margin-bottom: 16px; }
+    .setup-input:focus { border-color: var(--accent-color); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .setup-help { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+    .btn-complete { width: 100%; background: var(--text-main); color: var(--bg-color); border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; }
+    .btn-complete:hover { opacity: 0.8; transform: translateY(-2px); }
+    
     /* Custom Modals */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 9999;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-    }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .modal-overlay.active { opacity: 1; pointer-events: all; }
-    .modal-box {
-      background: var(--panel-inner); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 24px; width: 100%; max-width: 400px;
-      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      transform: translateY(20px); transition: transform 0.2s ease;
-    }
+    .modal-box { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: translateY(20px); transition: transform 0.2s ease; }
     .modal-overlay.active .modal-box { transform: translateY(0); }
     .modal-box h3 { margin-bottom: 20px; font-size: 18px; }
     .role-btn { display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; color: white; transition: 0.2s; }
@@ -270,7 +261,7 @@
     .role-btn.user { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
     .role-btn.cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); margin-top: 10px; }
 
-    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; gap: 40px; } .settings-grid { grid-template-columns: 1fr; } .webhook-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -349,6 +340,49 @@
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- WEBHOOK SETUP PAGE (NEW)                   -->
+  <!-- ========================================== -->
+  <div id="webhook-setup-page" class="hidden">
+    <div class="webhook-grid">
+      
+      <!-- Left Side -->
+      <div class="webhook-left animate-in">
+        <div class="badge"><span class="dot"></span> Almost There</div>
+        <h1>Webhook setup.</h1>
+        <p>The #1 beaming site.</p>
+      </div>
+
+      <!-- Right Side (Card) -->
+      <div class="right-panel animate-in">
+        <div class="setup-card">
+          <div class="window-header" style="border-bottom:none; padding-bottom:0; margin-bottom: 24px;">
+            <div class="mac-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+            <div class="url-bar">ashfall.us</div>
+          </div>
+
+          <div class="setup-account-box">
+            <div class="setup-avatar" id="setup-avatar"></div>
+            <div class="setup-account-text">
+              <h4 id="setup-username">Discord User</h4>
+              <p>Discord account</p>
+            </div>
+          </div>
+
+          <label class="setup-label">Webhook URL</label>
+          <input type="text" id="setup-webhook-input" class="setup-input" placeholder="https://discord.com/api/webhooks/..." />
+          
+          <p class="setup-help">Server Settings &rarr; Integrations &rarr; Webhooks &rarr; Copy Webhook URL. This becomes your default webhook in Filters; every capture lands there.</p>
+
+          <button class="btn-complete" onclick="saveWebhook(this)">
+            <i class="fa-regular fa-circle-check"></i> Complete setup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- DASHBOARD PAGE -->
   <div id="dashboard-page" class="dashboard-layout hidden">
     
@@ -361,6 +395,10 @@
         <a onclick="switchView('chat')" class="nav-item active" id="nav-chat"><i class="fa-solid fa-comments"></i> Chat</a>
         <a onclick="switchView('tools')" class="nav-item" id="nav-tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
         <a onclick="switchView('settings')" class="nav-item" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        
+        <!-- OWNER ONLY ADMIN PANEL -->
+        <div class="nav-section hidden" id="admin-section-title">ADMIN</div>
+        <a onclick="switchView('admin')" class="nav-item hidden" id="nav-admin" style="color: var(--danger);"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
       </div>
 
       <div class="sidebar-footer">
@@ -388,46 +426,21 @@
 
     <main class="dashboard-main">
       
-      <!-- ========================================== -->
-      <!-- NEW METHODS VIEW -->
-      <!-- ========================================== -->
       <div id="view-methods" class="view-container">
         <div class="methods-wrapper">
           <h2>Methods</h2>
-          
-          <!-- Basic Section -->
           <div class="method-section method-basic">
-            <div class="method-header">
-              <i class="fa-solid fa-seedling"></i>
-              <h3>Basic</h3>
-            </div>
-            <div class="method-content">
-              <p>Welcome to the Basic methods section. Here you will find entry-level methods that are safe, easy to use, and perfect for beginners starting their journey.</p>
-            </div>
+            <div class="method-header"><i class="fa-solid fa-seedling"></i><h3>Basic</h3></div>
+            <div class="method-content"><p>Welcome to the Basic methods section. Here you will find entry-level methods that are safe, easy to use, and perfect for beginners starting their journey.</p></div>
           </div>
-
-          <!-- Advanced Section -->
           <div class="method-section method-advanced">
-            <div class="method-header">
-              <i class="fa-solid fa-bolt"></i>
-              <h3>Advanced</h3>
-            </div>
-            <div class="method-content">
-              <p>This section contains more complex, high-yield methods. These require a bit more experience and understanding of the system. Use these when you are ready to level up.</p>
-            </div>
+            <div class="method-header"><i class="fa-solid fa-bolt"></i><h3>Advanced</h3></div>
+            <div class="method-content"><p>This section contains more complex, high-yield methods. These require a bit more experience and understanding of the system. Use these when you are ready to level up.</p></div>
           </div>
-
-          <!-- Op Section -->
           <div class="method-section method-op">
-            <div class="method-header">
-              <i class="fa-solid fa-crown"></i>
-              <h3>Op</h3>
-            </div>
-            <div class="method-content">
-              <p>The ultimate methods. Highly exclusive, incredibly fast, and designed for maximum results. Only for those who want the absolute best.</p>
-            </div>
+            <div class="method-header"><i class="fa-solid fa-crown"></i><h3>Op</h3></div>
+            <div class="method-content"><p>The ultimate methods. Highly exclusive, incredibly fast, and designed for maximum results. Only for those who want the absolute best.</p></div>
           </div>
-          
         </div>
       </div>
 
@@ -435,6 +448,18 @@
         <i class="fa-solid fa-screwdriver-wrench"></i>
         <h2>Tools</h2>
         <p>We are building the best tools for you. Coming soon.</p>
+      </div>
+
+      <!-- ADMIN VIEW -->
+      <div id="view-admin" class="view-container center-view">
+        <div class="settings-wrapper" style="max-width: 600px;">
+          <div class="settings-panel" style="border-color: var(--danger);">
+            <div class="panel-header" style="color: var(--danger);"><i class="fa-solid fa-bullhorn"></i> Broadcast Update</div>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Send a notification to ALL connected Discord webhooks.</p>
+            <textarea id="broadcast-msg" placeholder="Type your update message here..." style="width: 100%; height: 100px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px; border-radius: 8px; margin-bottom: 16px; font-family: inherit; resize: none;"></textarea>
+            <button class="btn-complete" style="background: var(--danger);" onclick="sendBroadcast(this)"><i class="fa-solid fa-paper-plane"></i> Send to All Webhooks</button>
+          </div>
+        </div>
       </div>
 
       <div id="view-settings" class="view-container">
@@ -636,10 +661,7 @@
       el.classList.add('active');
     }
 
-    function toggleStars(checked) {
-      starsEnabled = checked;
-    }
-
+    function toggleStars(checked) { starsEnabled = checked; }
     function togglePing(type, checked) {}
 
     function setChatColor(color, el) {
@@ -700,7 +722,69 @@
     }
 
     // ==========================================
-    // 3. TOKEN SETTINGS UI
+    // 3. WEBHOOK SETUP LOGIC
+    // ==========================================
+    async function checkWebhookStatus() {
+      try {
+        const res = await fetch('/api/webhook/status');
+        if (res.ok) {
+          const data = await res.json();
+          if (!data.hasWebhook) {
+            // Show webhook setup page
+            document.getElementById('dashboard-page').classList.add('hidden');
+            document.getElementById('webhook-setup-page').classList.remove('hidden');
+            
+            // Populate UI
+            let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
+            if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
+            document.getElementById('setup-avatar').innerHTML = `<img src="${avatar}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;" />`;
+            document.getElementById('setup-username').textContent = currentUser.username;
+            return false; // Not ready
+          }
+          return true; // Ready
+        }
+      } catch(e) {}
+      return true; // Fail open to dashboard to avoid infinite loop
+    }
+
+    async function saveWebhook(btn) {
+      const url = document.getElementById('setup-webhook-input').value.trim();
+      if (!url || !url.startsWith('https://discord.com/api/webhooks/')) {
+        alert("Please enter a valid Discord Webhook URL.");
+        return;
+      }
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/webhook/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ webhookUrl: url })
+        });
+
+        if (res.ok) {
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Success!';
+          setTimeout(() => {
+            document.getElementById('webhook-setup-page').classList.add('hidden');
+            document.getElementById('dashboard-page').classList.remove('hidden');
+          }, 800);
+        } else {
+          const data = await res.json();
+          alert(data.error || "Failed to save webhook.");
+          btn.innerHTML = 'Complete setup';
+          btn.disabled = false;
+        }
+      } catch(e) {
+        alert("Network error.");
+        btn.innerHTML = 'Complete setup';
+        btn.disabled = false;
+      }
+    }
+
+    // ==========================================
+    // 4. TOKEN SETTINGS UI
     // ==========================================
     function toggleTokenVisibility() {
       const input = document.getElementById('generated-token-input');
@@ -761,7 +845,39 @@
     }
 
     // ==========================================
-    // 4. INIT & CHAT POLLING
+    // 5. ADMIN BROADCAST
+    // ==========================================
+    async function sendBroadcast(btn) {
+      const msg = document.getElementById('broadcast-msg').value.trim();
+      if (!msg) return;
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/webhook/broadcast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        
+        if (res.ok) {
+          btn.innerHTML = `<i class="fa-solid fa-check"></i> Sent to ${data.sent} webhooks!`;
+          document.getElementById('broadcast-msg').value = '';
+        } else {
+          btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
+          alert(data.error);
+        }
+      } catch(e) {
+        btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
+      }
+      
+      setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send to All Webhooks'; btn.disabled = false; }, 3000);
+    }
+
+    // ==========================================
+    // 6. INIT & CHAT POLLING
     // ==========================================
     async function checkSession() {
       try {
@@ -775,6 +891,11 @@
           currentUser.avatarUrl = avatar;
 
           document.getElementById('landing-page').classList.add('hidden');
+          
+          // CHECK WEBHOOK STATUS FIRST
+          const isReady = await checkWebhookStatus();
+          if (!isReady) return; // Stop here, show setup page
+
           document.getElementById('dashboard-page').classList.remove('hidden');
           document.body.classList.add('dashboard-active');
           
@@ -785,6 +906,12 @@
           roleTag.className = 'role-badge role-owner';
           roleTag.textContent = 'OWNER';
           roleTag.classList.remove('hidden');
+
+          // Show Admin Tab for Owner
+          if (isOwner) {
+            document.getElementById('admin-section-title').classList.remove('hidden');
+            document.getElementById('nav-admin').classList.remove('hidden');
+          }
 
           if(!registeredMembers.find(m => m.id === currentUser.id)) {
             registeredMembers.push({ id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl });
@@ -800,6 +927,7 @@
         } else {
           document.getElementById('landing-page').classList.remove('hidden');
           document.getElementById('dashboard-page').classList.add('hidden');
+          document.getElementById('webhook-setup-page').classList.add('hidden');
         }
       } catch (e) {
         document.getElementById('landing-page').classList.remove('hidden');
@@ -830,7 +958,7 @@
     }
 
     // ==========================================
-    // 5. REAL-TIME CHAT & BOT
+    // 7. REAL-TIME CHAT & BOT
     // ==========================================
     async function fetchChatMessages() {
       try {
@@ -1054,7 +1182,7 @@
     checkSession();
 
     // ==========================================
-    // 6. CANVAS ANIMATION
+    // 8. CANVAS ANIMATION
     // ==========================================
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
