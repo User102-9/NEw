@@ -1,3 +1,4 @@
+<!-- VERSION 3.0 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -231,7 +232,7 @@
     .color-dot.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
     .rainbow-dot { background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); }
 
-    /* WEBHOOK SETUP UI (NEW) */
+    /* WEBHOOK SETUP UI */
     #webhook-setup-page { display: flex; height: 100vh; width: 100vw; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 40px; }
     .webhook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; width: 100%; margin: 0 auto; }
     .webhook-left h1 { font-size: 56px; font-weight: 800; letter-spacing: -2px; margin-bottom: 16px; }
@@ -730,21 +731,19 @@
         if (res.ok) {
           const data = await res.json();
           if (!data.hasWebhook) {
-            // Show webhook setup page
             document.getElementById('dashboard-page').classList.add('hidden');
             document.getElementById('webhook-setup-page').classList.remove('hidden');
             
-            // Populate UI
             let avatar = `https://cdn.discordapp.com/embed/avatars/${parseInt(currentUser.id) % 5}.png`;
             if (currentUser.avatar) avatar = `https://cdn.discordapp.com/avatars/${currentUser.id}/${currentUser.avatar}.png`;
             document.getElementById('setup-avatar').innerHTML = `<img src="${avatar}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;" />`;
             document.getElementById('setup-username').textContent = currentUser.username;
-            return false; // Not ready
+            return false;
           }
-          return true; // Ready
+          return true;
         }
       } catch(e) {}
-      return true; // Fail open to dashboard to avoid infinite loop
+      return true;
     }
 
     async function saveWebhook(btn) {
@@ -892,9 +891,8 @@
 
           document.getElementById('landing-page').classList.add('hidden');
           
-          // CHECK WEBHOOK STATUS FIRST
           const isReady = await checkWebhookStatus();
-          if (!isReady) return; // Stop here, show setup page
+          if (!isReady) return; 
 
           document.getElementById('dashboard-page').classList.remove('hidden');
           document.body.classList.add('dashboard-active');
@@ -907,7 +905,6 @@
           roleTag.textContent = 'OWNER';
           roleTag.classList.remove('hidden');
 
-          // Show Admin Tab for Owner
           if (isOwner) {
             document.getElementById('admin-section-title').classList.remove('hidden');
             document.getElementById('nav-admin').classList.remove('hidden');
