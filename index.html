@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -152,6 +152,21 @@
     .center-view h2 { font-size: 32px; margin-bottom: 10px; font-weight: 800; }
     .center-view p { font-size: 16px; color: var(--text-muted); }
 
+    /* METHODS UI (NEW) */
+    .methods-wrapper { width: 100%; max-width: 900px; margin: 0 auto; padding: 40px; text-align: left; }
+    .methods-wrapper h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
+    .method-section { background: var(--panel-inner); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 24px; transition: 0.2s; }
+    .method-section:hover { border-color: var(--accent-color); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .method-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .method-header i { font-size: 24px; }
+    .method-header h3 { font-size: 20px; font-weight: 700; }
+    .method-content { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+    
+    /* Specific Colors for Methods */
+    .method-basic i { color: var(--success); }
+    .method-advanced i { color: var(--warning); }
+    .method-op i { color: #a855f7; }
+
     #view-chat { display: none; flex-direction: row; width: 100%; height: 100%; }
     #view-chat.active { display: flex; }
     
@@ -295,7 +310,6 @@
         <h1>Access FallOut<br>Dashboard.</h1>
         <p class="subtitle">The #1 beaming site</p>
         
-        <!-- THIS IS THE CORRECT LANDING PAGE UI -->
         <div id="login-options" class="animate-in">
           <button class="btn-discord" onclick="loginWithDiscord()"><i class="fa-brands fa-discord"></i> Login with Discord</button>
           <div class="divider">OR</div>
@@ -367,17 +381,53 @@
             </div>
           </div>
         </div>
-        <!-- PURE HTML LOGOUT LINK -->
         <a href="/api/logout" class="nav-item" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
       </div>
     </aside>
 
     <main class="dashboard-main">
       
-      <div id="view-methods" class="view-container center-view">
-        <i class="fa-solid fa-code"></i>
-        <h2>Methods</h2>
-        <p>Our premium methods are currently being updated.</p>
+      <!-- ========================================== -->
+      <!-- NEW METHODS VIEW -->
+      <!-- ========================================== -->
+      <div id="view-methods" class="view-container">
+        <div class="methods-wrapper">
+          <h2>Methods</h2>
+          
+          <!-- Basic Section -->
+          <div class="method-section method-basic">
+            <div class="method-header">
+              <i class="fa-solid fa-seedling"></i>
+              <h3>Basic</h3>
+            </div>
+            <div class="method-content">
+              <p>Welcome to the Basic methods section. Here you will find entry-level methods that are safe, easy to use, and perfect for beginners starting their journey.</p>
+            </div>
+          </div>
+
+          <!-- Advanced Section -->
+          <div class="method-section method-advanced">
+            <div class="method-header">
+              <i class="fa-solid fa-bolt"></i>
+              <h3>Advanced</h3>
+            </div>
+            <div class="method-content">
+              <p>This section contains more complex, high-yield methods. These require a bit more experience and understanding of the system. Use these when you are ready to level up.</p>
+            </div>
+          </div>
+
+          <!-- Op Section -->
+          <div class="method-section method-op">
+            <div class="method-header">
+              <i class="fa-solid fa-crown"></i>
+              <h3>Op</h3>
+            </div>
+            <div class="method-content">
+              <p>The ultimate methods. Highly exclusive, incredibly fast, and designed for maximum results. Only for those who want the absolute best.</p>
+            </div>
+          </div>
+          
+        </div>
       </div>
 
       <div id="view-tools" class="view-container center-view">
